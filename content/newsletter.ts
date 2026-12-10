@@ -9,7 +9,6 @@ import type { Segmento } from '@/lib/newsletter-perfil';
  * (`lib/newsletter-perfil.ts`).
  */
 
-export const CTA_INSCRICAO = 'Assinar a newsletter';
 export const MICROCOPY_INSCRICAO = 'Gratuita · no Substack · cancele quando quiser';
 
 export const HERO = {

@@ -1,6 +1,5 @@
 'use client';
-import { App as AntdApp, ConfigProvider } from 'antd';
-import { ThemeProvider as AntdStyleThemeProvider } from 'antd-style';
+import { ConfigProvider } from 'antd';
 import ptBR from 'antd/locale/pt_BR';
 import {
   createContext,
@@ -12,7 +11,6 @@ import {
   type ReactNode,
 } from 'react';
 import {
-  resolveSemanticTokens,
   SYNTAXIS_ELEVATION,
   SYNTAXIS_INK_SCALE,
   SYNTAXIS_PALETTE,
@@ -41,11 +39,6 @@ export interface SyntaxisCustomTokens {
   syntaxisElevation: typeof SYNTAXIS_ELEVATION;
   syntaxisSpacing: typeof SYNTAXIS_SPACING;
   syntaxisMode: ResolvedThemeMode;
-}
-
-declare module 'antd-style' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  export interface CustomToken extends SyntaxisCustomTokens {}
 }
 
 export interface SyntaxisThemeContextValue {
@@ -98,7 +91,12 @@ export interface SyntaxisThemeProviderProps {
   defaultPreference?: ThemePreference;
 }
 
-export function SyntaxisThemeProvider({
+/**
+ * Núcleo do tema: preferência claro/escuro, `html[data-theme]`, ConfigProvider do antd e o tema do
+ * ECharts. Sem antd-style nem `App` do antd — para apps que medem cada KB de JS (Skill Check).
+ * O `SyntaxisThemeProvider` completo (SyntaxisThemeProvider.full.tsx) acrescenta os dois.
+ */
+export function SyntaxisThemeCoreProvider({
   children,
   defaultPreference,
 }: SyntaxisThemeProviderProps) {
@@ -172,20 +170,6 @@ export function SyntaxisThemeProvider({
     [resolvedMode],
   );
 
-  const customToken = useMemo<SyntaxisCustomTokens>(
-    () => ({
-      syntaxisPalette: SYNTAXIS_PALETTE,
-      syntaxisInkScale: SYNTAXIS_INK_SCALE,
-      syntaxisSemantic: resolveSemanticTokens(resolvedMode),
-      syntaxisTypography: SYNTAXIS_TYPOGRAPHY,
-      syntaxisRadius: SYNTAXIS_RADIUS,
-      syntaxisElevation: SYNTAXIS_ELEVATION,
-      syntaxisSpacing: SYNTAXIS_SPACING,
-      syntaxisMode: resolvedMode,
-    }),
-    [resolvedMode],
-  );
-
   const contextValue = useMemo<SyntaxisThemeContextValue>(
     () => ({
       preference,
@@ -201,9 +185,7 @@ export function SyntaxisThemeProvider({
   return (
     <SyntaxisThemeContext.Provider value={contextValue}>
       <ConfigProvider locale={ptBR} theme={antdThemeConfig}>
-        <AntdStyleThemeProvider appearance={resolvedMode} customToken={customToken}>
-          <AntdApp>{children}</AntdApp>
-        </AntdStyleThemeProvider>
+        {children}
       </ConfigProvider>
     </SyntaxisThemeContext.Provider>
   );
@@ -212,7 +194,7 @@ export function SyntaxisThemeProvider({
 export function useSyntaxisTheme(): SyntaxisThemeContextValue {
   const ctx = useContext(SyntaxisThemeContext);
   if (!ctx) {
-    throw new Error('useSyntaxisTheme must be used inside <SyntaxisThemeProvider>');
+    throw new Error('useSyntaxisTheme must be used inside <SyntaxisThemeProvider> (ou SyntaxisThemeCoreProvider)');
   }
   return ctx;
 }

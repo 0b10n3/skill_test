@@ -1,5 +1,5 @@
 // SSOT: o arquivo de tokens da marca (brand/tokens). O pack:theme copia o JSON para dentro do pacote.
-import rawTokens from './syntaxis.tokens.json';
+import rawTokens from './syntaxis.tokens.runtime.json';
 
 export type ResolvedThemeMode = 'light' | 'dark';
 export type ThemePreference = 'system' | 'light' | 'dark';

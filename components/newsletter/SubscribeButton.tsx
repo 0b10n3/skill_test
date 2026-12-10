@@ -1,7 +1,6 @@
 'use client';
 
 import { SyntaxisButton, type SyntaxisButtonProps } from '@syntaxis/antd-theme';
-import { CTA_INSCRICAO } from '@/content/newsletter';
 import { track, type TrackParams } from '@/lib/analytics/track';
 import { substackSubscribeUrl } from '@/lib/substack';
 
@@ -26,7 +25,9 @@ export function SubscribeButton({
   size = 'lg',
   fullWidth,
   onDarkSurface,
-  children = CTA_INSCRICAO,
+  // Rótulo aqui, não em content/newsletter.ts: o botão está no cabeçalho de toda página, e
+  // importar de lá levava o conteúdo inteiro da newsletter para o bundle da landing.
+  children = 'Assinar a newsletter',
 }: SubscribeButtonProps) {
   return (
     <SyntaxisButton

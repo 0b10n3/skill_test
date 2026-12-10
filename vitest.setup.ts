@@ -18,14 +18,14 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
 }
 
 // Épico 48: componentes do DS leem o tema do SyntaxisThemeProvider — todo render de teste
-// acontece dentro dele, como no app (components/providers.tsx).
+// acontece dentro do núcleo, como no app (components/providers.tsx).
 vi.mock('@testing-library/react', async (importOriginal) => {
   const rtl = await importOriginal<typeof import('@testing-library/react')>();
-  const { SyntaxisThemeProvider } = await import('@syntaxis/antd-theme');
+  const { SyntaxisThemeCoreProvider } = await import('@syntaxis/antd-theme');
   return {
     ...rtl,
     render: ((ui: React.ReactNode, options?: Parameters<typeof rtl.render>[1]) =>
-      rtl.render(ui, { wrapper: SyntaxisThemeProvider, ...options })) as typeof rtl.render,
+      rtl.render(ui, { wrapper: SyntaxisThemeCoreProvider, ...options })) as typeof rtl.render,
   };
 });
 

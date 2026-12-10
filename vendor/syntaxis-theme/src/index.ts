@@ -39,5 +39,6 @@ export * from './finance/brazilianRates';
 export * from './theme/antdTheme';
 export * from './theme/echartsTheme';
 export * from './theme/SyntaxisThemeProvider';
+export * from './theme/SyntaxisThemeProvider.full';
 export * from './tokens/contrast';
 export * from './tokens/tokens';

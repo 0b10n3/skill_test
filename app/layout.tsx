@@ -9,13 +9,9 @@ import { Providers } from '@/components/providers';
 import { QuizAnswersProvider } from '@/lib/quiz-context';
 import { getSiteUrl } from '@/lib/site-url';
 import './globals.css';
-
+// Preload só das duas variáveis da primeira dobra (o h1 do LCP é Jakarta). O Plex chega pelo CSS.
 // Preload só do que pinta a primeira dobra: as duas variáveis e o Plex dos números.
-const FONTES = [
-  'plus-jakarta-sans-latin-wght.woff2',
-  'inter-latin-wght.woff2',
-  'ibm-plex-mono-600-latin.woff2',
-];
+const FONTES = ['plus-jakarta-sans-latin-wght.woff2', 'inter-latin-wght.woff2'];
 
 /*
  * Tema no primeiro paint (antes do React): grava `data-theme` em <html> a partir da escolha salva
