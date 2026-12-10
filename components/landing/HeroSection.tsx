@@ -3,7 +3,6 @@
 import { CapsuleHighlight } from '@syntaxis/antd-theme';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { LinkButton } from '@/components/brand/LinkButton';
-import { ThemedPattern } from '@/components/brand/ThemedPattern';
 import { HERO_APOIO, HERO_MICROCOPY, HERO_PROMISE } from '@/content/landing';
 import css from './landing.module.css';
 
@@ -44,9 +43,9 @@ import css from './landing.module.css';
  *
  * Épico 46: botão antes do parágrafo de apoio; microcopy com o custo ("Gratuito").
  *
- * Épico 48 (v5.0): o Truchet saiu (revogado, P-TRUCHET); o bloco ao lado do texto é o #01
- * Fronteira, seguindo o tema. A palavra-destaque virou a cápsula Lime do sistema (uma por
- * bloco, com o CTA). Abaixo de `lg` o pattern vem depois do texto, baixo.
+ * Épico 48 (v5.0): o Truchet saiu (revogado, P-TRUCHET). Pedido do founder (10/12/2026): nenhum
+ * pattern nesta versão por enquanto — o hero é só texto, em coluna única. A palavra-destaque
+ * virou a cápsula Lime do sistema (uma por bloco, com o CTA).
  */
 export function HeroSection() {
   // Épico 46 (L1): no celular a seção tem altura natural e o texto começa no topo — h1, promessa
@@ -67,9 +66,6 @@ export function HeroSection() {
           <p className={`${css.mono} ${css.muted}`}>{HERO_MICROCOPY}</p>
         </div>
         <p className={css.support}>{HERO_APOIO}</p>
-      </div>
-      <div className={css.heroPattern}>
-        <ThemedPattern kind="fronteira" mode="showcase" heightPx={360} />
       </div>
     </section>
   );

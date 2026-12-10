@@ -7,7 +7,6 @@ import {
   SyntaxisButton,
   withAlpha,
 } from '@syntaxis/antd-theme';
-import { buildConstellation } from '@syntaxis/antd-theme/patterns';
 import { CATEGORY_LABEL_SHORT, CLASSIFICATION_LABEL } from '@/content/relatorio';
 import { track } from '@/lib/analytics/track';
 import type { DimensaoDiagnostico } from '@/lib/diagnostico';
@@ -44,8 +43,8 @@ function polygon(ctx: CanvasRenderingContext2D, total: number, fraction: (i: num
 }
 
 /**
- * Card compartilhável (S7): superfície Ink fixa, Constelação viva (#02) como único pattern,
- * radar e classificação. A assinatura só recebe dimensoes/classificacao — nenhum dado de
+ * Card compartilhável (S7): superfície Ink fixa, radar e classificação — sem pattern nesta
+ * versão (pedido do founder, 10/12/2026). A assinatura só recebe dimensoes/classificacao — nenhum dado de
  * contato do lead entra por construção (__tests__/share-radar-button.test.tsx).
  */
 async function drawShareCard(
@@ -67,24 +66,6 @@ async function drawShareCard(
   const { neutral, lime } = SYNTAXIS_PALETTE;
   ctx.fillStyle = neutral.ink;
   ctx.fillRect(0, 0, SIZE, SIZE);
-
-  // Constelação viva — mesma geometria determinística do DS, discreta atrás do radar.
-  const { nodes, edges } = buildConstellation({ width: SIZE, height: SIZE, seed: 11 });
-  ctx.strokeStyle = neutral.chalk;
-  for (const e of edges) {
-    ctx.globalAlpha = e.opacity * 0.35;
-    ctx.lineWidth = e.width;
-    ctx.beginPath();
-    ctx.moveTo(e.x1, e.y1);
-    ctx.lineTo(e.x2, e.y2);
-    ctx.stroke();
-  }
-  ctx.fillStyle = neutral.chalk;
-  for (const n of nodes) {
-    ctx.globalAlpha = 0.12 + 0.25 * n.z;
-    ctx.fillRect(n.x - n.size / 4, n.y - n.size / 4, n.size / 2, n.size / 2);
-  }
-  ctx.globalAlpha = 1;
 
   // Anéis de referência
   ctx.strokeStyle = SYNTAXIS_INK_SCALE[700];

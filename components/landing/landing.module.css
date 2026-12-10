@@ -80,9 +80,6 @@
   color: var(--stx-muted-fg);
   text-wrap: pretty;
 }
-.heroPattern {
-  padding: 0 1.5rem 1.5rem;
-}
 
 /* ---------- Como funciona ---------- */
 .steps {
@@ -263,7 +260,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 4rem 1.5rem 2rem;
+  padding: 4rem 1.5rem;
 }
 .finalTitle {
   font-size: 1.875rem;
@@ -277,9 +274,6 @@
   font-family: var(--stx-font-data);
   font-size: 0.875rem;
   color: color-mix(in oklab, var(--stx-neutral-chalk) 80%, transparent);
-}
-.finalPattern {
-  padding: 0 1.5rem 2rem;
 }
 
 @media (min-width: 640px) {
@@ -338,25 +332,15 @@
   }
 }
 @media (min-width: 1024px) {
-  .hero {
-    min-block-size: 100dvh;
-    grid-template-columns: 1fr 560px;
-    align-items: center;
-  }
-  .heroText {
-    padding-inline-start: 7.5rem;
-  }
-  .heroPattern {
-    padding: 2.5rem 2.5rem 2.5rem 0;
-  }
-  .final {
-    grid-template-columns: 1fr 560px;
-    align-items: center;
+  /* Mesma coluna das seções (.section + .inner): 64rem centrada, 2.5rem de respiro lateral. */
+  .heroText,
+  .finalText {
+    box-sizing: content-box;
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding: 7rem 2.5rem 6rem;
   }
   .finalText {
-    padding: 6rem 2.5rem 6rem 7.5rem;
-  }
-  .finalPattern {
-    padding: 2.5rem 2.5rem 2.5rem 0;
+    padding-block: 6rem;
   }
 }

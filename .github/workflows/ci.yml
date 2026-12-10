@@ -99,8 +99,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Lighthouse — Performance/Acessibilidade/SEO ≥ 90 (/)
+      - name: Lighthouse — Performance ≥ 85, Acessibilidade/SEO ≥ 90 (/)
         run: npm run test:lighthouse
 
-      - name: Lighthouse — 4 rotas × claro/escuro ≥ 90 (Épico 19)
+      - name: Lighthouse — 4 rotas × claro/escuro (Performance ≥ 85, demais ≥ 90)
         run: npm run test:lighthouse:flow

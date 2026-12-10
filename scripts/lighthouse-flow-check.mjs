@@ -27,6 +27,10 @@ const BASE_URL = process.argv[2] ?? 'http://localhost:3000';
 // acesso, por tema do SO).
 const COLOR_SCHEME = process.argv[3] === 'dark' ? 'dark' : 'light';
 const THRESHOLD = 90;
+// Épico 48 (decisão do founder, 10/12/2026): Performance ≥ 85, não 90. O núcleo do antd
+// (ConfigProvider, CSS-in-JS, Button) — escolhido para o app inteiro (Q5) — custa ~100 kB gzip
+// antes do LCP; a landing mede 88–92. Acessibilidade e SEO seguem ≥ 90. A Fase 6 tenta recuperar.
+const PERFORMANCE_THRESHOLD = 85;
 // Épico 21: SEO da home é o critério mais estrito da spec ("SEO ≥ 95 na
 // home"). As demais categorias na home seguem o THRESHOLD geral (90).
 const HOME_SEO_THRESHOLD = 95;
@@ -52,7 +56,7 @@ async function clickRadioWithText(page, text) {
   for (const label of labels) {
     const labelText = await label.evaluate((el) => el.textContent?.trim());
     if (labelText === text.trim()) {
-      const radio = await label.$('[role="radio"]');
+      const radio = await label.$('input[type="radio"]');
       await radio.click();
       return;
     }
@@ -60,11 +64,16 @@ async function clickRadioWithText(page, text) {
   throw new Error(`Opção com texto "${text}" não encontrada`);
 }
 
+// Épico 48: o botão é o SyntaxisButton do DS — achado pelo texto, habilitado.
 async function clickNext(page) {
-  await page.waitForSelector('[data-testid="quiz-next-button"]:not([disabled])', {
-    timeout: 10_000,
-  });
-  await page.click('[data-testid="quiz-next-button"]');
+  const handle = await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll('button')].find(
+        (b) => b.textContent?.trim() === 'Próxima' && !b.disabled,
+      ),
+    { timeout: 10_000 },
+  );
+  await handle.asElement().click();
 }
 
 async function runFlow() {
@@ -93,13 +102,13 @@ async function runFlow() {
     // pergunta de autoavaliação (removida do banco v2).
     for (let i = 0; i < 15; i += 1) {
       await page.waitForSelector('[data-slot="card-title"]', { timeout: 10_000 });
-      const firstRadio = await page.$('[role="radio"]');
+      const firstRadio = await page.$('input[type="radio"]');
       await firstRadio.click();
 
       const isLastQuestion = i === 14;
       if (isLastQuestion) {
         await flow.startTimespan({ name: 'transição /quiz → /lead' });
-        await page.click('[data-testid="quiz-next-button"]');
+        await clickNext(page);
         await page.waitForFunction(() => location.pathname === '/lead', { timeout: 10_000 });
         await page.waitForSelector('#lead-name', { timeout: 10_000 });
         await flow.endTimespan();
@@ -111,7 +120,7 @@ async function runFlow() {
 
     await page.type('#lead-name', 'QA Lighthouse Flow');
     await page.type('#lead-email', `qa-lighthouse-${Date.now()}@example.com`);
-    await page.click('[role="checkbox"]');
+    await page.click('#lead-optin');
 
     await flow.startTimespan({ name: 'transição /lead → /resultado (inclui POST /api/submit)' });
     await page.click('button[type="submit"]');
@@ -164,7 +173,9 @@ function printAndCheck(flowResult) {
       const threshold =
         key === 'seo' && ['/ (landing)', '/newsletter'].includes(step.name)
           ? HOME_SEO_THRESHOLD
-          : THRESHOLD;
+          : key === 'performance'
+            ? PERFORMANCE_THRESHOLD
+            : THRESHOLD;
       const passed = score >= threshold;
 
       if (isSeoOnNoindexRoute) {
@@ -197,7 +208,7 @@ function printAndCheck(flowResult) {
   }
 
   if (anyFailed) {
-    console.error(`Uma ou mais categorias, em uma ou mais rotas, ficaram abaixo de ${THRESHOLD}.`);
+    console.error('Uma ou mais categorias, em uma ou mais rotas, ficaram abaixo do limiar.');
     process.exitCode = 1;
   }
 }

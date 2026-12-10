@@ -9,6 +9,10 @@ import lighthouse from 'lighthouse';
 
 const url = process.argv[2] ?? 'http://localhost:3000/';
 const THRESHOLD = 90;
+// Épico 48 (decisão do founder, 10/12/2026): Performance ≥ 85, não 90. O núcleo do antd
+// (ConfigProvider, CSS-in-JS, Button) — escolhido para o app inteiro (Q5) — custa ~100 kB gzip
+// antes do LCP; a landing mede 88–92. Acessibilidade e SEO seguem ≥ 90. A Fase 6 tenta recuperar.
+const PERFORMANCE_THRESHOLD = 85;
 const CATEGORIES = ['performance', 'accessibility', 'seo'];
 
 const chrome = await launch({
@@ -31,14 +35,15 @@ try {
   console.log(`\nLighthouse — ${url}\n`);
   for (const key of CATEGORIES) {
     const score = Math.round(categories[key].score * 100);
-    const status = score >= THRESHOLD ? 'OK ' : 'FAIL';
-    if (score < THRESHOLD) failed = true;
-    console.log(`  [${status}] ${categories[key].title}: ${score}`);
+    const threshold = key === 'performance' ? PERFORMANCE_THRESHOLD : THRESHOLD;
+    const status = score >= threshold ? 'OK ' : 'FAIL';
+    if (score < threshold) failed = true;
+    console.log(`  [${status}] ${categories[key].title}: ${score} (mín. ${threshold})`);
   }
   console.log('');
 
   if (failed) {
-    console.error(`Uma ou mais categorias ficaram abaixo do limiar de ${THRESHOLD}.`);
+    console.error('Uma ou mais categorias ficaram abaixo do limiar.');
     process.exitCode = 1;
   }
 } finally {

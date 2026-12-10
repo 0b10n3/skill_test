@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { LinkButton } from '@/components/brand/LinkButton';
-import { ThemedPattern } from '@/components/brand/ThemedPattern';
 
-// Épico 45 (F9): 404 da marca. #03 Eco do S, a assinatura, como único pattern.
+// Épico 45 (F9): 404 da marca, sem imagem nem pattern.
 export const metadata: Metadata = {
   title: 'Página não encontrada — Syntaxis Skill Check',
   robots: { index: false, follow: false },
@@ -25,7 +24,6 @@ export default function NotFound() {
         padding: '3.5rem 1.5rem 0',
       }}
     >
-      <ThemedPattern kind="eco" mode="showcase" heightPx={160} />
       <Eyebrow>Erro 404</Eyebrow>
       <h1
         style={{

@@ -273,8 +273,9 @@ recebe `page_view` manual: a Medição Otimizada do fluxo conta as trocas de rot
 SEO nas 3 rotas `noindex` — o próprio audit `is-crawlable` do Lighthouse
 reprova qualquer página `noindex` por definição, então cobrar SEO ali
 contradiria a própria regra de indexação (score continua impresso, só não
-é gate). Performance/acessibilidade/boas práticas seguem ≥ 90 em todas as
-rotas.
+é gate). Acessibilidade e boas práticas seguem ≥ 90 em todas as rotas;
+Performance ≥ 85 desde o Épico 48 (decisão do founder: o núcleo do antd custa
+~100 kB gzip antes do LCP).
 
 ## Setup do MailerLite
 

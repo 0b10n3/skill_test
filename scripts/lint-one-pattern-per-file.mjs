@@ -17,15 +17,13 @@ const PATTERNS = {
   constelacao: /kind="constelacao"|SyntaxisPatternConstellation|buildConstellation/,
   eco: /kind="eco"|SyntaxisPatternSymbolEcho/,
 };
-// O próprio despachante referencia os três.
-const EXCLUDED_FILES = ['components/brand/ThemedPattern.tsx'];
 
 const files = execSync(
   `git ls-files --cached --others --exclude-standard -- ${SCAN_DIRS.join(' ')}`,
   { cwd: rootDir, encoding: 'utf-8' },
 )
   .split('\n')
-  .filter((file) => /\.tsx?$/.test(file) && !EXCLUDED_FILES.includes(file));
+  .filter((file) => /\.tsx?$/.test(file));
 
 const violations = [];
 for (const file of files) {

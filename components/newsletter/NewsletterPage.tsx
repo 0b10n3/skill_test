@@ -5,7 +5,6 @@ import { AuthorBlock } from '@/components/newsletter/AuthorBlock';
 import { PostList } from '@/components/newsletter/PostList';
 import { SubscribeButton } from '@/components/newsletter/SubscribeButton';
 import { Eyebrow } from '@/components/brand/Eyebrow';
-import { ThemedPattern } from '@/components/brand/ThemedPattern';
 import landing from '@/components/landing/landing.module.css';
 import { author } from '@/content/author';
 import {
@@ -125,7 +124,7 @@ export function NewsletterPage({ perfilQuery }: { perfilQuery: PerfilNewsletter 
         </div>
       </section>
 
-      {/* Fechamento em Ink fixa; #02 Constelação viva como o único pattern da página. */}
+      {/* Fechamento em Ink fixa, sem pattern nesta versão. */}
       <section className={`${landing.final} stx-surface-dark`}>
         <div className={landing.finalText}>
           <h2 className={landing.finalTitle}>{FECHAMENTO.titulo}</h2>
@@ -140,9 +139,6 @@ export function NewsletterPage({ perfilQuery }: { perfilQuery: PerfilNewsletter 
             {FECHAMENTO.psDepois}
           </p>
           <p className={css.legal}>{FECHAMENTO.notaLegal}</p>
-        </div>
-        <div className={landing.finalPattern}>
-          <ThemedPattern kind="constelacao" mode="showcase" surfaceTone="ink" heightPx={280} />
         </div>
       </section>
     </main>
