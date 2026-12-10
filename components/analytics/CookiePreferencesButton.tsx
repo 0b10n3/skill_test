@@ -3,11 +3,11 @@
 import { resetConsent } from '@/lib/analytics/consent';
 
 /** Rodapé (Épico 42): reabre a escolha de cookies. O reload tira scripts já carregados e traz o banner de volta. */
-export function CookiePreferencesButton() {
+export function CookiePreferencesButton({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      className="text-left text-foreground hover:underline"
+      className={className}
       onClick={() => {
         resetConsent();
         window.location.reload();

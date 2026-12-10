@@ -4,7 +4,7 @@
 // da marca). A regra continua a mesma: "só muda exatamente o que está na
 // allowlist abaixo, derivada do changelog['3.0.0'] de design/tokens.json".
 //
-// Compara design/archive/tokens-v2.7.0.json (última MENOR da série 2.x,
+// Compara design/archive/tokens-v3.1.0.json (última MENOR da série 2.x,
 // baseline pré-Épico-37) contra design/tokens.json atual. Qualquer
 // `changed`/`removed` fora da allowlist falha o build — foi esse mecanismo
 // que pegou, no Épico 22, uma regressão de contraste não declarada.
@@ -16,23 +16,31 @@ import { diffTokens } from './lib/check-tokens-additive.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-const OLD_PATH = path.join(rootDir, 'design/archive/tokens-v2.7.0.json');
+const OLD_PATH = path.join(rootDir, 'design/archive/tokens-v3.1.0.json');
 const NEW_PATH = path.join(rootDir, 'design/tokens.json');
 
 function loadJson(filePath) {
   return JSON.parse(readFileSync(filePath, 'utf-8'));
 }
 
-// Paths cujo VALOR pode mudar. A v3.0.0 declara "Nenhum $value existente
-// mudou" — a lista fica vazia de propósito.
-const ALLOWED_CHANGED_PATTERNS = [];
+// Allowlist derivada do changelog['4.0.0'] (Épico 48, MAIOR v4.0.0 — fusão com brand/sistema).
+// Cada linha cita a frase do changelog que a autoriza.
+const ALLOWED_CHANGED_PATTERNS = [
+  /^typography\.fontFamily\.(display|body|data)$/, // Jakarta / Inter / Plex Mono (Q1)
+  /^typography\.scale\./, // "typography.scale.* é a do sistema"
+  /^spacing\./, // "spacing.* passa a rem"
+  /^radius\./, // "radius.* é a escala arredondada do sistema (D1)"
+  /^component\.(button|card)\.(radius|padding|paddingX|paddingLg)$/, // button pill, card xl, aliases remapeados
+  /^component\.(band|eyebrow)\.(eyebrowColor|colorOnDark)$/, // Lime → grove.100 (Q3)
+  /^component\.(band\.paddingY|eyebrow\.gapBelow)$/, // aliases remapeados para os mesmos px
+  /^layout\.sectionY(Mobile)?$/, // idem
+  /^motion\.duration\./, // "motion.duration 140/220/360ms"
+  /^pattern\.mesh\./, // "pattern.mesh fica $deprecated"
+];
 
-// Paths que podem ser removidos — todos $deprecated em MENOR anterior.
+// Paths que podem sair: "saem caption, data, dataXl, displayLg, displayXl, displayXxl, label e statNumber".
 const ALLOWED_REMOVED_PATTERNS = [
-  /^shadow\./, // 2.2.0 (S2): a marca não usa sombra
-  /^pattern\.nodeBranch\./, // 2.5.0 (H9): substituído por pattern.mesh
-  /^pattern\.dataGrid\./, // 2.2.0 (P4): é pattern.reticula.fine
-  /^pattern\.reticula\.coarse\./, // 2.3.0 (I9)
+  /^typography\.scale\.(caption|data|dataXl|displayLg|displayXl|displayXxl|label|statNumber)$/,
 ];
 
 const oldTokens = loadJson(OLD_PATH);
@@ -93,11 +101,11 @@ if (unexpectedRemoved.length > 0) {
 
 if (hasError) {
   console.error(
-    '\ndesign/tokens.json diverge do changelog declarado ($extensions["br.com.syntaxis"].changelog["3.0.0"]) — corrija a allowlist deste script (se a mudança for legítima e precisa ser documentada) ou reverta o token (se for uma regressão não intencional).',
+    '\ndesign/tokens.json diverge do changelog declarado ($extensions["br.com.syntaxis"].changelog["4.0.0"]) — corrija a allowlist deste script (se a mudança for legítima e precisa ser documentada) ou reverta o token (se for uma regressão não intencional).',
   );
   process.exitCode = 1;
 } else {
-  console.log('✓ check-tokens-breaking: diff v2.7.0 → v3.x coincide exatamente com o changelog.');
+  console.log('✓ check-tokens-breaking: diff v3.1.0 → v4.x coincide exatamente com o changelog.');
   console.log(
     `  ${changed.length} token(s) alterado(s), ${removed.length} removido(s), ${added.length} novo(s) — todos dentro do declarado.`,
   );

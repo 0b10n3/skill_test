@@ -1,4 +1,4 @@
-import { Progress } from '@/components/ui/progress';
+import css from './quiz.module.css';
 
 const TOTAL_QUESTIONS = 15;
 
@@ -7,12 +7,16 @@ interface ProgressBarProps {
 }
 
 export function ProgressBar({ currentQuestionNumber }: ProgressBarProps) {
-  const value = (currentQuestionNumber / TOTAL_QUESTIONS) * 100;
-
   return (
-    <div className="w-full max-w-lg" aria-live="polite">
-      <Progress value={value} aria-label="Progresso do quiz" />
-      <p className="mt-2 font-mono text-sm text-muted-foreground">
+    <div className={css.progress} aria-live="polite">
+      <progress
+        className="stx-progress"
+        value={currentQuestionNumber}
+        max={TOTAL_QUESTIONS}
+        aria-label="Progresso do quiz"
+        style={{ inlineSize: '100%' }}
+      />
+      <p className={`${css.status} metric`} style={{ marginBlockStart: '0.5rem' }}>
         Pergunta {currentQuestionNumber} de {TOTAL_QUESTIONS}
       </p>
     </div>

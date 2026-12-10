@@ -1,17 +1,17 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
+import { SyntaxisButton, type SyntaxisButtonProps } from '@syntaxis/antd-theme';
 import { CTA_INSCRICAO } from '@/content/newsletter';
 import { track, type TrackParams } from '@/lib/analytics/track';
 import { substackSubscribeUrl } from '@/lib/substack';
-import { cn } from '@/lib/utils';
 
 interface SubscribeButtonProps {
   posicao: string;
   params?: TrackParams;
-  variant?: 'default' | 'outline';
-  size?: 'default' | 'lg';
-  className?: string;
+  variant?: SyntaxisButtonProps['variant'];
+  size?: SyntaxisButtonProps['size'];
+  fullWidth?: boolean;
+  onDarkSurface?: boolean;
   children?: React.ReactNode;
 }
 
@@ -22,21 +22,25 @@ interface SubscribeButtonProps {
 export function SubscribeButton({
   posicao,
   params,
-  variant = 'default',
+  variant = 'cta-lime',
   size = 'lg',
-  className,
+  fullWidth,
+  onDarkSurface,
   children = CTA_INSCRICAO,
 }: SubscribeButtonProps) {
   return (
-    <Button
+    <SyntaxisButton
       variant={variant}
       size={size}
-      className={cn('w-full sm:w-fit', className)}
+      fullWidth={fullWidth}
+      onDarkSurface={onDarkSurface}
+      href={substackSubscribeUrl(posicao)}
+      target="_blank"
+      rel="noopener noreferrer"
       onClick={() => track('cta_offer_click', { ...params, posicao })}
-      render={<a href={substackSubscribeUrl(posicao)} target="_blank" rel="noopener noreferrer" />}
     >
       {children}
-      <span className="sr-only"> (abre em nova aba)</span>
-    </Button>
+      <span className="visually-hidden"> (abre em nova aba)</span>
+    </SyntaxisButton>
   );
 }

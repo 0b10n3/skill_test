@@ -1,8 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Eyebrow } from '@/components/ui/eyebrow';
+import { useMemo } from 'react';
+import {
+  BentoCard,
+  SYNTAXIS_INK_SCALE,
+  SYNTAXIS_PALETTE,
+  SYNTAXIS_TYPOGRAPHY,
+  SyntaxisEChart,
+  useSyntaxisTheme,
+  withAlpha,
+} from '@syntaxis/antd-theme';
 import {
   CATEGORY_LABEL,
   CATEGORY_LABEL_SHORT,
@@ -12,14 +19,7 @@ import {
 } from '@/content/relatorio';
 import type { DimensaoDiagnostico } from '@/lib/diagnostico';
 import type { KnowledgeCategory } from '@/lib/types';
-import {
-  Legend,
-  PolarAngleAxis,
-  PolarGrid,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-} from 'recharts';
+import css from './result.module.css';
 
 interface RadarSectionProps {
   dimensoes: DimensaoDiagnostico[];
@@ -30,125 +30,112 @@ interface RadarSectionProps {
   dimensaoDominante: KnowledgeCategory;
 }
 
-function usePrefersReducedMotion(): boolean {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+const EXPECTATIVA = Math.round(EXPECTATIVA_DO_NIVEL * 100);
 
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(query.matches);
-    const listener = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
-    query.addEventListener('change', listener);
-    return () => query.removeEventListener('change', listener);
-  }, []);
-
-  return prefersReducedMotion;
+/** Cores do radar do DS (SyntaxisSkillRadarChart): Forest no claro, Lime no escuro. */
+export function radarColors(isDark: boolean) {
+  return {
+    perfil: isDark ? SYNTAXIS_PALETTE.lime[500] : SYNTAXIS_PALETTE.forest[500],
+    perfilArea: withAlpha(isDark ? SYNTAXIS_PALETTE.lime[500] : SYNTAXIS_PALETTE.grove[500], 0.22),
+    expectativa: isDark ? SYNTAXIS_INK_SCALE[300] : SYNTAXIS_PALETTE.neutral.slate,
+    anel: isDark ? SYNTAXIS_INK_SCALE[700] : SYNTAXIS_PALETTE.neutral.mist,
+    rotulo: isDark ? SYNTAXIS_PALETTE.neutral.chalk : SYNTAXIS_PALETTE.neutral.ink,
+  };
 }
 
 export function RadarSection({ dimensoes, dimensaoDominante }: RadarSectionProps) {
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const { resolvedMode } = useSyntaxisTheme();
   const temDestaque = dimensoes.find((d) => d.category === dimensaoDominante)?.etiqueta === 'forte';
-  const data = dimensoes.map((d) => ({
-    dimensao: CATEGORY_LABEL_SHORT[d.category],
-    seuPerfil: Math.round(d.score * 100),
-    expectativa: Math.round(EXPECTATIVA_DO_NIVEL * 100),
-  }));
+
+  const option = useMemo(() => {
+    const c = radarColors(resolvedMode === 'dark');
+    return {
+      legend: {
+        bottom: 0,
+        icon: 'roundRect',
+        itemWidth: 14,
+        itemHeight: 3,
+        textStyle: { color: c.rotulo, fontSize: 12 },
+      },
+      radar: {
+        shape: 'polygon',
+        splitNumber: 3,
+        radius: '62%',
+        center: ['50%', '48%'],
+        indicator: dimensoes.map((d) => ({ name: CATEGORY_LABEL_SHORT[d.category], max: 100 })),
+        axisName: {
+          fontFamily: SYNTAXIS_TYPOGRAPHY.fontFamily.data,
+          fontSize: 11,
+          color: c.rotulo,
+        },
+        splitLine: { lineStyle: { color: c.anel } },
+        splitArea: { show: false },
+        axisLine: { lineStyle: { color: c.anel } },
+      },
+      series: [
+        {
+          type: 'radar',
+          data: [
+            {
+              name: 'Expectativa do nível',
+              value: dimensoes.map(() => EXPECTATIVA),
+              symbol: 'none',
+              itemStyle: { color: c.expectativa },
+              lineStyle: { color: c.expectativa, width: 1.6, type: 'dashed' },
+            },
+            {
+              name: 'Seu perfil',
+              value: dimensoes.map((d) => Math.round(d.score * 100)),
+              symbol: 'circle',
+              symbolSize: 6,
+              itemStyle: { color: c.perfil },
+              lineStyle: { color: c.perfil, width: 2.4 },
+              areaStyle: { color: c.perfilArea },
+            },
+          ],
+        },
+      ],
+    };
+  }, [dimensoes, resolvedMode]);
 
   return (
-    <Card className="w-full">
-      <CardHeader>
-        <Eyebrow>Radar</Eyebrow>
-        <CardTitle className="font-display text-lg text-foreground">
-          Radar de competências
-        </CardTitle>
-        <CardDescription>Seu perfil comparado à expectativa do seu nível</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {/*
-          inert (não só aria-hidden): o SVG do Recharts inclui elementos
-          focáveis por padrão — inert remove tanto da árvore de
-          acessibilidade quanto da ordem de tab. A leitura real acontece
-          pela tabela visually-hidden logo abaixo.
-        */}
-        <div
-          inert
-          className="h-56 w-full sm:h-80 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700"
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <RadarChart
-              data={data}
-              outerRadius="65%"
-              margin={{ top: 16, right: 24, bottom: 16, left: 24 }}
-            >
-              <PolarGrid stroke="var(--border)" />
-              <PolarAngleAxis
-                dataKey="dimensao"
-                tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-              />
-              <Radar
-                name="Expectativa do nível"
-                dataKey="expectativa"
-                stroke="var(--muted-foreground)"
-                strokeDasharray="4 4"
-                fill="transparent"
-                dot={false}
-                isAnimationActive={false}
-              />
-              <Radar
-                // Grove fixo (não --primary, que é Forest no Light Mode) —
-                // Grove é a cor de "ação" da marca (DESIGN.md §4.1),
-                // mesmo token usado na barra de Progress (Épico 15).
-                name="Seu perfil"
-                dataKey="seuPerfil"
-                stroke="var(--color-semantic-progress-bar)"
-                fill="var(--color-semantic-progress-bar)"
-                fillOpacity={0.35}
-                isAnimationActive={!prefersReducedMotion}
-                animationDuration={600}
-              />
-              <Legend
-                wrapperStyle={{ fontSize: 12, color: 'var(--muted-foreground)' }}
-                iconType="line"
-              />
-            </RadarChart>
-          </ResponsiveContainer>
-        </div>
+    <BentoCard
+      as="section"
+      eyebrow="Radar"
+      title="Radar de competências"
+      headingLevel={2}
+      description="Seu perfil comparado à expectativa do seu nível"
+      elevation="none"
+    >
+      {/* decorative: o gráfico sai da árvore de acessibilidade; a leitura real é a tabela abaixo. */}
+      <SyntaxisEChart option={option} decorative ariaLabel="" heightPx={300} />
 
-        <p className="text-sm text-foreground">
-          {temDestaque ? RADAR_SUMMARY[dimensaoDominante] : RADAR_SUMMARY_SEM_DESTAQUE}
-        </p>
+      <p className={css.text}>
+        {temDestaque ? RADAR_SUMMARY[dimensaoDominante] : RADAR_SUMMARY_SEM_DESTAQUE}
+      </p>
 
-        {/*
-          Alternativa textual acessível — mesmos dados do gráfico, sempre
-          presente para leitor de tela. sr-only precisa ficar num <div>
-          envolvendo a tabela, não na própria <table>: a legenda (<caption>)
-          herda o white-space: nowrap do sr-only e tem regra própria de
-          dimensionamento que ignora table-layout: fixed, escapando da caixa
-          de 1px e vazando como overflow horizontal do documento.
-        */}
-        <div className="sr-only">
-          <table>
-            <caption>
-              Comparação entre seu perfil e a expectativa do seu nível, por dimensão
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Dimensão</th>
-                <th scope="col">Seu perfil</th>
-                <th scope="col">Expectativa do nível</th>
+      {/* visually-hidden num <div>, não na <table>: a <caption> escaparia da caixa de 1px. */}
+      <div className="visually-hidden">
+        <table>
+          <caption>Comparação entre seu perfil e a expectativa do seu nível, por dimensão</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dimensão</th>
+              <th scope="col">Seu perfil</th>
+              <th scope="col">Expectativa do nível</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dimensoes.map((d) => (
+              <tr key={d.category}>
+                <th scope="row">{CATEGORY_LABEL[d.category]}</th>
+                <td>{Math.round(d.score * 100)}%</td>
+                <td>{EXPECTATIVA}%</td>
               </tr>
-            </thead>
-            <tbody>
-              {dimensoes.map((d) => (
-                <tr key={d.category}>
-                  <th scope="row">{CATEGORY_LABEL[d.category]}</th>
-                  <td>{Math.round(d.score * 100)}%</td>
-                  <td>{Math.round(EXPECTATIVA_DO_NIVEL * 100)}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </CardContent>
-    </Card>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </BentoCard>
   );
 }

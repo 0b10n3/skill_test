@@ -1,20 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CheckCircle2, XCircle } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Card } from '@/components/ui/card';
-import { Eyebrow } from '@/components/ui/eyebrow';
+import { CheckCircle2, ChevronDown, XCircle } from 'lucide-react';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 import { CATEGORY_LABEL } from '@/content/relatorio';
 import { splitCodeTerms } from '@/lib/highlight-code-terms';
 import type { KnowledgeCategory, QuestionReviewItem } from '@/lib/types';
-
-const GABARITO_VALUE = 'gabarito';
+import css from './result.module.css';
 
 /** Termos técnicos/código embutidos na explicação (S6, Épico 18) em IBM Plex Mono. */
 function ExplanationText({ text }: { text: string }) {
@@ -22,7 +14,7 @@ function ExplanationText({ text }: { text: string }) {
     <>
       {splitCodeTerms(text).map((segment, index) =>
         segment.isCode ? (
-          <code key={index} className="font-data text-foreground">
+          <code key={index} className={css.code}>
             {segment.text}
           </code>
         ) : (
@@ -34,33 +26,22 @@ function ExplanationText({ text }: { text: string }) {
 }
 
 /**
- * O gabarito abre automaticamente na impressão. CSS não resolve isso: o
- * atributo HTML `hidden` (usado pelo painel do accordion quando fechado)
- * tem uma regra `!important` na folha de estilo do próprio navegador que
- * nenhum `!important` de autor consegue sobrepor — a única forma real de
- * "expandir para impressão" é abrir o accordion de fato via estado.
- *
- * Usa `matchMedia('print')`, não os eventos `beforeprint`/`afterprint`:
- * esses eventos só disparam numa impressão real (window.print()/Ctrl+P), e
- * não são acionados por `page.emulateMedia({ media: 'print' })` do
- * Playwright — o que tornaria o comportamento impossível de testar em E2E.
- * `matchMedia('print').matches` reflete corretamente o media emulado.
+ * O gabarito abre automaticamente na impressão: o atributo `hidden` do painel fechado tem regra
+ * `!important` do próprio navegador, então só abrir de fato (estado) resolve. `matchMedia('print')`
+ * e não `beforeprint`: o `page.emulateMedia({ media: 'print' })` do Playwright só aciona o primeiro.
  */
-function usePrintOpensAccordion(): [string[], (value: string[]) => void] {
-  const [openValues, setOpenValues] = useState<string[]>([]);
+function usePrintOpensPanel(): [boolean, (open: boolean) => void] {
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia('print');
-    if (query.matches) setOpenValues([GABARITO_VALUE]);
-
-    const listener = (event: MediaQueryListEvent) => {
-      setOpenValues(event.matches ? [GABARITO_VALUE] : []);
-    };
+    if (query.matches) setOpen(true);
+    const listener = (event: MediaQueryListEvent) => setOpen(event.matches);
     query.addEventListener('change', listener);
     return () => query.removeEventListener('change', listener);
   }, []);
 
-  return [openValues, setOpenValues];
+  return [open, setOpen];
 }
 
 interface AnswerReviewProps {
@@ -89,75 +70,71 @@ function groupByDimension(
 
 export function AnswerReview({ gabarito }: AnswerReviewProps) {
   const groups = groupByDimension(gabarito);
-  const [openValues, setOpenValues] = usePrintOpensAccordion();
+  const [open, setOpen] = usePrintOpensPanel();
 
   return (
-    <section aria-labelledby="answer-review-heading" className="w-full">
-      <h2 id="answer-review-heading" className="sr-only">
+    <section aria-labelledby="answer-review-heading" className={css.block}>
+      <h2 id="answer-review-heading" className="visually-hidden">
         Gabarito comentado
       </h2>
-      <Eyebrow className="mb-1">Gabarito</Eyebrow>
-      <Accordion value={openValues} onValueChange={setOpenValues}>
-        <AccordionItem value={GABARITO_VALUE}>
-          <AccordionTrigger className="font-display text-base text-foreground">
-            Revisar minhas respostas
-          </AccordionTrigger>
-          <AccordionContent>
-            <div className="flex flex-col gap-4">
-              {groups.map((group) => (
-                <div key={group.category} className="flex flex-col gap-2">
-                  <h3 className="font-display text-sm text-foreground">
-                    {CATEGORY_LABEL[group.category]}
-                  </h3>
-                  {group.items.map((item) => {
-                    const selectedOption = item.options.find(
-                      (option) => option.id === item.selectedOptionId,
-                    );
-                    const correctOption = item.options.find(
-                      (option) => option.id === item.correctOptionId,
-                    );
+      <Eyebrow>Gabarito</Eyebrow>
+      {/* data-slot mantidos: seletores dos specs E2E (gabarito e impressão). */}
+      <h3 style={{ margin: 0 }}>
+        <button
+          type="button"
+          data-slot="accordion-trigger"
+          className={css.trigger}
+          aria-expanded={open}
+          aria-controls="gabarito-painel"
+          onClick={() => setOpen(!open)}
+        >
+          Revisar minhas respostas
+          <ChevronDown aria-hidden size={18} className={css.chevron} />
+        </button>
+      </h3>
+      <div id="gabarito-painel" data-slot="accordion-content" hidden={!open} className={css.panel}>
+        {groups.map((group) => (
+          <div key={group.category} className={css.block}>
+            <h4 className={css.h3}>{CATEGORY_LABEL[group.category]}</h4>
+            {group.items.map((item) => {
+              const selectedOption = item.options.find(
+                (option) => option.id === item.selectedOptionId,
+              );
+              const correctOption = item.options.find(
+                (option) => option.id === item.correctOptionId,
+              );
+              const Icon = item.correct ? CheckCircle2 : XCircle;
 
-                    return (
-                      <Card key={item.questionId} size="sm" className="gap-2">
-                        <div className="flex items-start gap-2 px-(--card-spacing)">
-                          {item.correct ? (
-                            <CheckCircle2
-                              aria-hidden
-                              className="mt-0.5 size-4 shrink-0 text-semantic-success"
-                            />
-                          ) : (
-                            <XCircle
-                              aria-hidden
-                              className="mt-0.5 size-4 shrink-0 text-semantic-warning"
-                            />
-                          )}
-                          <div className="flex flex-col gap-1">
-                            <p className="text-sm font-medium text-foreground">{item.question}</p>
-                            <p className="text-xs text-muted-foreground">
-                              <span className="sr-only">Status: </span>
-                              {item.correct ? 'Correta' : 'Incorreta'} — sua resposta:{' '}
-                              {selectedOption?.text ?? 'não respondida'}
-                              {!item.correct && correctOption && (
-                                <>
-                                  {' '}
-                                  · resposta correta: <strong>{correctOption.text}</strong>
-                                </>
-                              )}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              <ExplanationText text={item.explanation} />
-                            </p>
-                          </div>
-                        </div>
-                      </Card>
-                    );
-                  })}
+              return (
+                <div key={item.questionId} className={css.reviewItem}>
+                  <Icon
+                    aria-hidden
+                    size={16}
+                    className={`${css.reviewIcon} ${item.correct ? css.ok : css.wrong}`}
+                  />
+                  <div>
+                    <p className={`${css.text} ${css.strong}`}>{item.question}</p>
+                    <p className={css.small}>
+                      <span className="visually-hidden">Status: </span>
+                      {item.correct ? 'Correta' : 'Incorreta'} — sua resposta:{' '}
+                      {selectedOption?.text ?? 'não respondida'}
+                      {!item.correct && correctOption && (
+                        <>
+                          {' '}
+                          · resposta correta: <strong>{correctOption.text}</strong>
+                        </>
+                      )}
+                    </p>
+                    <p className={css.small}>
+                      <ExplanationText text={item.explanation} />
+                    </p>
+                  </div>
                 </div>
-              ))}
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

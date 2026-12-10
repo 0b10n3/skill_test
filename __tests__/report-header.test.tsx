@@ -19,7 +19,7 @@ function renderHeader(classificacao: Classification, participantName = 'Fulano d
 }
 
 /**
- * S1 — Lime (achievement) só no selo "Acima da expectativa"; nunca destructive para
+ * S1 — Lime só no selo "Acima da expectativa"; nunca destructive para
  * qualificar o resultado da pessoa. Épico 43: veredito com o primeiro nome, número
  * "N de 15" e selo com rótulo relativo ao nível.
  */
@@ -29,14 +29,14 @@ describe('ReportHeader', () => {
     (classificacao) => {
       renderHeader(classificacao);
       const badge = screen.getByTestId('score-classificacao');
-      expect(badge.dataset.variant).not.toBe('achievement');
-      expect(badge.dataset.variant).not.toBe('destructive');
+      expect(badge.dataset.tone).not.toBe('lime');
+      expect(badge.dataset.tone).not.toBe('error');
     },
   );
 
-  it('classificação "alto" usa a variante achievement (Lime)', () => {
+  it('classificação "alto" usa o selo Lime', () => {
     renderHeader('alto');
-    expect(screen.getByTestId('score-classificacao').dataset.variant).toBe('achievement');
+    expect(screen.getByTestId('score-classificacao').dataset.tone).toBe('lime');
   });
 
   it('nenhuma classificação usa sombra (DESIGN.md v4.0)', () => {
@@ -68,7 +68,8 @@ describe('ReportHeader', () => {
 
   it('o logo existe só para a impressão', () => {
     renderHeader('medio');
-    expect(screen.getByRole('img', { name: 'Syntaxis' }).className).toMatch(/hidden print:/);
+    const logo = screen.getByRole('img', { name: /Syntaxis/ });
+    expect(logo.closest('[data-print-only]')).not.toBeNull();
   });
 });
 

@@ -31,7 +31,7 @@ function pointAt(index: number, fraction: number): [number, number] {
 /**
  * Mini-radar renderizado (não screenshot) para o tile de evidência de
  * "mercados-produtos" na landing (DESIGN.md v1.1 §4.4.6) — SVG puro (sem
- * Recharts) para não pesar o orçamento de performance da landing (GOLIVE.md,
+ * ECharts) para não pesar o orçamento de performance da landing (GOLIVE.md,
  * achado do Épico 13). Mostra o mesmo formato/eixos do radar real de
  * `/resultado` (RadarSection.tsx), com forma ilustrativa explicitamente
  * rotulada — nunca dado real de um usuário.
@@ -45,7 +45,7 @@ export function MiniRadarTile({ highlight }: { highlight: KnowledgeCategory }) {
       viewBox="0 0 200 200"
       role="img"
       aria-label="Radar ilustrativo de competências, com cinco eixos: mercados e produtos, matemática quantitativa, dados e programação, IA aplicada, risco e regulação."
-      className="h-full w-full max-w-[220px]"
+      style={{ inlineSize: '100%', maxInlineSize: 220, blockSize: 'auto' }}
     >
       {RINGS.map((fraction) => {
         const ringPoints = AXES.map((_, i) => pointAt(i, fraction).join(',')).join(' ');
@@ -54,7 +54,7 @@ export function MiniRadarTile({ highlight }: { highlight: KnowledgeCategory }) {
             key={fraction}
             points={ringPoints}
             fill="none"
-            stroke="var(--border)"
+            stroke="var(--stx-border)"
             strokeWidth="1"
           />
         );
@@ -68,16 +68,16 @@ export function MiniRadarTile({ highlight }: { highlight: KnowledgeCategory }) {
             y1={CENTER}
             x2={x}
             y2={y}
-            stroke="var(--border)"
+            stroke="var(--stx-border)"
             strokeWidth="1"
           />
         );
       })}
       <polygon
         points={dataPath}
-        fill="var(--color-grove-500)"
+        fill="var(--stx-grove-500)"
         fillOpacity={0.3}
-        stroke="var(--color-grove-500)"
+        stroke="var(--stx-grove-500)"
         strokeWidth="2"
         strokeLinejoin="round"
       />
@@ -89,7 +89,7 @@ export function MiniRadarTile({ highlight }: { highlight: KnowledgeCategory }) {
             cx={x}
             cy={y}
             r={isHighlight ? 5 : 3}
-            fill={isHighlight ? 'var(--color-lime-700)' : 'var(--color-grove-500)'}
+            fill={isHighlight ? 'var(--stx-fg)' : 'var(--stx-grove-500)'}
           />
         );
       })}
@@ -102,8 +102,12 @@ export function MiniRadarTile({ highlight }: { highlight: KnowledgeCategory }) {
             y={y}
             textAnchor="middle"
             dominantBaseline="middle"
-            className="fill-muted-foreground font-data"
-            style={{ fontSize: '11px', fontWeight: category === highlight ? 700 : 400 }}
+            style={{
+              fill: 'var(--stx-muted-fg)',
+              fontFamily: 'var(--stx-font-data)',
+              fontSize: '11px',
+              fontWeight: category === highlight ? 700 : 400,
+            }}
           >
             {CATEGORY_LABEL_SHORT[category]}
           </text>

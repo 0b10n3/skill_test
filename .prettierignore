@@ -6,3 +6,6 @@ specs/
 design/contrast-report.md
 # cópia byte a byte de brand/DESIGN.md (gate check-brand-sync, Épico 37): formatar quebraria a cópia
 DESIGN.md
+# cópia do pacote do design system (brand/sistema, npm run pack:theme): não formatar aqui
+vendor/
+design/tokens.json

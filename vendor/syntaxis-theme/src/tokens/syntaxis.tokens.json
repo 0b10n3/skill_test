@@ -1,0 +1,1576 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Syntaxis Design Tokens v4.0.0 — SSOT de valores da marca, lido por brand/sistema (Ant Design v6), pelo gerador social e pelos apps. Regras e racional em brand/DESIGN.md. Metadado de projeto (versão, changelog, fontes) em $extensions[\"br.com.syntaxis\"].",
+  "$extensions": {
+    "br.com.syntaxis": {
+      "name": "Syntaxis Design Tokens",
+      "version": "4.0.0",
+      "format": "DTCG (Design Tokens Community Group) — $value / $type",
+      "sources": [
+        "syntaxis_brand_book_v1.md",
+        "DESIGN.md v2.0",
+        "_insumos/tokens.json v2.0.0 (founder)",
+        "DESIGN.md v3.1",
+        "agy_lab DS v4.0 (inkScale)",
+        "brand/sistema (DS v4.0 do agy_lab, Ant Design v6) — fundido nesta versão"
+      ],
+      "changelog": {
+        "4.0.0": "Versão MAIOR — fusão com o DS do agy_lab (brand/sistema), decisões do founder de 10/12/2026 (revisao-2026-12/). brand/sistema passa a LER este arquivo; o tokens.v4.json próprio deixa de existir. QUEBRAS: typography.fontFamily.{display,body,data} passam a Plus Jakarta Sans / Inter / IBM Plex Mono (tela e social, Q1); o trio antigo fica em typography.fontFamily.print.* (LaTeX). typography.scale.* é a do sistema (heading1–3, bodyLg, body, bodySm, eyebrow, dataMono, displayHero, displaySection, kpiHero); saem caption, data, dataXl, displayLg, displayXl, displayXxl, label e statNumber. spacing.* passa a rem com 2xs e 4xl novos (xs 8px, sm 12px, md 16px, lg 24px, xl 32px, 2xl 48px, 3xl 64px, 4xl 96px); os aliases de component.* e layout.* foram remapeados para manter os mesmos px. radius.* é a escala arredondada do sistema (X-RAIO, D1): none, xs 6, sm 10, md 12, lg 16, xl 20, 2xl 24, pill; radius.full fica. component.button.radius → {radius.pill}; component.card.radius → {radius.xl}. motion.duration 140/220/360ms e easing.spring novo. ADIÇÕES: elevation.* (Q2 — app e site; peça social e LaTeX seguem sem sombra). pattern.* reescrito: #01 frontier, #02 constellation, #03 echo, loopSeconds; growthLine e reticula.fine (textura auxiliar C) ficam; pattern.mesh fica $deprecated até a Fase 4 trocar o gerador social. Lime (Q3): component.eyebrow.colorOnDark e component.band.eyebrowColor saem do Lime para grove.100; gradient.ambient.lime fica $deprecated.",
+        "3.2.0": "Versão MENOR — só adições; nenhum $value existente mudou. DESIGN.md v4.2 (10/12/2026), decisão do founder sobre a avaliação do agy_lab (DS v4.0): o tema escuro passa a ser escolhido por superfície. ADIÇÕES: color.inkScale.* (950, 900, 850, 800, 750, 700, 400, 300 — degraus neutros de Ink, vindos de agy_lab/src/design-system/tokens/syntaxis.tokens.v4.json) e color.theme.darkData.* (tema escuro das superfícies de dados do app). color.theme.dark continua sendo o tema escuro institucional (#00120A); só a $description mudou. Correção em relação ao v4 do agy_lab: darkData.input = inkScale.400 (4,27:1 sobre Ink), não inkScale.700 (1,43:1, reprova WCAG 1.4.11). Contrastes medidos em DESIGN.md §4.1.",
+        "3.1.0": "Versão MENOR — só ajuste de $description; nenhum $value mudou. DESIGN.md v4.1 (31/10/2026): o escopo do grupo illustration.* passa a incluir qualquer seção de apps/skill_test e do site (DESIGN.md §5.1), por decisão do founder que revoga I8 (REVOGACOES.md §4.3).",
+        "3.0.0": "Versão MAIOR — rodada 5 (DESIGN.md v4.0, 30/10/2026). REMOÇÕES (todas $deprecated em MENOR anterior): shadow.* (2.2.0, S2), pattern.nodeBranch (2.5.0, H9), pattern.dataGrid (2.2.0, P4), pattern.reticula.coarse (2.3.0, I9). ADIÇÕES: typography.fontWeight.semibold (600) e extrabold (800); pattern.reticula.fine.colorLight (slate) e colorOnDark (mist); component.hairline.colorSocial (grove.500); grupo social.* (inclui social.eyebrowOnDark = grove.300) (formatos, zonas seguras, banda, escala tipográfica, teto de Lime de sistema, escala de pattern). DEPRECIAÇÃO: pattern.reticula.fine.color (use colorLight/colorOnDark; o valor não mudou). Nenhum $value existente mudou. Medidas: brand/revisao-2026-r5/lab/src/dados/medidas-fase2.json e checks-v4.json.",
+        "2.7.0": "Versão MENOR — só ajuste de $description; nenhum $value mudou. Rodada 4 da revisão de marca (06/09/2026), amplitude estreita (CHECKPOINT 0, brand/revisao-2026/00-linha-zero.md): o $description do grupo illustration.* passa a nomear a exceção formal da capa de brand/templates/livro (DESIGN.md v3.1 §7.7) — collage já era usado ali desde 04/09/2026 por pedido do founder, mas nunca havia sido propagado ao token que declara o escopo. Consumidor primário continua pipelines/hemingway. Ver REVOGACOES.md I12.",
+        "2.6.0": "Versão MENOR — só troca de $value em typography.fontFamily (display/body/data); typography.fontWeight e typography.scale INTOCADOS (as três fontes novas cobrem a mesma escala de peso light/regular/medium/bold sem reestruturação). Trio anterior (Space Grotesk/Hanken Grotesk/Space Mono) substituído por Montserrat/Source Sans 3/IBM Plex Mono — motivo real: as três fontes antigas não estão disponíveis na biblioteca de fontes do Brand Kit nativo do Canva desta conta, e o Canva é ferramenta de produção ativa do sistema de marca. Trio novo verificado em duas frentes antes de escolhido: (1) disponível no Canva; (2) compatível com pdfLaTeX via pacotes CTAN reais (montserrat, sourcesanspro/SourceSans, plex — não plex-otf, que é Xe/LuaLaTeX-only). Lato foi cogitado e descartado para o papel de corpo por faltar os pesos 500/600 que a escala de heading2/heading3/label exige (font-data.json local do Next.js usado como fonte de verdade dos pesos disponíveis, não estimativa). Pedido do founder, 04/09/2026. Ver REVOGACOES.md H10.",
+        "2.5.0": "Versão MENOR — só ADIÇÃO e DEPRECIAÇÃO; nenhum $value de token pré-existente mudou. Novo grupo 'pattern.mesh' (cellSize alias de {spacing.lg}, strokeWidth, color, opacityOnText, opacityDecorativeMin/Max) substitui 'pattern.nodeBranch' como padrão decorativo primário do sistema — pedido direto do founder, 04/09/2026. 'pattern.nodeBranch' fica $deprecated no grupo inteiro (mesma política desde v2.1.0: depreciar em MENOR, nunca remover sem MAJOR anunciada); não tinha consumidor decorativo real em produção no momento da troca. Cor de mesh (grove.500) escolhida por teste visual real nesta rodada, não copiada de nodeBranch por hábito — é a única cor de pattern que mantém contraste sobre Chalk e Deep Forest sem token por tema.",
+        "2.4.0": "Versão MENOR — só adição; nenhum $value existente mudou. Novo grupo top-level 'gradient.ambient' (forest, lime): dois presets radiais de baixa opacidade para a exceção nomeada de DESIGN.md v3.0 §4.5 (gradiente/glow como camada de ambiente de fundo, nunca em componente ou atrás de texto direto — revoga a proibição total que estava em vigor desde a v2.0.0, ver REVOGACOES.md H8). Decisão do founder, 04/09/2026.",
+        "2.3.0": "Versão MENOR — só DEPRECIAÇÃO e ajuste de $description; nenhum $value mudou. Rodada 3 da revisão de marca (04/09/2026). (1) pattern.reticula.coarse fica $deprecated: A6 (separação estrita) confirmada pelo founder — patterns continuam só vetoriais/sistema, a camada de ilustração não deriva mais de um token de pattern compartilhado, é construída peça a peça. (2) O grupo illustration.* e seus tokens de pilha tiveram o $description apertado para nomear o único consumidor real (pipelines/hemingway) — decisão do founder: collage/paper cut nunca aparece em apps/skill_test nem no site. Ver brand/revisao-2026/03-proposta.md (Bloco A6, Bloco B1).",
+        "2.0.0": "Versão MAIOR (breaking) por decisão do founder — Forest, Grove e todos os neutros/semânticos de feedback INTOCADOS. (1) color.amber removida; entra color.lime (#CDF163 e escala) assumindo os papéis de ação e conquista; cream aposentado (usar lime.100); shadow.amber → shadow.lime; pattern.growthLine em lime; theme.*.accent → lime com accentForeground Ink nos dois temas. (2) radius reformulado para cantos retos: none/sm(2px)/full(exclusivo avatar/logo) apenas; md/lg/xl/pill removidos; component.button.radius e component.card.radius = 0. (3) Tipografia: display DM Serif Display → Space Grotesk; body DM Sans → Hanken Grotesk; data Space Mono mantida; displayXl perde o itálico (Space Grotesk não possui itálico — ênfase via component.highlight, agora sempre lime). MESCLADO MANUALMENTE (mesmo processo do Épico 20-21 para a v1.2.0): o tokens.json v2.0.0 entregue pelo founder, como o de v1.2.0 antes dele, não incluía os tokens de contraste AA acrescentados incrementalmente nos Épicos 14/15/18/20 (semantic.errorText, semantic.progressBar, semantic.progressTrack, theme.*.errorText, theme.*.linkForeground, theme.*.achievementForeground, theme.*.attentionText) — omiti-los apagaria correções de contraste reais sem nenhuma declaração no changelog. Preservados byte a byte onde não têm relação com Amber/Lime (errorText, linkForeground, progressBar, progressTrack); achievementForeground e attentionText foram migrados para a escala lime na mesma posição relativa que ocupavam na escala amber (achievementForeground: 900 no claro / 100 no escuro; attentionText: 700 no claro / 300 no escuro) — contraste recalculado e verde (ver design/contrast-report.md e scripts/check-tokens-breaking.mjs). Nenhum desses seis tokens está listado individualmente no texto acima porque nenhum deles muda de significado — é a mesma calibração de acessibilidade da v1.2.0, só re-expressa nos primitivos novos onde a família trocou. ACHADO REAL (scripts/check-tokens-breaking.mjs pegou isso comparando contra design/archive/tokens-v1.2.0.json): o tokens.json v2.0.0 do founder também revertia color.theme.light.secondary e color.theme.dark.primary de grove.700 para grove.500 — a mesma regressão de contraste do Épico 14 (texto normal sobre esse par só atinge AA em Grove-700/4.95:1; Grove-500/chalk fica em 3.16:1), não declarada no changelog e sem nenhuma relação com as três mudanças estruturais do épico. Grove-500 como primitivo não mudou; só os dois aliases voltaram ao Grove-700 já corrigido. Sem esse achado, Forest/Grove teriam deixado de ser 'byte a byte iguais' por acidente — exatamente o que o critério de aceite do Épico 22 pede para travar.",
+        "1.2.0": "Aditiva — escala tipográfica de produto digital (displayXxl, eyebrow, statNumber), radius.xl e radius.pill, grupos component.*, motion.*, layout.*.",
+        "1.1.0": "Camada semântica light/dark, tokens de padrão geométrico e espaçamento em grid de 8px.",
+        "1.0.0": "Versão inicial — cores primárias, tipografia, radius e sombras do Brand Book v1.",
+        "2.1.0": "Versão MENOR — nenhum token adicionado, alterado ou removido; todo valor de $value é byte a byte o da v2.0.0 (verificável por scripts/check-tokens-breaking.mjs, cujo diff contra design/archive/tokens-v1.2.0.json não muda). A mudança é de conformidade com o formato que este arquivo declara seguir: (1) o bloco \"meta\" saiu do topo — pela especificação DTCG (Format Module 2025.10, https://www.designtokens.org/tr/drafts/format/), toda propriedade do formato é prefixada com \"$\" e nomes de grupo NÃO podem começar com \"$\", logo um parser conforme lia \"meta\" como um GRUPO e \"meta.name\" (uma string) como token malformado, sem $value. O destino é \"$extensions\", o único lugar que a spec obriga ferramentas a preservar (\"tools MUST preserve any extension data they do not themselves understand\"); a chave de vendor segue a convenção de domínio reverso. (2) Acrescentado \"$schema\" — a spec não define campo de versão de arquivo e rastreia versão pelo URI de schema. (3) Adotado \"$deprecated\" como etapa obrigatória antes de toda remoção futura: a spec o define em token e em grupo, aceitando true/false ou uma string de explicação, e é o mecanismo que permite depreciar em MINOR e remover em MAJOR depois de um prazo anunciado, em vez de remover de uma vez (a v2.0.0 removeu 12 tokens sem etapa intermediária). Revisão de coerência de 02/09/2026, item 10 — ver brand/revisao-2026/03-proposta.md.",
+        "2.2.0": "Versão MENOR — só ADIÇÃO e DEPRECIAÇÃO; nenhum $value existente mudou. Acompanha a DESIGN.md v3.0 (revisão de marca reconstruída do zero, 03/09/2026). (1) Novo grupo 'illustration.*': a camada de ilustração collage/paper cut ganha tokens, e TODO token de cor dele é alias de um token existente — nenhum hex novo entra no sistema e nenhum contraste novo precisa ser medido. Os tokens numéricos (maxHues, maxColors, minBackground, accentMaxCoverage, grainMaxLuminanceAmplitude, minSizePx) são os tetos medidos na quantização de sete referências em 03/09/2026, registrada em brand/revisao-2026/01-referencias.md §1. A restrição de escopo ('proibido em componente de UI') vai no $description, que é o único lugar padronizado para ela — a spec DTCG não define campo de escopo. (2) 'pattern.reticula' substitui 'pattern.dataGrid': mesmo primitivo com a escala de ponto como parâmetro, fine para sistema e coarse para ilustração; dataGrid fica $deprecated apontando para reticula.fine, que reproduz seus valores byte a byte. (3) 'pattern.nodeBranch' ganha 'module' e 'arcRadius' — o pattern passa a ser construído sobre a gramática medida do símbolo (0°, 90°, ±45°, comprimento em múltiplos do módulo, terminação em quarto de arco), e 'nodeRadius' fica $deprecated porque o nó deixa de ser um círculo e passa a ser a dobra. (4) Os quatro tokens de shadow.* ficam $deprecated: a v3.0 proíbe sombra nas duas camadas. NENHUM token foi removido — a política adotada na v2.1.0 é depreciar em MENOR e remover numa MAIOR futura, com prazo anunciado, e é o que evita o que a v2.0.0 fez ao remover 12 tokens de uma vez. (5) O arquivo foi renomeado de skill_test.tokens.json para syntaxis.tokens.json: ele governa a marca inteira e levava o nome de um app. A cópia do app segue em apps/skill_test/design/tokens.json, verificada byte a byte por apps/skill_test/scripts/check-brand-sync.mjs. Ver brand/revisao-2026/03-proposta.md."
+      },
+      "note": "Forest e Grove (cores principais) não mudam nesta versão — a mudança cromática limita-se à substituição da família Amber pela família Lime e à aposentadoria do Cream. Tokens semânticos dark sem primitivo nomeado preservam os hex calculados do globals.css original — ver $description em color.theme.dark. Ver meta.changelog['2.0.0'] para a nota completa sobre a mesclagem manual."
+    }
+  },
+  "color": {
+    "forest": {
+      "100": {
+        "$value": "#D4EDE0",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#6DB890",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#1B6A45",
+        "$type": "color",
+        "$description": "Forest-500 — cor de marca primária."
+      },
+      "700": {
+        "$value": "#125233",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#0A3320",
+        "$type": "color"
+      },
+      "$description": "Forest — âncora institucional. Títulos, UI principal, estrutura. INTOCADA na v2.0.0."
+    },
+    "grove": {
+      "100": {
+        "$value": "#C8EBDA",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#78C9A4",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#2D9E67",
+        "$type": "color",
+        "$description": "Grove-500 — cor de marca secundária."
+      },
+      "700": {
+        "$value": "#1E7A4F",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#0F4E32",
+        "$type": "color"
+      },
+      "$description": "Grove — estrutura em movimento: links, progresso, padrões, estados ativos. Deixa de ser cor de botão primário (papel transferido ao lime). INTOCADA na v2.0.0."
+    },
+    "lime": {
+      "100": {
+        "$value": "#F2FBD9",
+        "$type": "color",
+        "$description": "Fundos de conquista — assume o papel do antigo cream."
+      },
+      "300": {
+        "$value": "#DFF7A1",
+        "$type": "color",
+        "$description": "Realces suaves; hover do botão primário; eyebrow sobre banda escura."
+      },
+      "500": {
+        "$value": "#CDF163",
+        "$type": "color",
+        "$description": "Lime-500 — cor de ação/conquista. Superfície e marcador; texto/traço apenas sobre fundos escuros."
+      },
+      "700": {
+        "$value": "#5F7D1C",
+        "$type": "color",
+        "$description": "Texto lime sobre fundos claros (AA)."
+      },
+      "900": {
+        "$value": "#3B4E10",
+        "$type": "color",
+        "$description": "Texto lime de alto contraste."
+      },
+      "$description": "Lime — NOVA na v2.0.0, substitui a família Amber em todos os usos. Energia, ação e conquista: CTAs, marcadores de headline, números-destaque sobre escuro, selos. Regras duras: lime-500 nunca é texto pequeno sobre fundo claro (usar 700/900); texto sobre superfície lime é sempre Ink."
+    },
+    "neutral": {
+      "chalk": {
+        "$value": "#F7F7F5",
+        "$type": "color",
+        "$description": "Fundo principal Light Mode."
+      },
+      "ink": {
+        "$value": "#141414",
+        "$type": "color",
+        "$description": "Fundo principal Dark Mode; texto sobre fundos claros E sobre superfícies lime."
+      },
+      "slate": {
+        "$value": "#4A5568",
+        "$type": "color",
+        "$description": "Texto secundário, metadados. Único cinza de texto permitido — nunca cinzas default de framework (DESIGN.md v3.0 §4.6)."
+      },
+      "mint": {
+        "$value": "#E6F4EE",
+        "$type": "color",
+        "$description": "Fundos suaves, cards informativos."
+      },
+      "mist": {
+        "$value": "#E2E8F0",
+        "$type": "color",
+        "$description": "Bordas, hairlines estruturais (assinatura §4.4.3), divisórias."
+      },
+      "deepForest": {
+        "$value": "#0F3D27",
+        "$type": "color",
+        "$description": "Superfície escura intencional (bandas, blocos de destaque). Distinto do fundo dark-mode em color.theme.dark.background."
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Usado apenas em superfícies elevadas (card/popover) no Light Mode — nunca como fundo de página."
+      }
+    },
+    "semantic": {
+      "$description": "Cores funcionais de feedback de interface. INTOCADAS na v2.0.0.",
+      "success": {
+        "$value": "#22C55E",
+        "$type": "color"
+      },
+      "error": {
+        "$value": "#EF4444",
+        "$type": "color"
+      },
+      "errorText": {
+        "$value": "#B91C1C",
+        "$type": "color",
+        "$description": "Variante escurecida de error para uso como TEXTO sobre o fundo de página no Light Mode — error/#EF4444 direto sobre chalk só atinge 3.51:1, abaixo do AA de texto normal (achado real do Épico 14, mensagens de validação em LeadForm). Preservada byte a byte na v2.0.0 — sem relação com Amber/Lime."
+      },
+      "warning": {
+        "$value": "#F59E0B",
+        "$type": "color"
+      },
+      "info": {
+        "$value": "#3B82F6",
+        "$type": "color"
+      },
+      "progressBar": {
+        "$value": "{color.grove.500}",
+        "$type": "color",
+        "$description": "Barra de progresso — sempre Grove, independente do tema. Preservada byte a byte na v2.0.0 — sem relação com Amber/Lime."
+      },
+      "progressTrack": {
+        "$value": "{color.neutral.mist}",
+        "$type": "color",
+        "$description": "Trilha de progresso — sempre Mist, independente do tema. Preservada byte a byte na v2.0.0."
+      }
+    },
+    "inkScale": {
+      "$description": "Degraus neutros de Ink para hierarquia de superfície no tema escuro de dados (color.theme.darkData). Desde v3.2.0 (DESIGN.md §4.1). Origem: agy_lab DS v4.0.",
+      "950": {
+        "$value": "#0C0C0B",
+        "$type": "color",
+        "$description": "Poço: fundo de bloco de código e backdrop."
+      },
+      "900": {
+        "$value": "{color.neutral.ink}",
+        "$type": "color",
+        "$description": "Fundo de página do tema escuro de dados."
+      },
+      "850": {
+        "$value": "#1D1D1C",
+        "$type": "color",
+        "$description": "Card. Chalk sobre ele: 15,73:1."
+      },
+      "800": {
+        "$value": "#242423",
+        "$type": "color",
+        "$description": "Popover, menu, tooltip, barra flutuante. Chalk: 14,48:1."
+      },
+      "750": {
+        "$value": "#2A2A28",
+        "$type": "color",
+        "$description": "Superfície muted, trilha de controle, cabeçalho de tabela. inkScale.300 sobre ela: 5,68:1."
+      },
+      "700": {
+        "$value": "#323230",
+        "$type": "color",
+        "$description": "Hairline e divisor (1,43:1 sobre Ink) — nunca a única fronteira de um controle."
+      },
+      "400": {
+        "$value": "#7A7A75",
+        "$type": "color",
+        "$description": "Borda de controle de formulário: 4,27:1 sobre Ink, 3,91:1 sobre inkScale.850 (WCAG 1.4.11)."
+      },
+      "300": {
+        "$value": "#A3A39E",
+        "$type": "color",
+        "$description": "Texto secundário: 7,27:1 sobre Ink, 6,66:1 sobre inkScale.850."
+      }
+    },
+    "theme": {
+      "light": {
+        "$description": "Mapeamento semântico Light Mode. v2.0.0: accent migra de amber para lime, com accentForeground Ink (texto sobre lime é sempre Ink).",
+        "background": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "foreground": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color"
+        },
+        "card": {
+          "$value": "{color.neutral.white}",
+          "$type": "color"
+        },
+        "cardForeground": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color"
+        },
+        "popover": {
+          "$value": "{color.neutral.white}",
+          "$type": "color"
+        },
+        "popoverForeground": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color"
+        },
+        "primary": {
+          "$value": "{color.forest.500}",
+          "$type": "color"
+        },
+        "primaryForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "secondary": {
+          "$value": "{color.grove.700}",
+          "$type": "color",
+          "$description": "Preservado da v1.2.0 — o tokens.json v2.0.0 do founder revertia este alias para grove.500 (mesma regressão de contraste do Épico 14: texto normal 14px sobre secondary só atinge AA em Grove-700/4.95:1; Grove-500/chalk fica em 3.16:1). Grove em si não mudou de valor — só o alias voltou ao mesmo tom já corrigido."
+        },
+        "secondaryForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "{color.lime.500}",
+          "$type": "color",
+          "$description": "v2.0.0: lime substitui amber."
+        },
+        "accentForeground": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color",
+          "$description": "v2.0.0: Ink (era chalk sobre amber) — texto sobre lime é sempre Ink."
+        },
+        "muted": {
+          "$value": "{color.neutral.mint}",
+          "$type": "color"
+        },
+        "mutedForeground": {
+          "$value": "{color.neutral.slate}",
+          "$type": "color"
+        },
+        "destructive": {
+          "$value": "{color.semantic.error}",
+          "$type": "color"
+        },
+        "destructiveForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "errorText": {
+          "$value": "{color.semantic.errorText}",
+          "$type": "color",
+          "$description": "Preservado da v1.2.0 — sem relação com Amber/Lime. Para texto de erro sobre o fundo de página, ver color.semantic.errorText."
+        },
+        "achievementForeground": {
+          "$value": "{color.lime.900}",
+          "$type": "color",
+          "$description": "v2.0.0: migrado de amber.900 para lime.900 (mesma posição relativa na escala — o tom mais escuro, para texto sobre bg-accent/10 tingido de lime sobre fundo claro). Contraste recalculado: 8.97:1 (ver design/contrast-report.md)."
+        },
+        "linkForeground": {
+          "$value": "{color.forest.500}",
+          "$type": "color",
+          "$description": "Preservado da v1.2.0 — sem relação com Amber/Lime. Cor de marca usada diretamente como texto (wordmark do Logo, variant link)."
+        },
+        "attentionText": {
+          "$value": "{color.lime.700}",
+          "$type": "color",
+          "$description": "v2.0.0: migrado de amber.700 para lime.700 (mesma posição relativa — tom mais leve que achievementForeground, texto de alerta construtivo sem preenchimento). Contraste recalculado: 4.73:1 sobre card claro."
+        },
+        "border": {
+          "$value": "{color.neutral.mist}",
+          "$type": "color"
+        },
+        "input": {
+          "$value": "{color.neutral.mist}",
+          "$type": "color"
+        },
+        "ring": {
+          "$value": "{color.forest.500}",
+          "$type": "color"
+        }
+      },
+      "dark": {
+        "$description": "Tema escuro INSTITUCIONAL — site, landing, página de vendas e captura, onboarding de marketing, certificado e post social sobre o produto. Fundo #00120A (verde-preto próprio da marca); bandas e blocos em neutral.deepForest. Para as superfícies de dados do app, use color.theme.darkData (DESIGN.md §4.1, v4.2). Histórico: v2.0.0 — accent migra para lime com accentForeground Ink.",
+        "background": {
+          "$value": "#00120A",
+          "$type": "color",
+          "$description": "'Deep Forest ajustado' para fundo de página no Dark Mode — não é alias de neutral.deepForest (#0F3D27), que é superfície de bloco/banda."
+        },
+        "foreground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "card": {
+          "$value": "#0A1F15",
+          "$type": "color",
+          "$description": "Superfície elevada no dark — calculado de hsl(152,50%,8%)."
+        },
+        "cardForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "popover": {
+          "$value": "#0A1F15",
+          "$type": "color"
+        },
+        "popoverForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "primary": {
+          "$value": "{color.grove.700}",
+          "$type": "color",
+          "$description": "Grove substitui Forest no dark — mais legível sobre fundo escuro. Preservado da v1.2.0 — o tokens.json v2.0.0 do founder revertia este alias para grove.500 (mesma regressão de contraste do Épico 14: texto normal 14px sobre primary só atinge AA em Grove-700/4.95:1; Grove-500/chalk fica em 3.16:1). Grove em si não mudou de valor — só o alias voltou ao mesmo tom já corrigido."
+        },
+        "primaryForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "secondary": {
+          "$value": "{color.neutral.mint}",
+          "$type": "color",
+          "$description": "Inversão intencional: Mint como texto claro sobre fundos escuros."
+        },
+        "secondaryForeground": {
+          "$value": "{color.forest.500}",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "{color.lime.500}",
+          "$type": "color",
+          "$description": "v2.0.0: lime — o 'sinal no escuro'; seu habitat preferencial é exatamente este tema."
+        },
+        "accentForeground": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "#15281F",
+          "$type": "color",
+          "$description": "Calculado de hsl(152,30%,12%)."
+        },
+        "mutedForeground": {
+          "$value": "#94A3B8",
+          "$type": "color",
+          "$description": "Calculado de hsl(215,20%,65%)."
+        },
+        "destructive": {
+          "$value": "#D54444",
+          "$type": "color",
+          "$description": "Variante escurecida de semantic.error para o Dark Mode."
+        },
+        "destructiveForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "errorText": {
+          "$value": "#F87171",
+          "$type": "color",
+          "$description": "Preservado da v1.2.0 — sem relação com Amber/Lime."
+        },
+        "achievementForeground": {
+          "$value": "{color.lime.100}",
+          "$type": "color",
+          "$description": "v2.0.0: migrado de amber.100 para lime.100 (mesma posição relativa — o tom mais claro, para texto sobre bg-accent/20 tingido de lime sobre fundo escuro). Contraste recalculado: 9.28:1."
+        },
+        "linkForeground": {
+          "$value": "{color.grove.500}",
+          "$type": "color",
+          "$description": "Preservado da v1.2.0 — sem relação com Amber/Lime."
+        },
+        "attentionText": {
+          "$value": "{color.lime.300}",
+          "$type": "color",
+          "$description": "v2.0.0: migrado de amber.300 para lime.300 (mesma posição relativa — tom mais claro que o do Light Mode, necessário para contraste sobre fundo escuro). Contraste recalculado: 14.72:1."
+        },
+        "border": {
+          "$value": "#25372F",
+          "$type": "color",
+          "$description": "Calculado de hsl(152,20%,18%)."
+        },
+        "input": {
+          "$value": "#25372F",
+          "$type": "color"
+        },
+        "ring": {
+          "$value": "{color.grove.500}",
+          "$type": "color"
+        }
+      },
+      "darkData": {
+        "$description": "Tema escuro DE DADOS (v3.2.0, DESIGN.md §4.1) — superfícies de trabalho do app: dashboard e analytics, área do aluno, sala de aula, ferramentas quantitativas, backoffice e o fluxo de avaliação do Skill Check. Ink neutro porque não tinge gráfico nem dado e dá ao Lime o maior salto de luminância. Mesmas chaves de color.theme.dark.",
+        "background": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color"
+        },
+        "foreground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "card": {
+          "$value": "{color.inkScale.850}",
+          "$type": "color"
+        },
+        "cardForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "popover": {
+          "$value": "{color.inkScale.800}",
+          "$type": "color"
+        },
+        "popoverForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "primary": {
+          "$value": "{color.grove.700}",
+          "$type": "color",
+          "$description": "Grove substitui Forest no dark — mais legível sobre fundo escuro. Preservado da v1.2.0 — o tokens.json v2.0.0 do founder revertia este alias para grove.500 (mesma regressão de contraste do Épico 14: texto normal 14px sobre primary só atinge AA em Grove-700/4.95:1; Grove-500/chalk fica em 3.16:1). Grove em si não mudou de valor — só o alias voltou ao mesmo tom já corrigido."
+        },
+        "primaryForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "secondary": {
+          "$value": "{color.neutral.mint}",
+          "$type": "color",
+          "$description": "Inversão intencional: Mint como texto claro sobre fundos escuros."
+        },
+        "secondaryForeground": {
+          "$value": "{color.forest.500}",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "{color.lime.500}",
+          "$type": "color",
+          "$description": "v2.0.0: lime — o 'sinal no escuro'; seu habitat preferencial é exatamente este tema."
+        },
+        "accentForeground": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "{color.inkScale.750}",
+          "$type": "color"
+        },
+        "mutedForeground": {
+          "$value": "{color.inkScale.300}",
+          "$type": "color"
+        },
+        "destructive": {
+          "$value": "#D54444",
+          "$type": "color",
+          "$description": "Variante escurecida de semantic.error para o Dark Mode."
+        },
+        "destructiveForeground": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color"
+        },
+        "errorText": {
+          "$value": "#F87171",
+          "$type": "color",
+          "$description": "Preservado da v1.2.0 — sem relação com Amber/Lime."
+        },
+        "achievementForeground": {
+          "$value": "{color.lime.100}",
+          "$type": "color",
+          "$description": "v2.0.0: migrado de amber.100 para lime.100 (mesma posição relativa — o tom mais claro, para texto sobre bg-accent/20 tingido de lime sobre fundo escuro). Contraste recalculado: 9.28:1."
+        },
+        "linkForeground": {
+          "$value": "{color.grove.500}",
+          "$type": "color",
+          "$description": "Preservado da v1.2.0 — sem relação com Amber/Lime."
+        },
+        "attentionText": {
+          "$value": "{color.lime.300}",
+          "$type": "color",
+          "$description": "v2.0.0: migrado de amber.300 para lime.300 (mesma posição relativa — tom mais claro que o do Light Mode, necessário para contraste sobre fundo escuro). Contraste recalculado: 14.72:1."
+        },
+        "border": {
+          "$value": "{color.inkScale.700}",
+          "$type": "color"
+        },
+        "input": {
+          "$value": "{color.inkScale.400}",
+          "$type": "color",
+          "$description": "Borda de controle: 4,27:1 sobre Ink (WCAG 1.4.11). O v4 do agy_lab usava inkScale.700 (1,43:1)."
+        },
+        "ring": {
+          "$value": "{color.grove.500}",
+          "$type": "color"
+        }
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": {
+        "$value": [
+          "Plus Jakarta Sans Variable",
+          "Plus Jakarta Sans",
+          "system-ui",
+          "-apple-system",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "Títulos executivos leves/médios (400–600) com tracking refinado (ref01/ref03/ref04)."
+      },
+      "body": {
+        "$value": [
+          "Inter Variable",
+          "Inter",
+          "system-ui",
+          "-apple-system",
+          "sans-serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "Interface densa, formulários, tabelas e leitura longa."
+      },
+      "data": {
+        "$value": [
+          "IBM Plex Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace"
+        ],
+        "$type": "fontFamily",
+        "$description": "Indicadores financeiros tabulares (CDI, DU 252, bps), código, fórmulas e eyebrows técnicos."
+      },
+      "$description": "Tela e social (Q1, 10/12/2026): Plus Jakarta Sans (títulos), Inter (texto), IBM Plex Mono (dado). O impresso (LaTeX) usa typography.fontFamily.print.*.",
+      "print": {
+        "$description": "Exceção nomeada (Q1): livro e Beamer em pdfLaTeX mantêm o trio da v4.x, porque Plus Jakarta Sans não está no CTAN. Só para templates/.",
+        "display": {
+          "$value": [
+            "Montserrat",
+            "Arial",
+            "sans-serif"
+          ],
+          "$type": "fontFamily",
+          "$description": "v2.6.0: substitui Space Grotesk (indisponível no Brand Kit de fontes do Canva). Headlines e títulos."
+        },
+        "body": {
+          "$value": [
+            "Source Sans 3",
+            "system-ui",
+            "sans-serif"
+          ],
+          "$type": "fontFamily",
+          "$description": "v2.6.0: substitui Hanken Grotesk (indisponível no Brand Kit de fontes do Canva). Corpo de texto, UI, formulários."
+        },
+        "data": {
+          "$value": [
+            "IBM Plex Mono",
+            "Courier New",
+            "monospace"
+          ],
+          "$type": "fontFamily",
+          "$description": "v2.6.0: substitui Space Mono (indisponível no Brand Kit de fontes do Canva). Métricas, código (Python/SQL), comandos, paths, eyebrows."
+        }
+      }
+    },
+    "fontWeight": {
+      "light": {
+        "$value": 300,
+        "$type": "fontWeight"
+      },
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "fontWeight",
+        "$description": "Montserrat e Source Sans 3. IBM Plex Mono não usa 600 na marca (400/500/700)."
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight"
+      },
+      "extrabold": {
+        "$value": 800,
+        "$type": "fontWeight",
+        "$description": "Montserrat (título de peça social) e Source Sans 3. IBM Plex Mono não tem 800."
+      }
+    },
+    "scale": {
+      "displayHero": {
+        "$type": "typography",
+        "$description": "Hero statement (ref01/ref04) — peso 500 executivo, fluido com razão max/min <= 2.0 (WCAG 1.4.4).",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.display}",
+          "fontWeight": "{typography.fontWeight.medium}",
+          "fontSize": "clamp(2.25rem, 1.5rem + 2.8vw, 4rem)",
+          "lineHeight": 1.06,
+          "letterSpacing": "-0.032em"
+        }
+      },
+      "displaySection": {
+        "$type": "typography",
+        "$description": "Título de seção Bento ou manifesto bicolor (ref02/ref04).",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.display}",
+          "fontWeight": "{typography.fontWeight.medium}",
+          "fontSize": "clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem)",
+          "lineHeight": 1.12,
+          "letterSpacing": "-0.025em"
+        }
+      },
+      "heading1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.display}",
+          "fontWeight": "{typography.fontWeight.semibold}",
+          "fontSize": "clamp(1.5rem, 1.3rem + 0.8vw, 2rem)",
+          "lineHeight": 1.2,
+          "letterSpacing": "-0.02em"
+        }
+      },
+      "heading2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.display}",
+          "fontWeight": "{typography.fontWeight.semibold}",
+          "fontSize": "1.375rem",
+          "lineHeight": 1.28,
+          "letterSpacing": "-0.015em"
+        }
+      },
+      "heading3": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.display}",
+          "fontWeight": "{typography.fontWeight.semibold}",
+          "fontSize": "1.125rem",
+          "lineHeight": 1.35,
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "bodyLg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.body}",
+          "fontWeight": "{typography.fontWeight.regular}",
+          "fontSize": "1.0625rem",
+          "lineHeight": 1.65
+        }
+      },
+      "body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.body}",
+          "fontWeight": "{typography.fontWeight.regular}",
+          "fontSize": "0.9375rem",
+          "lineHeight": 1.6
+        }
+      },
+      "bodySm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.body}",
+          "fontWeight": "{typography.fontWeight.regular}",
+          "fontSize": "0.8125rem",
+          "lineHeight": 1.5
+        }
+      },
+      "eyebrow": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.data}",
+          "fontWeight": "{typography.fontWeight.medium}",
+          "fontSize": "0.75rem",
+          "lineHeight": 1.4,
+          "letterSpacing": "0.12em",
+          "textCase": "uppercase"
+        }
+      },
+      "kpiHero": {
+        "$type": "typography",
+        "$description": "Métrica protagonista de Bento card (ref03 $65,258 / ref04 $49.15B).",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.display}",
+          "fontWeight": "{typography.fontWeight.semibold}",
+          "fontSize": "clamp(2rem, 1.6rem + 1.4vw, 2.875rem)",
+          "lineHeight": 1.05,
+          "letterSpacing": "-0.03em"
+        }
+      },
+      "dataMono": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{typography.fontFamily.data}",
+          "fontWeight": "{typography.fontWeight.medium}",
+          "fontSize": "0.8125rem",
+          "lineHeight": 1.5
+        }
+      }
+    }
+  },
+  "spacing": {
+    "2xs": {
+      "$value": "0.25rem",
+      "$type": "dimension",
+      "$description": "4px"
+    },
+    "xs": {
+      "$value": "0.5rem",
+      "$type": "dimension",
+      "$description": "8px"
+    },
+    "sm": {
+      "$value": "0.75rem",
+      "$type": "dimension",
+      "$description": "12px"
+    },
+    "md": {
+      "$value": "1rem",
+      "$type": "dimension",
+      "$description": "16px"
+    },
+    "lg": {
+      "$value": "1.5rem",
+      "$type": "dimension",
+      "$description": "24px"
+    },
+    "xl": {
+      "$value": "2rem",
+      "$type": "dimension",
+      "$description": "32px"
+    },
+    "2xl": {
+      "$value": "3rem",
+      "$type": "dimension",
+      "$description": "48px"
+    },
+    "3xl": {
+      "$value": "4rem",
+      "$type": "dimension",
+      "$description": "64px"
+    },
+    "4xl": {
+      "$value": "6rem",
+      "$type": "dimension",
+      "$description": "96px"
+    },
+    "$description": "Escala de espaçamento do sistema, em rem (1rem = 16px). Os aliases de component.* e layout.* foram remapeados na v4.0.0 para manter os px anteriores."
+  },
+  "radius": {
+    "$description": "Escala arredondada (X-RAIO, D1, 10/12/2026 — revoga H2/H3). Botão e tag em pill; card em xl; input e menu em sm/md.",
+    "none": {
+      "$value": "0px",
+      "$type": "dimension",
+      "$description": "Divisores internos e tabelas full-bleed."
+    },
+    "xs": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$description": "Micro-elementos, tooltips compactos, checkboxes e code inline."
+    },
+    "sm": {
+      "$value": "10px",
+      "$type": "dimension",
+      "$description": "Inputs, selects, datepickers, segmented items e botões compactos de tabela."
+    },
+    "md": {
+      "$value": "12px",
+      "$type": "dimension",
+      "$description": "Sub-cards internos, alerts, dropdown menus e notificações."
+    },
+    "lg": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$description": "Cards padrão de aplicação, widgets financeiros, modais e drawers."
+    },
+    "xl": {
+      "$value": "20px",
+      "$type": "dimension",
+      "$description": "Bento cards protagonistas (ref01/ref03/ref04) e floating topbars."
+    },
+    "2xl": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$description": "Bandas escuras inset (Deep Forest / Ink em ref02/ref03) e containers de hero."
+    },
+    "pill": {
+      "$value": "9999px",
+      "$type": "dimension",
+      "$description": "CTAs primários e secundários direcionais (→), badges, chips de eyebrow e avatares."
+    },
+    "full": {
+      "$value": "9999px",
+      "$type": "dimension",
+      "$description": "EXCLUSIVO para avatares e o símbolo circular do logo. Nunca em botões, cards ou inputs."
+    }
+  },
+  "elevation": {
+    "$description": "Sombra (Q2, 10/12/2026 — revoga S1/S2/R-034 em app e site). Peça social e LaTeX continuam sem sombra.",
+    "none": {
+      "$value": "none",
+      "$type": "string"
+    },
+    "xs": {
+      "$value": "0 1px 2px 0 color-mix(in oklab, #141414 5%, transparent)",
+      "$type": "string",
+      "$description": "Controles sutis, inputs focados e segmented ativo."
+    },
+    "sm": {
+      "$value": "0 2px 8px -2px color-mix(in oklab, #141414 7%, transparent), 0 1px 3px -1px color-mix(in oklab, #141414 4%, transparent)",
+      "$type": "string",
+      "$description": "Bento cards brancos sobre Chalk e floating navbar (ref01)."
+    },
+    "md": {
+      "$value": "0 12px 28px -8px color-mix(in oklab, #141414 12%, transparent), 0 4px 10px -3px color-mix(in oklab, #141414 6%, transparent)",
+      "$type": "string",
+      "$description": "Cards sobrepostos de prova de produto (ref03/ref04), popovers e dropdowns."
+    },
+    "floating": {
+      "$value": "0 24px 48px -12px color-mix(in oklab, #141414 20%, transparent), 0 8px 16px -6px color-mix(in oklab, #141414 10%, transparent)",
+      "$type": "string",
+      "$description": "Modais, Command Palette (⌘K) e cartões flutuantes em destaque (ref02/ref05)."
+    }
+  },
+  "component": {
+    "$description": "Valores canônicos dos componentes com assinatura (DESIGN.md v2.0 §4.6). v2.0.0: cantos retos e CTA lime.",
+    "button": {
+      "radius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension",
+        "$description": "v2.0.0: retangular — revoga o pill da v1.2.0."
+      },
+      "heightMd": {
+        "$value": "44px",
+        "$type": "dimension"
+      },
+      "heightLg": {
+        "$value": "52px",
+        "$type": "dimension",
+        "$description": "CTA de hero e de banda."
+      },
+      "paddingX": {
+        "$value": "{spacing.lg}",
+        "$type": "dimension"
+      },
+      "primaryBackground": {
+        "$value": "{color.lime.500}",
+        "$type": "color",
+        "$description": "v2.0.0: CTA primário é lime em qualquer tema."
+      },
+      "primaryForeground": {
+        "$value": "{color.neutral.ink}",
+        "$type": "color"
+      },
+      "primaryHoverBackground": {
+        "$value": "{color.lime.300}",
+        "$type": "color"
+      },
+      "outlineWidth": {
+        "$value": "1.5px",
+        "$type": "dimension",
+        "$description": "Botão secundário: outline Forest sobre claro / Chalk sobre escuro."
+      }
+    },
+    "card": {
+      "radius": {
+        "$value": "{radius.xl}",
+        "$type": "dimension",
+        "$description": "v2.0.0: canto reto."
+      },
+      "borderWidth": {
+        "$value": "1px",
+        "$type": "dimension"
+      },
+      "borderColorLight": {
+        "$value": "{color.neutral.mist}",
+        "$type": "color"
+      },
+      "padding": {
+        "$value": "{spacing.lg}",
+        "$type": "dimension"
+      },
+      "paddingLg": {
+        "$value": "{spacing.xl}",
+        "$type": "dimension"
+      }
+    },
+    "hairline": {
+      "$description": "Nova na v2.0.0 — linhas estruturais de grid (assinatura §4.4.3).",
+      "width": {
+        "$value": "1px",
+        "$type": "dimension"
+      },
+      "colorLight": {
+        "$value": "{color.neutral.mist}",
+        "$type": "color"
+      },
+      "colorOnDark": {
+        "$value": "#25372F",
+        "$type": "color",
+        "$description": "Calibrado para color.theme.dark.background (1,53:1). Sobre Deep Forest mede 1,03:1: não usar em peça social (use colorSocial)."
+      },
+      "colorSocial": {
+        "$value": "{color.grove.500}",
+        "$type": "color",
+        "$description": "Peça social, todos os fundos: 3,16 (Chalk) · 3,61 (Deep Forest) · 5,44 (Ink). Ver social.hairlineWidth."
+      }
+    },
+    "band": {
+      "$description": "Banda escura full-bleed (§4.4.4) — habitat do lime.",
+      "background": {
+        "$value": "{color.neutral.deepForest}",
+        "$type": "color"
+      },
+      "backgroundMaxContrast": {
+        "$value": "{color.neutral.ink}",
+        "$type": "color",
+        "$description": "Variante Ink para contraste máximo."
+      },
+      "foreground": {
+        "$value": "{color.neutral.chalk}",
+        "$type": "color"
+      },
+      "eyebrowColor": {
+        "$value": "{color.grove.100}",
+        "$type": "color",
+        "$description": "v2.0.0: era grove.300."
+      },
+      "paddingY": {
+        "$value": "{spacing.4xl}",
+        "$type": "dimension"
+      }
+    },
+    "highlight": {
+      "$description": "Palavra-destaque no headline (§4.4.2) — UMA palavra: sublinhado reto, bloco lime com texto Ink, ou palavra em lime sobre escuro. v2.0.0: lime substitui grove/amber; sem variante separada de conquista (lime já É conquista).",
+      "thickness": {
+        "$value": "7px",
+        "$type": "dimension"
+      },
+      "offset": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.lime.500}",
+        "$type": "color"
+      },
+      "blockForeground": {
+        "$value": "{color.neutral.ink}",
+        "$type": "color",
+        "$description": "Texto quando o destaque é bloco de fundo lime."
+      }
+    },
+    "eyebrow": {
+      "colorLight": {
+        "$value": "{color.grove.700}",
+        "$type": "color"
+      },
+      "colorOnDark": {
+        "$value": "{color.grove.100}",
+        "$type": "color",
+        "$description": "v2.0.0: era grove.300 — sobre banda escura o eyebrow vira sinal lime."
+      },
+      "gapBelow": {
+        "$value": "{spacing.md}",
+        "$type": "dimension"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$value": "140ms",
+        "$type": "duration"
+      },
+      "base": {
+        "$value": "220ms",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "360ms",
+        "$type": "duration"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": "cubic-bezier(0.2, 0, 0, 1)",
+        "$type": "cubicBezier"
+      },
+      "spring": {
+        "$value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "$type": "cubicBezier"
+      }
+    },
+    "$description": "Movimento sóbrio e único; sempre desativável por prefers-reduced-motion."
+  },
+  "layout": {
+    "$description": "Ritmo de página (DESIGN.md v2.0 §4.5: espaçamento uniforme entre seções é anti-padrão).",
+    "containerMax": {
+      "$value": "1120px",
+      "$type": "dimension"
+    },
+    "sectionY": {
+      "$value": "{spacing.4xl}",
+      "$type": "dimension"
+    },
+    "sectionYMobile": {
+      "$value": "{spacing.3xl}",
+      "$type": "dimension"
+    },
+    "sectionYStatement": {
+      "$value": "128px",
+      "$type": "dimension",
+      "$description": "Respiro antes/depois de banda escura e faixa de números."
+    }
+  },
+  "pattern": {
+    "$description": "Patterns da marca (D5, 10/12/2026), em ordem de preferência: #01 frontier, #02 constellation, #03 echo. Um pattern por tela; nunca em Lime. A geometria é determinística e desenhada no tamanho real do contêiner (brand/sistema/src/design-system/components/patternGeometry.ts). Frações são da altura do quadro.",
+    "loopSeconds": {
+      "$value": 6,
+      "$type": "number",
+      "$description": "Duração de um ciclo de movimento (#01 e #02). Sem movimento sob prefers-reduced-motion."
+    },
+    "frontier": {
+      "$description": "#01 Fronteira de dados — primário. Colunas verticais alternadas que sobem e descem a partir de uma linha de base: a fronteira entre o dado e a decisão.",
+      "stepMin": {
+        "$value": "6px",
+        "$type": "dimension"
+      },
+      "stepMax": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "stepDivisor": {
+        "$value": 80,
+        "$type": "number",
+        "$description": "passo = min(largura, altura) / 80, limitado a stepMin–stepMax"
+      },
+      "strokeRatio": {
+        "$value": 0.5,
+        "$type": "number",
+        "$description": "espessura da coluna = passo × 0,5"
+      },
+      "showcase": {
+        "baseline": {
+          "$value": 0.58,
+          "$type": "number"
+        },
+        "reach": {
+          "$value": 0.4,
+          "$type": "number"
+        },
+        "depth": {
+          "$value": 0.3,
+          "$type": "number"
+        }
+      },
+      "overlay": {
+        "$description": "Atrás de conteúdo (hero, card): a massa desce para não passar atrás do texto.",
+        "baseline": {
+          "$value": 0.86,
+          "$type": "number"
+        },
+        "reach": {
+          "$value": 0.32,
+          "$type": "number"
+        },
+        "depth": {
+          "$value": 0.12,
+          "$type": "number"
+        },
+        "opacity": {
+          "$value": 0.16,
+          "$type": "number"
+        }
+      },
+      "social": {
+        "$description": "Peça social: a massa vira faixa fina na base; o texto fica na metade de baixo.",
+        "baseline": {
+          "$value": 0.96,
+          "$type": "number"
+        },
+        "reach": {
+          "$value": 0.36,
+          "$type": "number"
+        },
+        "depth": {
+          "$value": 0.04,
+          "$type": "number"
+        },
+        "opacity": {
+          "$value": 0.3,
+          "$type": "number"
+        }
+      }
+    },
+    "constellation": {
+      "$description": "#02 Constelação viva — secundário. Rede de nós em duas camadas de profundidade; arestas só dentro da camada. Exceção aprovada: ângulos livres.",
+      "areaPerNode": {
+        "$value": 12000,
+        "$type": "number",
+        "$description": "px² por nó"
+      },
+      "nodesMin": {
+        "$value": 32,
+        "$type": "number"
+      },
+      "nodesMax": {
+        "$value": 220,
+        "$type": "number"
+      },
+      "overlay": {
+        "opacity": {
+          "$value": 0.5,
+          "$type": "number"
+        }
+      },
+      "social": {
+        "opacity": {
+          "$value": 0.75,
+          "$type": "number"
+        }
+      }
+    },
+    "echo": {
+      "$description": "#03 Eco do S — assinatura. O símbolo emite linhas equidistantes do contorno das duas peças, cantos chanfrados. Estático.",
+      "gapModule": {
+        "$value": 0.2,
+        "$type": "number",
+        "$description": "distância entre linhas = 0,2 M (M = módulo do glifo)"
+      },
+      "gapMin": {
+        "$value": "7px",
+        "$type": "dimension",
+        "$description": "piso contra moiré"
+      },
+      "lineRatio": {
+        "$value": 0.1,
+        "$type": "number",
+        "$description": "espessura = distância × 0,1, mínimo 1px"
+      },
+      "fadeFrom": {
+        "$value": 0.6,
+        "$type": "number"
+      },
+      "fadeTo": {
+        "$value": 0.08,
+        "$type": "number"
+      },
+      "overlay": {
+        "opacity": {
+          "$value": 0.4,
+          "$type": "number"
+        }
+      },
+      "social": {
+        "opacity": {
+          "$value": 0.7,
+          "$type": "number"
+        }
+      }
+    },
+    "growthLine": {
+      "$description": "Linha em degraus ascendentes — nunca curva orgânica; nunca candlestick. v2.0.0: cor lime (habitat preferencial: superfícies escuras; sobre claro usar lime.700) e terminações retas (miter/square) acompanhando os cantos retos. v2.2.0: reclassificada — não é pattern, é MARCA DE DADO. Sempre 100% de opacidade, nunca atrás de texto, sempre ligada a conquista verificável. Permanece neste grupo por compatibilidade; a regra que a governa está na DESIGN.md v3.0 §6.2.",
+      "strokeWidth": {
+        "$value": "2px",
+        "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.lime.500}",
+        "$type": "color"
+      },
+      "colorOnLight": {
+        "$value": "{color.lime.700}",
+        "$type": "color"
+      },
+      "opacity": {
+        "$value": 1,
+        "$type": "number",
+        "$description": "Elemento protagonista — nunca decorativo de fundo."
+      }
+    },
+    "reticula": {
+      "$description": "Textura auxiliar C (não é pattern da marca): fundo de dado denso, opacidade baixa. Retícula — padrão de sistema, escala de ponto como parâmetro. fine é o uso corrente (fundo, opacidade baixa, dentro de retângulo de canto reto). coarse está depreciada desde v2.3.0 — a variante grossa não tem mais consumidor de token; a camada de ilustração constrói sua própria retícula por peça. Substitui pattern.dataGrid.",
+      "fine": {
+        "$description": "Camada de SISTEMA. Cor por tema desde v3.0.0 (DESIGN.md v4.0 §6.3).",
+        "spacing": {
+          "$value": "14px",
+          "$type": "dimension"
+        },
+        "dotRadius": {
+          "$value": "1px",
+          "$type": "dimension"
+        },
+        "color": {
+          "$value": "{color.neutral.mist}",
+          "$type": "color",
+          "$deprecated": "v3.0.0 — use colorLight (slate) ou colorOnDark (mist) conforme o fundo. Mantido com o valor antigo (mist) porque apps/skill_test o consome; remoção na próxima MAIOR."
+        },
+        "opacityMin": {
+          "$value": 0.15,
+          "$type": "number"
+        },
+        "opacityMax": {
+          "$value": 0.2,
+          "$type": "number"
+        },
+        "colorLight": {
+          "$value": "{color.neutral.slate}",
+          "$type": "color",
+          "$description": "Sobre Chalk: 1,25–1,35:1 a 0,15–0,20 (Mist media 1,02–1,03, invisível)."
+        },
+        "colorOnDark": {
+          "$value": "{color.neutral.mist}",
+          "$type": "color",
+          "$description": "Sobre Deep Forest e Ink: 1,50–1,72:1 a 0,15–0,20."
+        }
+      }
+    },
+    "mesh": {
+      "$description": "Padrão primário — malha quadriculada, só linhas retas 0°/90°, célula alias do próprio grid de espaçamento do sistema (DESIGN.md v3.0 §6.2). Substitui nodeBranch (04/09/2026, pedido do founder).",
+      "cellSize": {
+        "$value": "32px",
+        "$type": "dimension",
+        "$description": "32px — não é valor novo, é o mesmo {spacing.lg} do grid de 8px do sistema. Mesma proporção de célula do .technical-grid-bg em brand/revisao-2026/refs/design_stitch.md."
+      },
+      "strokeWidth": {
+        "$value": "1px",
+        "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.grove.500}",
+        "$type": "color",
+        "$description": "Testado sobre Chalk e Deep Forest nesta rodada — única cor de pattern que lê nos dois sem token por tema. Mist (cor da retícula) quase desaparece sobre Chalk."
+      },
+      "opacityOnText": {
+        "$value": 0.12,
+        "$type": "number",
+        "$description": "Mesmo valor de nodeBranch.opacityOnText — peso visual equivalente confirmado por preview real com a geometria nova."
+      },
+      "opacityDecorativeMin": {
+        "$value": 0.25,
+        "$type": "number"
+      },
+      "opacityDecorativeMax": {
+        "$value": 0.4,
+        "$type": "number"
+      },
+      "$deprecated": "v4.0.0 — substituído por #01 frontier. Fica só até o gerador social trocar de pattern (Fase 4); remoção na próxima MAIOR."
+    }
+  },
+  "illustration": {
+    "$description": "Camada de ILUSTRAÇÃO (collage / paper cut) — DESIGN.md v4.1 §7. Todo token de cor aqui é ALIAS: nenhum valor novo, nenhum contraste novo a verificar. ESCOPO por superfície (v3.1.0): Substack, Instagram, Facebook, LinkedIn, YouTube, a capa de brand/templates/livro (§7.7) e qualquer seção de apps/skill_test e do site, pela DESIGN.md §5.1 (um registro por bloco, texto fora da imagem, par claro/escuro); produtor atual: pipelines/portinari. Nunca como textura atrás de controle; nunca no miolo de material de curso. Regras vinculantes, sem 'padrão sobreponível' (brand/ILUSTRACOES/_bloco-marca.md). Profundidade é degrau de luminância, nunca sombra.",
+    "stack": {
+      "$description": "Pilha de papel — ordem de empilhamento, do fundo ao topo. Duas camadas adjacentes diferem por um degrau.",
+      "dark": {
+        "$description": "Pilha escura. Degraus medidos de luminância: 0,029 · 0,028 · 0,046.",
+        "layer1": {
+          "$value": "{color.neutral.ink}",
+          "$type": "color",
+          "$description": "Nível 1 da pilha escura. Uso exclusivo na camada de ilustração."
+        },
+        "layer2": {
+          "$value": "{color.neutral.deepForest}",
+          "$type": "color",
+          "$description": "Nível 2 da pilha escura. Uso exclusivo na camada de ilustração."
+        },
+        "layer3": {
+          "$value": "{color.forest.700}",
+          "$type": "color",
+          "$description": "Nível 3 da pilha escura. Uso exclusivo na camada de ilustração."
+        },
+        "layer4": {
+          "$value": "{color.forest.500}",
+          "$type": "color",
+          "$description": "Nível 4 da pilha escura. Uso exclusivo na camada de ilustração."
+        }
+      },
+      "light": {
+        "$description": "Pilha clara. Degraus medidos: 0,075 · 0,052.",
+        "layer1": {
+          "$value": "{color.neutral.mist}",
+          "$type": "color",
+          "$description": "Nível 1 da pilha clara. Uso exclusivo na camada de ilustração."
+        },
+        "layer2": {
+          "$value": "{color.neutral.mint}",
+          "$type": "color",
+          "$description": "Nível 2 da pilha clara. Uso exclusivo na camada de ilustração."
+        },
+        "layer3": {
+          "$value": "{color.neutral.chalk}",
+          "$type": "color",
+          "$description": "Nível 3 da pilha clara. Uso exclusivo na camada de ilustração."
+        }
+      }
+    },
+    "figure": {
+      "$description": "Figura sobre a pilha. NÃO empilha: os saltos de luminância (+0,150 e +0,225) são de cinco a dez vezes um degrau, e é isso que faz a figura destacar em vez de somar profundidade.",
+      "primary": {
+        "$value": "{color.grove.500}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{color.grove.300}",
+        "$type": "color"
+      }
+    },
+    "accent": {
+      "$value": "{color.lime.500}",
+      "$type": "color",
+      "$description": "Acento único da peça — virada, conquista ou ação. Nunca uma camada de pilha. Teto de cobertura em accentMaxCoverage."
+    },
+    "maxHues": {
+      "$value": 1,
+      "$type": "number",
+      "$description": "Matizes de pilha por peça, mais um neutro estrutural."
+    },
+    "maxColors": {
+      "$value": 7,
+      "$type": "number",
+      "$description": "Cores acima de 1% do quadro. Medido: peças disciplinadas ficam entre 3 e 7; a rejeitada tem 12."
+    },
+    "minBackground": {
+      "$value": 0.4,
+      "$type": "number",
+      "$description": "Fração mínima do quadro ocupada pelo fundo. Medido: 44%–95% nas peças que funcionam, 27% na rejeitada."
+    },
+    "accentMaxCoverage": {
+      "$value": 0.01,
+      "$type": "number",
+      "$description": "Fração máxima do quadro em illustration.accent. Medido na peça de referência: 0,35%."
+    },
+    "grainMaxLuminanceAmplitude": {
+      "$value": 0.028,
+      "$type": "number",
+      "$description": "Amplitude máxima de luminância da granulação, e só na camada de fundo. Acima de um degrau da escada ela cria um quinto nível falso e destrói a leitura de pilha."
+    },
+    "minSizePx": {
+      "$value": 96,
+      "$type": "number",
+      "$description": "Abaixo disso não existe ilustração, existe símbolo: usar os assets de brand/LOGO/."
+    }
+  },
+  "gradient": {
+    "$description": "Camada de ambiente de fundo — exceção nomeada de 04/09/2026 (DESIGN.md v3.0 §4.5) à proibição geral de gradiente/glow no sistema. ESCOPO: só como camada de ambiente, na base do empilhamento visual, nunca em componente (card/botão/input/badge/tag/pattern) e nunca atrás de texto direto sem uma superfície sólida entre os dois — é o que impede o gate de contraste automatizado de ficar cego (R6/R7 do ledger de marca).",
+    "ambient": {
+      "$description": "Presets radiais de baixa opacidade, um por canto, no máximo dois por seção. Cor é sempre alias de token existente — nenhum hex novo.",
+      "forest": {
+        "$description": "Glow de canto, tom institucional — hero e bandas escuras.",
+        "color": {
+          "$value": "{color.forest.700}",
+          "$type": "color"
+        },
+        "opacityMax": {
+          "$value": 0.25,
+          "$type": "number",
+          "$description": "Opacidade máxima do centro do gradiente radial."
+        },
+        "radius": {
+          "$value": "384px",
+          "$type": "dimension",
+          "$description": "Raio do círculo de blur — é ambiente, não forma; generoso de propósito."
+        }
+      },
+      "lime": {
+        "$description": "Glow de canto, acento — teto de opacidade mais baixo porque lime satura rápido.",
+        "color": {
+          "$value": "{color.lime.500}",
+          "$type": "color"
+        },
+        "opacityMax": {
+          "$value": 0.12,
+          "$type": "number",
+          "$description": "Opacidade máxima do centro do gradiente radial."
+        },
+        "radius": {
+          "$value": "320px",
+          "$type": "dimension",
+          "$description": "Raio do círculo de blur — é ambiente, não forma; generoso de propósito."
+        },
+        "$deprecated": "v4.0.0 — Lime é só acento de ação (Q3: um CTA e uma cápsula por bloco). Use gradient.ambient.forest."
+      }
+    }
+  },
+  "social": {
+    "$description": "Peça social (Instagram, Facebook, LinkedIn) — brand/SOCIAL.md. Medidas a 1080 px de largura; a peça é vista a 390 px (×0,361). Novo em v3.0.0.",
+    "format": {
+      "master": {
+        "width": {
+          "$value": "1080px",
+          "$type": "dimension"
+        },
+        "height": {
+          "$value": "1350px",
+          "$type": "dimension",
+          "$description": "4:5 — formato-mestre (SOCIAL.md §2)"
+        }
+      },
+      "square": {
+        "width": {
+          "$value": "1080px",
+          "$type": "dimension"
+        },
+        "height": {
+          "$value": "1080px",
+          "$type": "dimension",
+          "$description": "1:1 — carrossel de anúncio do Facebook; re-renderizado, nunca cortado"
+        }
+      },
+      "vertical": {
+        "width": {
+          "$value": "1080px",
+          "$type": "dimension"
+        },
+        "height": {
+          "$value": "1920px",
+          "$type": "dimension",
+          "$description": "9:16 — capa de Reels, Story de anúncio"
+        }
+      }
+    },
+    "safeZone": {
+      "margin": {
+        "$value": "72px",
+        "$type": "dimension"
+      },
+      "verticalTop": {
+        "$value": "270px",
+        "$type": "dimension",
+        "$description": "9:16: 14% do topo (Meta, oficial)"
+      },
+      "verticalBottom": {
+        "$value": "420px",
+        "$type": "dimension",
+        "$description": "9:16: base (fontes secundárias — reverificar na 1ª publicação)"
+      },
+      "verticalRight": {
+        "$value": "130px",
+        "$type": "dimension",
+        "$description": "9:16: coluna de ícones (fontes secundárias)"
+      },
+      "gridCropTop": {
+        "$value": "240px",
+        "$type": "dimension",
+        "$description": "9:16: janela 3:4 do grid do perfil = y 240–1680"
+      }
+    },
+    "band": {
+      "height": {
+        "$value": "112px",
+        "$type": "dimension"
+      },
+      "glyphModule": {
+        "$value": "16px",
+        "$type": "dimension",
+        "$description": "M do símbolo na banda; o glifo mede 3 M = 48 px (o tamanho se mede pelo glifo, não pela caixa do SVG)"
+      },
+      "verticalTop": {
+        "$value": "1568px",
+        "$type": "dimension",
+        "$description": "9:16: banda dentro da janela do grid (termina em y 1680)"
+      }
+    },
+    "hairlineWidth": {
+      "$value": "3px",
+      "$type": "dimension",
+      "$description": "1,08 px no aparelho"
+    },
+    "eyebrowOnDark": {
+      "$value": "{color.grove.300}",
+      "$type": "color",
+      "$description": "Eyebrow da peça social sobre fundo escuro: 6,23:1 (Deep Forest), 9,38:1 (Ink). Libera o Lime para o CTA, a única ocorrência (CP5 da rodada 5). No app continua component.eyebrow.colorOnDark (lime.300)."
+    },
+    "type": {
+      "minSize": {
+        "$value": "34px",
+        "$type": "dimension",
+        "$description": "piso de 12 px no aparelho"
+      },
+      "eyebrow": {
+        "$value": "34px",
+        "$type": "dimension"
+      },
+      "handle": {
+        "$value": "34px",
+        "$type": "dimension"
+      },
+      "source": {
+        "$value": "34px",
+        "$type": "dimension"
+      },
+      "body": {
+        "$value": "40px",
+        "$type": "dimension"
+      },
+      "titleData": {
+        "$value": "64px",
+        "$type": "dimension"
+      },
+      "titleCover": {
+        "$value": "80px",
+        "$type": "dimension"
+      },
+      "titleMax": {
+        "$value": "120px",
+        "$type": "dimension"
+      },
+      "statNumberMax": {
+        "$value": "176px",
+        "$type": "dimension",
+        "$description": "tamanho = min(176, 936 / (0,6 × caracteres)) — cabe numa linha"
+      }
+    },
+    "accentMaxCoverageSystem": {
+      "$value": 0.05,
+      "$type": "number",
+      "$description": "Lime em peça de sistema: ≤5% do quadro, uma ocorrência. Ilustração: illustration.accentMaxCoverage (1%)."
+    },
+    "patternScale": {
+      "$value": 3,
+      "$type": "number",
+      "$description": "mesh, retícula e hairline na peça social = 3× a escala do app"
+    }
+  }
+}

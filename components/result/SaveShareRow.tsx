@@ -1,11 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Eyebrow } from '@/components/ui/eyebrow';
+import { SyntaxisButton } from '@syntaxis/antd-theme';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 import { ShareRadarButton } from '@/components/result/ShareRadarButton';
 import type { Diagnostico } from '@/lib/diagnostico';
 import type { SeniorityLevel } from '@/lib/types';
+import css from './result.module.css';
 
 interface SaveShareRowProps {
   diagnostico: Diagnostico;
@@ -50,16 +51,13 @@ export function SaveShareRow({
   }
 
   return (
-    <section
-      aria-labelledby="save-share-heading"
-      className="flex w-full flex-col gap-3 print:hidden"
-    >
-      <h2 id="save-share-heading" className="sr-only">
+    <section aria-labelledby="save-share-heading" className={`${css.block} no-print`}>
+      <h2 id="save-share-heading" className="visually-hidden">
         Guardar e compartilhar
       </h2>
       <Eyebrow>Guardar e compartilhar</Eyebrow>
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <Button
+      <div className={css.actions}>
+        <SyntaxisButton
           variant="outline"
           onClick={handleResend}
           disabled={!leadEmail || resendStatus === 'enviando'}
@@ -69,17 +67,17 @@ export function SaveShareRow({
             : resendStatus === 'enviando'
               ? 'Enviando…'
               : 'Receber por e-mail'}
-        </Button>
+        </SyntaxisButton>
         <ShareRadarButton
           dimensoes={diagnostico.dimensoes}
           classificacao={diagnostico.classificacao}
         />
-        <Button variant="outline" onClick={() => window.print()}>
+        <SyntaxisButton variant="outline" onClick={() => window.print()}>
           Salvar em PDF
-        </Button>
+        </SyntaxisButton>
       </div>
       {resendStatus === 'erro' && (
-        <p role="alert" className="text-sm text-error-text">
+        <p role="alert" className={css.error}>
           Não foi possível reenviar agora. Tente novamente em instantes.
         </p>
       )}

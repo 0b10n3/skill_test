@@ -4,7 +4,8 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { LeadForm } from '@/components/lead/LeadForm';
 import { SENIORITY_LABEL } from '@/components/lead/seniority-label';
-import { Eyebrow } from '@/components/ui/eyebrow';
+import { Eyebrow } from '@/components/brand/Eyebrow';
+import css from '@/components/lead/LeadForm.module.css';
 import { useQuizAnswers } from '@/lib/quiz-context';
 import type { SeniorityLevel } from '@/lib/types';
 
@@ -26,8 +27,8 @@ export function LeadPageClient() {
   }
 
   return (
-    <main className="relative flex h-dvh flex-col items-center justify-center-safe gap-3 overflow-y-auto px-4 pt-[72px] pb-4 sm:px-6">
-      <Eyebrow className="text-center">Último passo</Eyebrow>
+    <main className={css.page}>
+      <Eyebrow style={{ textAlign: 'center' }}>Último passo</Eyebrow>
       <LeadForm seniorityLabel={SENIORITY_LABEL[seniority]} />
     </main>
   );

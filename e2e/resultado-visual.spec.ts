@@ -160,7 +160,7 @@ test('resultado — tablet 768px — light', async ({ page }) => {
 
 /**
  * S8 (Épico 18): impressão sempre em fundo claro (mesmo partindo do tema
- * escuro) — a troca de tema real via next-themes (app/resultado/page.tsx)
+ * escuro) — a troca de tema real via SyntaxisThemeProvider (ResultadoPageClient)
  * é o mecanismo, não um recálculo de cor duplicado em CSS.
  */
 test('resultado — impressão força tema claro mesmo partindo do tema escuro', async ({ page }) => {
@@ -173,10 +173,10 @@ test('resultado — impressão força tema claro mesmo partindo do tema escuro',
   await answerQuizDeterministically(page, 'aspirante', 0);
   await submitLead(page, `resultado-print-dark-${Date.now()}@example.com`);
 
-  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('html')).not.toHaveClass(/dark/);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
   await expect(page.getByText('Radar de competências')).toBeVisible();
   await expect(page.getByText(/Onde investir primeiro/)).toBeVisible();

@@ -1,7 +1,7 @@
 # Syntaxis — DESIGN.md
 
 **Manual de Marca** · Fonte única da verdade para identidade visual, voz e aplicação de marca
-**v4.1** · 31/10/2026 — rodada 5 + imagem no app e no site. Tokens: `brand/tokens/syntaxis.tokens.json` **v3.1.0**.
+**v5.0** · 10/12/2026 — nova identidade visual (design system em `brand/sistema`). Tokens: `brand/tokens/syntaxis.tokens.json` **v4.0.0**.
 
 ---
 
@@ -27,17 +27,34 @@
 
 ### Autoridade e escopo
 
-A v4.0 é **autossuficiente**: toda regra que continua valendo está escrita aqui ou nos
-documentos que ela nomeia (`SOCIAL.md`, `APLICACAO.md`, `ILUSTRACOES/`, `CHECKLIST-PR.md`). O
-que não está na v4.0 nem tem veredito MANTER no inventário da rodada 5
+A v5.0 é **autossuficiente**: toda regra que continua valendo está escrita aqui ou nos
+documentos que ela nomeia (`SOCIAL.md`, `APLICACAO.md`, `ILUSTRACOES/`, `CHECKLIST-PR.md`) e no
+manual do design system (`sistema/DESIGN_SYSTEM.md`), que é a implementação desta regra em
+código. O que não está aqui nem tem veredito MANTER no inventário da rodada 5
 (`revisao-2026-r5/lab/src/dados/inventario.json`) não vale mais. O que caiu está em
-`REVOGACOES.md`, seção "Rodada 5 (v4.0)", com o caminho onde vivia.
+`REVOGACOES.md`, com o caminho onde vivia (a v5.0 está na seção 4.5).
 
 A rodada 5 teve autoridade para revogar qualquer decisão anterior, inclusive o que os
 documentos chamavam de "invariante". Amplitude aprovada pelo founder: **estreita** — a
 identidade (paleta, trio tipográfico, voz, símbolo) resistiu à auditoria e ao benchmark; o que
 falhava era a aplicação. Toda regra recebeu veredito explícito (184 regras: MANTER, ALTERAR
 ou REVOGAR, com justificativa).
+
+### O que mudou na v5.0 e por quê
+
+A v5.0 troca a **aplicação visual** da marca pela do design system do `agy_lab` (Ant Design v6),
+que passa a viver em `brand/sistema/`. Avaliação e decisões em `revisao-2026-12/`. Fundamentos,
+público, voz, símbolo, paleta-âncora e camada de ilustração **não mudam**.
+
+| # | Mudança | Por quê |
+| --- | --- | --- |
+| 1 | **Cantos arredondados** na escala `radius.*` (6–24 px e pílula), §4.3 | decisão D1 do founder (X-RAIO): o canto reto de 0–2 px lia como rigidez, não como rigor |
+| 2 | **Sombra** em app e site, com a escala `elevation.*`; peça social, ilustração e LaTeX continuam sem sombra, §4.3 | Q2: a elevação separa camadas de interface densa (menu, popover, modal) sem depender só da hairline |
+| 3 | **Plus Jakarta Sans / Inter / IBM Plex Mono** em tela e social; o impresso (LaTeX) mantém Montserrat / Source Sans 3 / Plex Mono, §4.2 | Q1: o trio novo é o do sistema; Jakarta não está no CTAN, então o LaTeX fica com a exceção nomeada |
+| 4 | **Dois temas escuros por superfície**: institucional (`#00120A`) e de dados (Ink), §4.1 | D3 (v4.2): Ink não tinge gráfico nem dado |
+| 5 | **Patterns novos**, derivados do símbolo e do assunto: #01 Fronteira de dados, #02 Constelação viva, #03 Eco do S; saem `mesh`, Truchet e `grafo`, §6 | D5: os antigos eram textura; os novos dizem o que a marca faz |
+| 6 | **Lime**: no app e no site, um CTA e uma cápsula por bloco; nunca em pattern, eyebrow ou continuação de título, §4.1 | Q3: o sistema usa Lime como cápsula de destaque além do CTA; a regra limita isso por bloco |
+| 7 | Tokens v4.0.0: um arquivo só, lido direto pelo sistema | fim da cópia própria do `agy_lab` (`tokens.v4.json`) |
 
 ### O que mudou na v4.0 e por quê
 
@@ -67,7 +84,9 @@ Relatórios da rodada: `brand/revisao-2026-r5/0{0,1,2,3}-*.md`; laboratório de 
 | v3.0 (rodadas 2 e 3) | Reescrita do zero. Patterns reconstruídos sobre a geometria medida do símbolo; contrato de camadas explícito; ilustração em collage/paper cut, restrita a canais editoriais; alvo de acessibilidade declarado; `nodeBranch` → `mesh`; trio Montserrat / Source Sans 3 / IBM Plex Mono |
 | v3.1 (rodada 4) | Atualização escopada: registro de fotografia (Chassis D do Instagram); exceção nomeada da capa do livro; camada LaTeX registrada |
 | v4.0 (rodada 5) | Autossuficiente. Sistema social de três canais (`SOCIAL.md`); escala medida no aparelho; contrato de camadas por superfície; ilustração vinculante; tokens v3.0.0 |
-| **v4.1 (31/10–01/11/2026, este documento)** | Fotografia e ilustração liberadas em qualquer seção do app e do site (§5.1), fotografia em cor natural, nenhum hero só com o logo; mosaico Truchet (§6.6); família `grafo` com movimento (§6.7); catálogo de heros e componentes de landing (`APLICACAO.md` §1.1–1.2), a partir de mecanismos de `supahero.io` e validado pelo founder no laboratório; tokens v3.1.0 |
+| v4.1 (31/10–01/11/2026) | Fotografia e ilustração liberadas em qualquer seção do app e do site (§5.1), fotografia em cor natural, nenhum hero só com o logo; mosaico Truchet (§6.6); família `grafo` com movimento (§6.7); catálogo de heros e componentes de landing (`APLICACAO.md` §1.1–1.2), a partir de mecanismos de `supahero.io` e validado pelo founder no laboratório; tokens v3.1.0 |
+| v4.2 (10/12/2026) | Avaliação do DS v4.0 do `agy_lab` (`agy_lab/revisao/AVALIACAO_MARCA_2026-12.md`). Decisões do founder: **tema escuro por superfície** — Ink (`color.theme.darkData`, escala `color.inkScale`) nas superfícies de dados do app, `#00120A`/Deep Forest no institucional (§4.1); **raio arredondado** — a escala tátil do `agy_lab` (6–24 px e pílula) foi aprovada e revoga H2/H3 (`REVOGACOES.md` §4.4, X-RAIO). Tokens v3.2.0 |
+| **v5.0 (10/12/2026, este documento)** | Nova identidade visual: o design system do `agy_lab` vira `brand/sistema/`. Raio arredondado, sombra em app e site, Plus Jakarta Sans / Inter / Plex Mono em tela, patterns #01 Fronteira, #02 Constelação e #03 Eco do S, regra do Lime por bloco; tokens v4.0.0 |
 
 ### O pivô de produto (mantido desde a v1.0)
 
@@ -236,7 +255,8 @@ rigor.**
 | Fundo claro | `color.neutral.chalk` | `#F7F7F5` |
 | Fundo escuro (banda, prancha, peça social) | `color.neutral.deepForest` | `#0F3D27` |
 | Fundo escuro máximo contraste | `color.neutral.ink` | `#141414` |
-| Fundo do tema escuro do app | `color.theme.dark.background` | `#00120A` |
+| Fundo do tema escuro institucional (site, landing, marketing) | `color.theme.dark.background` | `#00120A` |
+| Fundo do tema escuro de dados (superfícies de trabalho do app) | `color.theme.darkData.background` | `#141414` (Ink) |
 | Secundário / traço neutro | `color.neutral.slate` | `#4A5568` |
 | Hairline do app / divisor | `color.neutral.mist` | `#E2E8F0` |
 | Superfície suave | `color.neutral.mint` | `#E6F4EE` |
@@ -252,30 +272,72 @@ uma referência externa".
 - Rampas `forest`, `grove` e `lime` (100–900): use o tom pelo contraste medido contra o fundo
   real, nunca por estimativa.
 - Eyebrow: `component.eyebrow.colorLight` (`grove.700`, 4,95:1 sobre Chalk) e `.colorOnDark`
-  (`lime.300`, 10,46:1 sobre Deep Forest) no app; na peça social, no escuro,
-  `social.eyebrowOnDark` (`grove.300`, 6,23:1 sobre Deep Forest), para o Lime aparecer só no CTA.
+  (`grove.100`, 9,52:1 sobre Deep Forest, 14,34:1 sobre Ink) no app; na peça social, no escuro,
+  `social.eyebrowOnDark` (`grove.300`, 6,23:1 sobre Deep Forest). Eyebrow nunca é Lime (§4.1, Lime).
 - Cores semânticas (`color.semantic.*`: success, error, warning, info) são **só estados do
   app**, nunca peça social nem ilustração.
-- `#00120A` é o fundo do tema escuro do app; na peça social, só em post sobre o produto
-  (`SOCIAL.md` §5.1). Mede 1,04:1 contra Ink: não serve para separar duas áreas.
+- `#00120A` é o fundo do tema escuro institucional; na peça social, só em post sobre o produto
+  (`SOCIAL.md` §5.1). Mede 1,04:1 contra Ink: não serve para separar duas áreas — e por isso os
+  dois temas escuros nunca dividem a mesma tela.
 
-**Lime — acento único.** Marca ação ou conquista real, nunca cor ambiente; uma ocorrência por
-peça. Teto de área: **ilustração ≤1% do quadro** (`illustration.accentMaxCoverage`, medido
+**Tema escuro por superfície (v4.2).** A marca tem dois temas escuros, escolhidos pela
+superfície, nunca misturados na mesma página:
+
+| Tema | Token | Onde | Por quê |
+| --- | --- | --- | --- |
+| **Institucional** | `color.theme.dark` — fundo `#00120A`, bandas em Deep Forest | site, landing, página de vendas e de captura do Skill Check, onboarding de marketing, certificado, post social sobre o produto | o verde-preto é próprio da marca; é onde ela se apresenta |
+| **De dados** | `color.theme.darkData` — fundo Ink, superfícies da escala `color.inkScale` | dashboard e analytics, área do aluno, sala de aula, ferramentas quantitativas, backoffice, fluxo de avaliação do Skill Check | Ink neutro não tinge gráfico nem dado (a paleta de gráfico é monocromática verde, §10, e um fundo verde come o contraste entre séries) e dá ao Lime o maior salto de luminância |
+
+A fronteira é a do produto: a página que **vende ou apresenta** é institucional; a tela onde o
+aluno **trabalha com dado** é de dados. O tema claro é um só para as duas.
+
+Escala `color.inkScale` (contraste medido, WCAG 2.x):
+
+| Degrau | Hex | Papel | Medida |
+| --- | --- | --- | --- |
+| 950 | `#0C0C0B` | poço de código, backdrop | — |
+| 900 | Ink `#141414` | fundo de página | Chalk 17,17:1 |
+| 850 | `#1D1D1C` | card | Chalk 15,73:1 |
+| 800 | `#242423` | popover, menu, tooltip | Chalk 14,48:1 |
+| 750 | `#2A2A28` | muted, trilha, cabeçalho de tabela | `inkScale.300` 5,68:1 |
+| 700 | `#323230` | hairline, divisor | 1,43:1 — nunca a única fronteira de controle |
+| 400 | `#7A7A75` | borda de controle (`darkData.input`) | 4,27:1 sobre Ink · 3,91:1 sobre 850 (SC 1.4.11) |
+| 300 | `#A3A39E` | texto secundário | 7,27:1 sobre Ink · 6,66:1 sobre 850 |
+
+No tema de dados: `grove.500` (link, anel de foco) mede 5,44:1 sobre Ink; Lime com texto Ink,
+14,35:1; `lime.300` como texto, 15,75:1. As regras de Lime (acento único) e de geometria (§4.3)
+valem igual nos dois temas.
+
+**Lime — acento de ação.** Marca ação ou conquista real, nunca cor ambiente.
+
+- **App e site:** por bloco, no máximo **um CTA Lime e uma cápsula Lime** (a palavra-destaque do
+  título, `component.highlight`). Eyebrow, continuação de título, texto de apoio, gráfico e
+  pattern não usam Lime. O gate do sistema (`audit:palette`) reprova Lime dentro de pattern; a
+  contagem por bloco é conferida na revisão.
+- **Peça social e ilustração:** uma ocorrência por peça (o CTA).
+
+Teto de área: **ilustração ≤1% do quadro** (`illustration.accentMaxCoverage`, medido
 0,35% na referência aprovada); **peça de sistema ≤5%** (`social.accentMaxCoverageSystem`;
 botão de CTA medido em 4,0–5,0%). O Lime do símbolo (variante escura do logo, `LOGO/README.md`)
 é marca, não acento, e não conta.
 
 ### 4.2. Tipografia
 
-| Papel | Família | Pesos |
-| --- | --- | --- |
-| Display (títulos) | Montserrat | 500, 600, 700, 800 |
-| Corpo | Source Sans 3 | 400, 600 (700 e 800 disponíveis) |
-| Dados / código / mono / eyebrow | IBM Plex Mono | 400, 500, 700 |
+| Papel | Tela e social (`typography.fontFamily.*`) | Impresso — LaTeX (`typography.fontFamily.print.*`) | Pesos |
+| --- | --- | --- | --- |
+| Display (títulos) | **Plus Jakarta Sans** | Montserrat | 500, 600 (700 e 800 só em título de impacto na peça social) |
+| Corpo | **Inter** | Source Sans 3 | 400, 500, 600 |
+| Dados / código / mono / eyebrow | **IBM Plex Mono** | IBM Plex Mono | 400, 500, 600, 700 |
 
-Trio fechado, escolhido por disponibilidade no Canva e suporte a pdfLaTeX (`montserrat`,
-`sourcesanspro`, `plex` no CTAN) — `REVOGACOES.md` H10. Sem serif, sem itálico como ênfase.
-Números de destaque sempre em Plex Mono (`typography.scale.statNumber`).
+**Tela e social** é tudo o que é desenhado em HTML, SVG ou Canva: app, site, Skill Check,
+e-mail, kit social. **Impresso** é o que compila em pdfLaTeX (`templates/livro`,
+`templates/beamer`): Plus Jakarta Sans não tem pacote no CTAN, por isso o LaTeX mantém o trio
+da v4.x como exceção nomeada (`REVOGACOES.md` §4.5, H10-tela). As duas famílias nunca se
+misturam na mesma peça.
+
+Sem serif, sem itálico como ênfase. Números de destaque sempre em Plex Mono
+(`typography.scale.kpiHero`, `typography.scale.dataMono`). Título com tracking negativo
+(−0,02 em a −0,032 em), como no sistema.
 
 **Duas famílias no texto de leitura.** Uma peça usa no máximo duas famílias no texto corrido;
 Plex Mono em papel de dado (eyebrow, número, rótulo de gráfico, handle) não conta.
@@ -285,30 +347,56 @@ Escala de produto: `typography.scale.*` nos tokens. Escala de peça social: `soc
 
 ### 4.3. Geometria — camada de sistema
 
-- **Cantos retos, 0–2px.** Exceções nomeadas: avatar, o símbolo circular do logo e os controles
-  de seleção nativos (radio, ponto do switch) — nunca estendidas a checkbox, botão, card,
-  input, tag ou bento.
-- **Sem sombra.** Em nenhuma camada, em nenhum componente. O divisor é a hairline:
-  - **app e site:** `component.hairline.colorLight` (Mist) 1 px no claro e `.colorOnDark`
-    (`#25372F`, calibrado para `#00120A`) 1 px no escuro;
-  - **peça social:** `component.hairline.colorSocial` (`grove.500`) 3 px a 1080, a única cor
-    de token ≥3:1 nos três fundos sociais.
-- **Contraste por cor chapada, nunca por luz** — exceto a camada de ambiente da §4.5. Nenhum
-  brilho, nenhum halo, em componente ou texto.
-- **Profundidade por degrau de tom**, nunca por sombra ou escala: um tile promovido muda de
-  preenchimento (com rótulo ou marcador junto — SC 1.4.1).
+**Raio — escala arredondada (`radius.*`, X-RAIO).**
+
+| Elemento | Token | Valor |
+| --- | --- | --- |
+| Botão, tag, cápsula, badge, segmentado, chip | `radius.pill` | pílula |
+| Card e bloco Bento | `radius.xl` (`component.card.radius`) | 20 px |
+| Modal, painel grande | `radius.2xl` | 24 px |
+| Popover, menu, dropdown | `radius.lg` | 16 px |
+| Input, select, controle de formulário | `radius.sm` (grande: `radius.md`) | 10 px (12 px) |
+| Miniatura, item de lista | `radius.xs` | 6 px |
+| Divisor, faixa de borda a borda, célula de tabela | `radius.none` | 0 |
+
+Uma imagem dentro de card herda o raio do card. O símbolo nunca ganha raio nem moldura.
+
+**Sombra — só em app e site (`elevation.*`).** A elevação diz **que camada está por cima**,
+não decora:
+
+| Nível | Uso |
+| --- | --- |
+| `elevation.none` | conteúdo da página, card em repouso sobre fundo de mesmo tom com hairline |
+| `elevation.xs` / `.sm` | card destacado, controle flutuante, barra fixa |
+| `elevation.md` | popover, menu, dropdown |
+| `elevation.floating` | modal, drawer, paleta de comandos |
+
+No escuro, a sombra é Ink mais densa (o tema `antd` do sistema já resolve). **Peça social,
+ilustração e LaTeX não têm sombra** — ali a profundidade continua sendo degrau de tom (§7.1).
+
+**Hairline.** O divisor continua sendo a hairline:
+- **app e site:** `component.hairline.colorLight` (Mist) 1 px no claro e `.colorOnDark`
+  (`#25372F`, calibrado para `#00120A`) 1 px no escuro institucional; no escuro de dados,
+  `color.inkScale.700` 1 px;
+- **peça social:** `component.hairline.colorSocial` (`grove.500`) 3 px a 1080, a única cor
+  de token ≥3:1 nos três fundos sociais.
+
+**Contraste por cor chapada, nunca por luz** — exceto a camada de ambiente da §4.5. Nenhum
+brilho, nenhum halo, em componente ou texto. Um tile promovido muda de preenchimento, com
+rótulo ou marcador junto (SC 1.4.1).
 
 ### 4.4. Anti-padrões — escopados por camada
 
 | Anti-padrão | Onde vale | Por quê |
 | --- | --- | --- |
 | Gradiente contínuo em componente ou atrás de texto direto | sistema | não tem par de token e sai do gate de contraste automatizado. Única exceção: camada de ambiente (§4.5) |
-| Radius acima de 2px fora das exceções nomeadas | sistema | "botão pílula" e radius alto liam como template genérico |
-| Sombra (difusa, chapada, de contato), glassmorphism, glow | sistema **e** ilustração | profundidade é degrau de tom (§7.1). Glow tem só a exceção de ambiente da §4.5 |
+| Raio fora da escala `radius.*` (valor solto, raio diferente em cantos do mesmo elemento) | sistema | o raio é escala de token, não ajuste por peça |
+| Sombra fora de `elevation.*`, sombra colorida, glassmorphism, glow | sistema | a sombra diz camada, não decora (§4.3). Glow tem só a exceção de ambiente da §4.5 |
+| Qualquer sombra | ilustração, peça social, LaTeX | profundidade é degrau de tom (§7.1) |
 | Palavra-destaque em serif itálico | sistema | revogada na v2.0 |
-| Curva orgânica livre | sistema **e** ilustração | a única curva da marca é o quarto de arco do símbolo (§6.1); corte de papel é reto ou a 45° (§7.3) |
+| Curva orgânica livre | sistema **e** ilustração | a única curva da marca é o quarto de arco do símbolo (§6.1) e seus ecos (§6.4); o raio de canto é forma de componente, não desenho; corte de papel é reto ou a 45° (§7.3) |
 | Texto renderizado dentro de imagem gerada | ilustração | o gerador erra tipografia; a marca tem tipografia própria — o alt-text e a faixa sólida carregam a informação verbal |
-| Template de skill de terceiro aplicado sem adaptação (ex.: bento com radius e sombra) | sistema | a skill é lente, não autoridade; desvio declarado em `SOCIAL.md` §6 |
+| Template de skill de terceiro aplicado sem adaptação (ex.: bento com raio e sombra fora da escala, sombra na peça social) | sistema | a skill é lente, não autoridade; desvio declarado em `SOCIAL.md` §6 |
 
 ### 4.5. Exceção nomeada — gradiente e glow ambiente de fundo
 
@@ -318,11 +406,12 @@ Desde 04/09/2026 (`REVOGACOES.md` H8). Regras, todas obrigatórias para a exceç
    nunca em card, botão, input, badge, tag, pattern ou peça social.
 2. **Nunca atrás de texto direto.** Todo texto resolve contraste contra um fundo sólido de token
    conhecido; se a região tem texto, há uma superfície sólida entre o texto e o gradiente.
-3. **Radial, baixa opacidade, cor de token** — grupo `gradient.ambient.*`, alias de cor
-   existente, opacidade máxima 0,25, raio generoso. Nunca hex novo.
+3. **Radial, baixa opacidade, cor de token** — `gradient.ambient.forest`, opacidade máxima
+   0,25, raio generoso. Nunca hex novo e nunca Lime (`gradient.ambient.lime` está depreciado: Lime
+   é só acento de ação).
 4. **Um por seção**, no máximo dois em cantos opostos.
 
-Isto não reabre glassmorphism nem sombra em componente.
+Isto não reabre glassmorphism; a sombra de componente é a da §4.3, não esta.
 
 ---
 
@@ -333,8 +422,8 @@ repositório.
 
 - **Camada de sistema** — UI de `apps/skill_test`, o site, componentes, tipografia, patterns,
   tabelas, gráficos, certificado, material de curso (§9) e os slides tipográficos, de dado e de
-  bento das peças sociais. Plana, geométrica, reta, sem sombra. É a moldura onde as outras duas
-  camadas entram.
+  bento das peças sociais. Geométrica, com o raio da escala `radius.*` e sombra só da
+  `elevation.*` (e só em app e site). É a moldura onde as outras duas camadas entram.
 - **Camada de ilustração** — collage / paper cut (§7). Existe em: Substack (capa editorial,
   retrato de dado, cabeçalho de e-mail), peças sociais de Instagram, Facebook e LinkedIn, capa
   de Reels, thumbnail de YouTube e — exceção nomeada — a capa de `brand/templates/livro`
@@ -360,9 +449,9 @@ certificado — para dar impacto onde a página pede. Regras, todas obrigatória
    duas na mesma imagem; pattern nunca por cima da imagem.
 2. **Texto nunca direto sobre a imagem.** O texto fica ao lado (coluna própria, como no hero da
    landing) ou sobre uma superfície sólida de token. Contraste se mede contra essa superfície.
-3. **Moldura reta, sem sombra.** Retângulo com radius 0–2 px; a imagem pode sangrar até a borda
-   da seção (a borda da seção é o frame) ou ficar emoldurada com hairline 1 px. Nenhuma sombra,
-   brilho ou desfoque.
+3. **Moldura do card, sem sombra própria.** A imagem herda o raio do card que a contém (§4.3) ou
+   sangra até a borda da seção (a borda da seção é o frame), com hairline 1 px quando precisa.
+   A imagem não tem sombra, brilho nem desfoque próprios.
 4. **Par claro/escuro.** A ilustração tem a pilha clara e a escura. A **fotografia é em cor
    natural** — nunca monocromática nem duotone (decisão do founder, 01/11/2026) — e a mesma foto
    serve aos dois temas.
@@ -375,32 +464,39 @@ certificado — para dar impacto onde a página pede. Regras, todas obrigatória
 8. **Origem.** Ilustração pelo `_bloco-marca.md` (vinculante); fotografia gerada com o prompt
    versionado junto do asset; depoimento nunca com foto de pessoa inventada.
 9. **Nenhum hero só com o logo.** O símbolo sozinho não sustenta um hero: entra foto,
-   ilustração, Truchet (§6.6), grafo (§6.7) ou a tela do produto.
+   ilustração, o #01 Fronteira ou o #02 Constelação (§6) ou a tela do produto.
 
 **Regras binárias, verificáveis:**
 
 | Regra | Como se verifica |
 | --- | --- |
 | Ilustração e fotografia nunca no miolo de material de curso | binário, por superfície |
-| No app e no site, imagem segue a §5.1 (texto fora da imagem, moldura reta, par claro/escuro) | binário, por componente |
+| No app e no site, imagem segue a §5.1 (texto fora da imagem, raio do card, par claro/escuro) | binário, por componente |
 | Fotografia nunca leva paper cut sobre a imagem; paper cut nunca embute fotografia | binário — um registro por peça ou slide |
-| Ilustração dentro de página: frame retangular, radius 0, hairline 1 px, nada sangra. Ilustração em quadro social inteiro: a borda da peça é o frame | binário, olhando a borda |
+| Ilustração dentro de página: frame no raio do card que a contém, hairline 1 px, nada sangra. Ilustração em quadro social inteiro: a borda da peça é o frame | binário, olhando a borda |
 | Texto nunca direto sobre ilustração ou foto | binário — faixa sólida de token |
-| Sombra proibida nas duas camadas | binário: qualquer desfoque, sombra ou parede de recorte reprova (`checks.mjs → sem_sombra` no DOM; inspeção nas imagens geradas) |
+| Sombra proibida na ilustração, na fotografia e na peça social; em app e site só `elevation.*` em componente | binário: qualquer desfoque, sombra ou parede de recorte na imagem ou na peça reprova (`checks.mjs → sem_sombra` no DOM; inspeção nas imagens geradas) |
 | Amplitude cromática entre 3 e 7 cores ≥1% do quadro | numérico, por token mais próximo (`illustration.maxColors`) |
 | Fundo ≥ 40% do quadro | numérico (`illustration.minBackground`) |
 | Lime ≤ 1% (ilustração) / ≤ 5% (peça de sistema) | numérico, contagem de pixels |
 | Um matiz de pilha por peça | numérico (`illustration.maxHues`) |
-| Pattern: 0°, 90°, ±45°, comprimento múltiplo do módulo | binário, por linter |
+| Pattern: só os três da §6, um por tela, nunca em Lime | binário, por gate do sistema (`audit:palette`) e revisão |
 | Foco com área de perímetro de 2px | numérico (§8) |
 
 ---
 
 ## 6. Sistema de padrões
 
-Três famílias — `mesh`, `reticula` e `grafo` (§6.7, v4.1). `growthLine` não é pattern: é **marca de dado**, sempre a
-100%, nunca atrás de texto, sempre ligada a conquista verificável (uso real em produção:
-`ShareRadarButton.tsx`, o card compartilhável do resultado do Skill Check).
+Três patterns, em ordem de preferência — **#01 Fronteira de dados**, **#02 Constelação viva**,
+**#03 Eco do S** (D5, 10/12/2026). Cada um diz uma coisa sobre a marca: a fronteira entre o dado
+e a decisão, a rede de quem aprende, o símbolo que dá significado ao sinal. Implementação única
+em `sistema/src/design-system/components/` (`SyntaxisVisualPatterns.tsx` e a geometria pura em
+`patternGeometry.ts`), usada pelas telas, pelo kit social e pelos GIFs. Parâmetros em
+`pattern.*` nos tokens.
+
+`growthLine` não é pattern: é **marca de dado**, sempre a 100%, nunca atrás de texto, sempre
+ligada a conquista verificável (uso real em produção: `ShareRadarButton.tsx`, o card
+compartilhável do resultado do Skill Check).
 
 ### 6.1. A geometria do símbolo — medida, não estimada
 
@@ -422,88 +518,75 @@ respiro de ~1,12 M por lado **é a área de proteção** (clearspace ≥ 1 M, o 
 "Símbolo de 48 px" quer dizer glifo de 48 px (caixa ≈ 84 px). Mínimo digital: glifo de 18 px
 na tela (caixa de 32 px).
 
-**O símbolo gera a geometria.** Quando M é múltiplo da célula do mesh, o glifo assenta na
-malha — vértices do chevron, miolo e arcos em nós. No app, M = 128 px = 4 × `{spacing.lg}`
-(`revisao-2026-r5/img/02-hero.png`).
+**O símbolo gera a geometria.** O #03 Eco do S é o contorno do glifo repetido para fora; a
+Fronteira e a Constelação usam o mesmo módulo de traço e o nó quadrado do miolo.
 
-### 6.2. `pattern.mesh` — malha quadriculada
+### 6.2. #01 Fronteira de dados — primário (`pattern.frontier`)
 
-| Propriedade | Regra |
-| --- | --- |
-| Ângulos | 0°, 90° — só linhas retas, nenhuma diagonal, nenhuma curva |
-| Célula | `{spacing.lg}` = 32 px no app (`pattern.mesh.cellSize`); ×3 na peça social (96 px) |
-| Traço | 1 px no app (`pattern.mesh.strokeWidth`); 3 px na peça social |
-| Cor | `{color.grove.500}` — a única cor de pattern que lê sobre Chalk e Deep Forest sem token por tema |
-| Opacidade atrás de texto | 0,12 |
-| Opacidade decorativa | 0,25–0,40 |
-
-### 6.3. `pattern.reticula.fine` — retícula de sistema
-
-Ponto de 1 px a cada 14 px no app (×3 na peça social: raio 3, passo 42), opacidade 0,15–0,20,
-**sempre dentro de retângulo de canto reto, nunca atrás de texto corrido**. Cor por tema:
-`colorLight` = slate no claro (1,25–1,35:1) e `colorOnDark` = Mist no escuro (1,50–1,72:1).
-O antigo `color` (Mist nos dois) fica `$deprecated`: sobre Chalk media 1,02–1,03:1 e sumia.
-
-A retícula da ilustração é construída peça a peça (§7.3), não derivada deste token.
-
-### 6.4. Matriz de uso
-
-| Contexto | Pattern | Opacidade | Superfície |
-| --- | --- | --- | --- |
-| Banda escura em página | `mesh`, campo ou canto | 0,25–0,40 | app, site |
-| Atrás de texto corrido | `mesh` | 0,12 | app, site |
-| Respiro em conteúdo denso | `reticula.fine` | 0,15–0,20 | app, site |
-| Painel/tile texturizado em retângulo reto | `reticula.fine` | 0,15–0,20 | app, site |
-| Hero ou banner com grafo (§6.7) | `grafo`: rede a 1, campo a 0,35–0,60, atrás do texto 0,12 | ver §6.7 | app, site |
-| Hero, banner ou CTA com Truchet (§6.6) | nenhum pattern no mesmo bloco | — | app, site |
-| Certificado e card compartilhável | `mesh` de canto como moldura + `growthLine` | 1,0 | app |
-| Prova social / página de vendas | nenhum | — | — |
-| Slide de ideia ou número, fundo escuro | `mesh`, campo superior, nunca atrás do número | 0,25 | social (×3) |
-| Cartão claro | `reticula.fine` slate, painel fora do texto | 0,20 | social (×3) |
-| Capa ilustrada, bento, gráfico, CTA | nenhum | — | social |
-| Capa de Reels tipográfica | `mesh`, campo | 0,25–0,40 | social (×3) |
-
-### 6.5. Regra de uso — um pattern por peça
-
-Se uma composição tem padrão geométrico de fundo, é **um só** (na peça social, um por slide),
-na opacidade da matriz — nunca `mesh` e `reticula` sobrepostos. No certificado, `mesh` e
-`growthLine` convivem por desenho: `growthLine` é marca de dado, não segundo pattern.
-Verificável em CI no app: um componente não importa mais de uma família de
-`@/components/patterns`.
-
-### 6.6. Mosaico Truchet — composição de hero, banner e CTA (v4.1)
-
-Grade de células quadradas em que cada célula leva **dois quartos de anel em cantos opostos**,
-girada ao acaso (semente fixa): as células vizinhas se ligam em curvas contínuas. É o único
-mosaico da marca — a única curva que ele usa é o quarto de arco do símbolo (§6.1). As outras
-versões testadas (sorteio de formas, tonal, hierárquica, dissolve, super-glifo) foram rejeitadas
-pelo founder em 01/11/2026. Exemplos aprovados: hero de captura (H11) e CTA final (C14) no
-laboratório da rodada 5 (`/landing`).
-
-| Regra | Valor |
-| --- | --- |
-| Célula | múltiplo de 8 px; 120 px no desktop, 64–72 px no celular |
-| Faixa | largura 22% da célula, centrada no raio de meia célula |
-| Cor | faixa `forest.500` sobre Chalk (claro) ou `grove.500` sobre Deep Forest (escuro); no máximo 1 célula em 12 em `grove.300`; **sem Lime** |
-| Onde | hero, banner e CTA final de app e site; um bloco próprio, como uma imagem (§5.1) |
-| Nunca | atrás de texto; na peça social; junto com `mesh`, `reticula` ou `grafo` no mesmo bloco |
-
-### 6.7. `grafo` — rede na malha, com movimento (v4.1)
-
-Terceira família de pattern. Revisita parte da ideia do nó-e-galho revogado em H9, com a
-gramática do símbolo: nós em uma malha de 64 px, arestas só a 0°, 90° e ±45°, nó quadrado de
-8 px (P1: o nó não é círculo). Aprovados pelo founder em 01/11/2026: **malha viva** (G1),
-**campo de fundo** (G4) e, com o campo do G4 atrás, **rede de skills** (G2) e **nó-e-galho** (G3)
-— laboratório `/grafos`.
+Colunas verticais alternadas a partir de uma linha de base: as pares sobem da massa, as ímpares
+descem dentro dela (recorte por máscara, funciona sobre qualquer fundo). Cada coluna é uma
+amostra; a borda é a fronteira entre o que já se sabe e o que falta.
 
 | Propriedade | Regra |
 | --- | --- |
-| Malha | 64 px; arestas 0°, 90°, ±45° entre nós vizinhos |
-| Traço e nó | aresta 1,5 px `grove.500` a 0,55; nó quadrado 8 px `forest.500` (claro) ou `grove.300` (escuro) |
-| Opacidade | 0,12 atrás de texto (como o `mesh`); 0,35–0,60 como campo no lado sem texto; rede principal a 1 |
-| Rótulos (rede de skills) | IBM Plex Mono 14 px; no celular a rede de skills cai para a malha sem rótulos |
-| Movimento | pulsos de 28 px percorrendo caminhos da rede, 3–6 s por ciclo, defasados; **nada se move** com `prefers-reduced-motion`; o primeiro quadro já mostra a rede inteira |
-| Nunca | Lime; junto com `mesh` ou `reticula` no mesmo bloco; animação que bloqueie leitura ou CTA |
+| Passo | min(largura, altura) ÷ 80, entre 6 e 18 px; coluna com metade do passo |
+| Linha de base | vitrine 0,58 da altura; atrás de conteúdo 0,86 (a massa fica na base, longe do texto); peça social 0,96 (filete na base) |
+| Opacidade | atrás de conteúdo 0,16; peça social 0,30 |
+| Cor | a linha do tom da superfície (`SYNTAXIS_PATTERN_TONES`): Chalk, Deep Forest ou Ink — **nunca Lime** |
+| Movimento | as colunas respiram (altura 100–80%), ciclo de 6 s (`pattern.loopSeconds`), defasadas; só no hero; nada se move com `prefers-reduced-motion` |
+
+### 6.3. #02 Constelação viva — secundário (`pattern.constellation`)
+
+Rede de nós quadrados em duas profundidades; as ligações ficam dentro da mesma camada.
+**Ângulos livres** — exceção aprovada pelo founder à regra de 0°/90°/±45° (P2 e P1 continuam
+valendo para o resto: o nó é quadrado).
+
+| Propriedade | Regra |
+| --- | --- |
+| Densidade | um nó a cada 12 000 px², entre 32 e 220 nós |
+| Opacidade | atrás de conteúdo 0,5; peça social 0,75 |
+| Movimento | paralaxe (a camada próxima deriva mais, em sentido oposto à distante) e ligações que acendem e apagam, ciclo de 6 s; só em hero; nada se move com `prefers-reduced-motion` |
+| Nunca | Lime; atrás de texto corrido sem superfície entre os dois |
+
+### 6.4. #03 Eco do S — assinatura (`pattern.echo`)
+
+O símbolo (`<` e `>` formando o S) emite linhas à mesma distância do contorno das duas peças,
+cantos chanfrados; a contraforma quadrada fica limpa. Espaçamento 0,2 M (mínimo 7 px, contra
+moiré), traço 10% do espaçamento, esmaecendo de 0,6 a 0,08 do centro para fora. **Estático;
+o glifo sempre inteiro; nunca texto sobre o glifo.** Opacidade 0,4 atrás de conteúdo, 0,7 na
+peça social.
+
+### 6.5. Matriz de uso — um pattern por tela
+
+| Caso | Pattern | Ajuste |
+| --- | --- | --- |
+| Peças sociais, banners, OG, newsletter, tríptico | #01 Fronteira | 0,30; massa no filete da base, colunas sobem atrás do texto; tríptico é um desenho só |
+| Hero de landing e de página, capa de curso, player | #01 Fronteira | atrás de conteúdo, 0,16; movimento só no hero da landing |
+| Dashboard e admin (cabeçalho) | #01 Fronteira | estático; nunca dentro de gráfico |
+| Skill Check (avaliação), trilhas, área de membros, comunidade | #02 Constelação | 0,5; movimento só em hero |
+| Card de catálogo | #01 / #02 | curso usa #01; trilha usa #02 |
+| Certificado, avatar, capa de documento | #03 Eco do S | glifo no terço final ou no centro; no avatar o eco nasce do próprio símbolo |
+| Abertura e encerramento de vídeo, estado vazio, 404 | #03 Eco do S | um por tela |
+| Formulário, prova social, texto longo (política, termos) | nenhum | — |
+
+**Um pattern por tela** (na peça social, um por slide). Na dúvida, o #01. `growthLine` convive
+com qualquer um, porque é marca de dado.
+
+### 6.6. Texturas auxiliares — fora da hierarquia de marca
+
+Três texturas do sistema servem a interface de dado e **não são pattern de marca**: não entram
+em peça social, capa ou hero.
+
+- **A — campo vetorial** (`SyntaxisPatternVectorField`): micro-agulhas para sensibilidade,
+  duration e convexidade.
+- **B — escala radial** (`SyntaxisPatternRadialPrecision`): anéis calibrados para score e
+  benchmark.
+- **C — retícula** (`pattern.reticula.fine`, `SyntaxisPatternReticula`): ponto de 1 px a cada
+  14 px, opacidade 0,15–0,20, cor por tema (`colorLight` slate, `colorOnDark` Mist), dentro de
+  superfície, nunca atrás de texto corrido.
+
+Nenhuma usa Lime. `pattern.mesh`, o mosaico Truchet e o `grafo` saíram na v5.0
+(`REVOGACOES.md` §4.5).
 
 ---
 
@@ -608,8 +691,7 @@ checks de `SOCIAL.md` §13.
 | 2.5.8 Target Size | AA | Alvo de toque mínimo 24×24 CSS px, com as cinco exceções da spec |
 
 **Peça social:** nenhum texto abaixo de 12 px na tela do celular (34 px a 1080); alt-text em
-toda imagem; gráfico com legenda e rótulo direto (§10). Nenhum dos critérios exige canto
-arredondado, sombra ou gradiente.
+toda imagem; gráfico com legenda e rótulo direto (§10). 
 
 ---
 
@@ -618,7 +700,8 @@ arredondado, sombra ou gradiente.
 Segue `brand/APLICACAO.md`. Material de curso (slides, PDFs de aula) é camada de sistema —
 plano, reto, sem collage, com a única exceção da capa do livro (§7.7). Camada LaTeX:
 `brand/templates/beamer/` (`beamerthemesyntaxis.sty`) e `brand/templates/livro/`
-(`syntaxis-book.sty`), com `build.sh` e `check-deps.sh` próprios.
+(`syntaxis-book.sty`), com `build.sh` e `check-deps.sh` próprios. O LaTeX usa
+`typography.fontFamily.print.*` (Montserrat / Source Sans 3 / IBM Plex Mono, §4.2), sem sombra.
 
 ---
 
@@ -643,14 +726,15 @@ dois gráficos ou rótulo direto. Um gráfico por slide.
 
 ## 11. Checklist rápido
 
-- [ ] Cor: só tokens de `brand/tokens/syntaxis.tokens.json` (v3.1.0)
-- [ ] Tipografia: Montserrat / Source Sans 3 / IBM Plex Mono; duas famílias no texto de leitura
-- [ ] Radius: 0–2px, exceções nomeadas em §4.3
-- [ ] Nenhuma sombra, em nenhuma camada. Gradiente/glow só na camada de ambiente (§4.5)
-- [ ] Um pattern por peça (por slide, no social), na opacidade da matriz (§6.4)
-- [ ] Imagem (foto ou ilustração) no app e no site segue a §5.1: um registro por bloco, texto fora da imagem, moldura reta, par claro/escuro; nunca no miolo de curso
+- [ ] Cor: só tokens de `brand/tokens/syntaxis.tokens.json` (v4.0.0); nenhuma cor escrita à mão
+- [ ] Tema escuro certo para a superfície: institucional (`theme.dark`) ou de dados (`theme.darkData`), nunca os dois na mesma tela (§4.1)
+- [ ] Tipografia: tela e social em Plus Jakarta Sans / Inter / IBM Plex Mono; LaTeX em Montserrat / Source Sans 3 / IBM Plex Mono; duas famílias no texto de leitura
+- [ ] Raio da escala `radius.*` pelo papel do elemento (§4.3)
+- [ ] Sombra só `elevation.*`, só em app e site; nenhuma na peça social, ilustração ou LaTeX. Gradiente/glow só na camada de ambiente (§4.5)
+- [ ] Um pattern por tela (por slide, no social), pela matriz da §6.5; nenhum pattern em Lime
+- [ ] Lime: no app e no site, um CTA e uma cápsula por bloco; na peça social, um; ≤1% em ilustração, ≤5% em peça de sistema
+- [ ] Imagem (foto ou ilustração) no app e no site segue a §5.1: um registro por bloco, texto fora da imagem, par claro/escuro; nunca no miolo de curso
 - [ ] Fotografia gerada só com registro de origem
-- [ ] Lime: uma ocorrência; ≤1% em ilustração, ≤5% em peça de sistema
 - [ ] Texto nunca renderizado dentro de imagem gerada
 - [ ] Peça social: `SOCIAL.md` §13 (checks) verde
 - [ ] Foco com perímetro de 2px e contraste 3:1 entre estados
@@ -661,11 +745,13 @@ dois gráficos ou rótulo direto. Um gráfico por slide.
 
 | # | Lacuna | Situação |
 | --- | --- | --- |
-| 1 | Carlito em três lockups SVG legados (`LOGO/logo_banner*.svg`) | decisão de arte, não tomada |
-| 2 | Pílulas no banner do YouTube — paths com arco, invisíveis a linter | redesenho de forma, não feito |
+| 1 | ~~Carlito em três lockups SVG legados~~ | **resolvido (v5.0):** o wordmark dos três `LOGO/logo_banner*.svg` passou a Plus Jakarta Sans 600, tracking −0,028em, como o `SyntaxisLogo` do sistema |
+| 2 | ~~Pílulas no banner do YouTube~~ | **dissolvido (v5.0):** pílula é permitida (X-RAIO); o banner antigo (`logo_banner_youtube.svg`, Space/Hanken Grotesk) foi para `_arquivo/2026-12-10-LOGO/`, substituído por `SOCIAL/kit/capas/youtube-channel-banner-ink-2560x1440` |
 | 3 | Nomes de arquivo errados em `LOGO/` (`logo_chalk_grove_banner.png` e `logo_ink_grove_banner.png` são idênticos e têm fundo Deep Forest) | renomear exige decidir o nome certo (`LOGO/README.md`) |
 | 4 | Duas regras novas do prompt-kit (polígono nomeado, vista frontal) | sem geração de teste que as valide |
 | 5 | Margens de segurança do Reels na base (420) e à direita (130) | de fontes secundárias; reverificar na primeira publicação |
 | 6 | Papel do Facebook | proposto por argumento, sem dado de campanha (`[VERIFICAR]`) |
 | 7 | Branches órfãs (`apps/skill_test@revisao/04-design-v21`, `pipelines/hemingway@marca/v3-camada-de-ilustracao`) | decisão do founder sobre o código, fora do escopo de marca |
-| 8 | Respiro entre o mesh e o título nos slides B da peça social (crítica independente da Fase 5) | aceito na v4.0; testar mesh até a metade do quadro antes de mudar a regra |
+| 8 | ~~Jakarta e Inter no Canva~~ | **regra (v5.0):** a fonte do sistema prevalece. Peça de marca sai do `sistema` (kit) ou do `SOCIAL/gerador`; Canva só com Jakarta/Inter carregadas, conferidas antes de publicar |
+| 9 | ~~Raio na peça social e no LaTeX~~ | **resolvido (v5.0):** bento e CTA do gerador com raio de card (`radius.xl` × 3) e pílula; templates LaTeX com a escala `radius.*` a 0,125 mm/px (card 2,5 mm, código 2 mm, nó 1,5 mm, badge pílula) |
+| 10 | ~~Ativos no padrão antigo~~ | **trocados (Fase 4):** `PATTERNS/`, `SOCIAL/kit/`, gerador, capas LaTeX. Falta `apps/skill_test` (Fases 5–6 do épico) |

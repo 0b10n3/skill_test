@@ -2,36 +2,25 @@
 
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { Button } from '@/components/ui/button';
+import { SyntaxisButton, useSyntaxisTheme } from '@syntaxis/antd-theme';
 
-/**
- * Toggle de tema global (Épico 14). Posicionamento/estilo são provisórios —
- * a composição final por página é dos Épicos 17–18; aqui só a função
- * (alternar + persistir) precisa existir e funcionar nos dois temas.
- */
+/** Alterna claro/escuro e persiste (Épico 14); a preferência vive no SyntaxisThemeProvider. */
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  // A preferência de tema só é conhecida no client (localStorage/matchMedia);
-  // evita mismatch de hidratação renderizando um placeholder neutro até montar.
+  const { resolvedMode, toggleOppositeMode } = useSyntaxisTheme();
+  // A preferência só é conhecida no client (localStorage/matchMedia): placeholder até montar.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  if (!mounted)
+    return <span aria-hidden style={{ display: 'inline-block', width: 36, height: 36 }} />;
 
-  if (!mounted) {
-    return <div aria-hidden className="size-8" />;
-  }
-
-  const isDark = resolvedTheme === 'dark';
-
+  const isDark = resolvedMode === 'dark';
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      aria-label={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
-    >
-      {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
-    </Button>
+    <SyntaxisButton
+      variant="icon-only"
+      size="sm"
+      ariaLabel={isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+      leadingIcon={isDark ? <Sun size={16} /> : <Moon size={16} />}
+      onClick={toggleOppositeMode}
+    />
   );
 }

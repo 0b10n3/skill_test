@@ -1,0 +1,113 @@
+/* Cabeçalho fixo (Épico 30/40, menu C1) e rodapé (C15). Hairline, sem sombra. */
+.header {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 3.5rem;
+  padding-inline: 1rem;
+  border-block-end: 1px solid var(--stx-border);
+  background: var(--stx-card);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav {
+  display: none;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+}
+.link {
+  color: var(--stx-fg);
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.short {
+  display: inline;
+}
+.long {
+  display: none;
+}
+@media (min-width: 640px) {
+  .header {
+    padding-inline: 1.5rem;
+  }
+  .short {
+    display: none;
+  }
+  .long {
+    display: inline;
+  }
+}
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+}
+
+.footer {
+  inline-size: 100%;
+  padding: 3rem 1.5rem;
+  border-block-start: 1px solid var(--stx-border);
+}
+.footerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+.tagline {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--stx-muted-fg);
+}
+.footerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--stx-fg);
+  text-align: start;
+  cursor: pointer;
+}
+.linkButton:hover {
+  text-decoration: underline;
+}
+.copyright {
+  max-inline-size: 72rem;
+  margin: 2rem auto 0;
+  font-family: var(--stx-font-data);
+  font-size: 0.75rem;
+  color: var(--stx-muted-fg);
+}
+@media (min-width: 640px) {
+  .footer {
+    padding-inline: 2.5rem;
+  }
+  .footerInner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}

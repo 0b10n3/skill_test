@@ -122,7 +122,7 @@ for (const tema of AMBOS) {
           ({ eyebrow, question, options }) => {
             document.querySelector('[data-testid="quiz-eyebrow"]')!.textContent = eyebrow;
             document.querySelector('[data-slot="card-title"]')!.textContent = question;
-            document.querySelectorAll('[data-slot="radio-group"] label').forEach((label, i) => {
+            document.querySelectorAll('.stx-choice-card').forEach((label, i) => {
               label.lastChild!.textContent = options[i];
             });
           },
@@ -189,7 +189,7 @@ for (const [nivel, escolher] of Object.entries(RESULTADOS)) {
         await page.waitForURL('**/resultado', { timeout: 15_000 });
         await expect(page.getByTestId('report-participant-name')).toBeVisible();
         await expect(page.getByText('Radar de competências')).toBeVisible();
-        await page.locator('.recharts-surface').first().waitFor();
+        await page.locator('[data-stx-chart-engine="echarts-svg"] svg').first().waitFor();
         await conferir(page, `resultado-${nivel}-${tema}-${vp.width}x${vp.height}.png`);
       });
     }
