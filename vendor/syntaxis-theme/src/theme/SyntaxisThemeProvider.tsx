@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -100,10 +101,20 @@ export function SyntaxisThemeCoreProvider({
   children,
   defaultPreference,
 }: SyntaxisThemeProviderProps) {
-  const [preference, setPreferenceState] = useState<ThemePreference>(() =>
-    readInitialPreference(defaultPreference),
-  );
-  const [systemMode, setSystemMode] = useState<ResolvedThemeMode>(() => readSystemColorScheme());
+  // O primeiro render é igual no servidor e no cliente (preferência padrão, sistema claro): ler
+  // localStorage/matchMedia no useState fazia o cliente hidratar em outro tema, e o React não
+  // corrige atributos divergentes — botões e cápsulas ficavam com a cor do tema claro no escuro.
+  // A escolha salva entra no useLayoutEffect, num novo render síncrono, antes da primeira pintura
+  // do React; o CSS já segue html[data-theme], gravado pelo script do <head> de cada app.
+  const [preference, setPreferenceState] = useState<ThemePreference>(defaultPreference ?? 'system');
+  const [systemMode, setSystemMode] = useState<ResolvedThemeMode>('light');
+  const [hydrated, setHydrated] = useState(false);
+
+  useLayoutEffect(() => {
+    setPreferenceState(readInitialPreference(defaultPreference));
+    setSystemMode(readSystemColorScheme());
+    setHydrated(true);
+  }, [defaultPreference]);
 
   const resolvedMode: ResolvedThemeMode = preference === 'system' ? systemMode : preference;
 
@@ -133,8 +144,9 @@ export function SyntaxisThemeCoreProvider({
   }, []);
 
   useEffect(() => {
-    syncDocumentColorScheme(preference, resolvedMode);
-  }, [preference, resolvedMode]);
+    // Antes de ler a escolha salva, não sobrescreve o data-theme que o <head> já gravou.
+    if (hydrated) syncDocumentColorScheme(preference, resolvedMode);
+  }, [hydrated, preference, resolvedMode]);
 
   const setPreference = useCallback((next: ThemePreference) => {
     setPreferenceState(next);
