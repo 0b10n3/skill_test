@@ -1,6 +1,7 @@
 'use client';
 
 import { CapsuleHighlight } from '@syntaxis/antd-theme';
+import { BrandPattern } from '@/components/brand/BrandPattern';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { LinkButton } from '@/components/brand/LinkButton';
 import { HERO_APOIO, HERO_MICROCOPY, HERO_PROMISE } from '@/content/landing';
@@ -46,12 +47,15 @@ import css from './landing.module.css';
  * Épico 48 (v5.0): o Truchet saiu (revogado, P-TRUCHET). Pedido do founder (10/12/2026): nenhum
  * pattern nesta versão por enquanto — o hero é só texto, em coluna única. A palavra-destaque
  * virou a cápsula Lime do sistema (uma por bloco, com o CTA).
+ *
+ * Patterns v2 (11/12/2026): o #02 Sinal volta ao hero, como faixa na borda direita (modo `edge`,
+ * `stx-pattern-host`): o texto fica nos 58% da esquerda e a faixa some abaixo de 560 px.
  */
 export function HeroSection() {
   // Épico 46 (L1): no celular a seção tem altura natural e o texto começa no topo — h1, promessa
   // e botão cabem em 375×667 acima do banner de cookies aberto.
   return (
-    <section className={css.hero}>
+    <section className={`${css.hero} stx-pattern-host`}>
       <div className={css.heroText}>
         <Eyebrow>Syntaxis Skill Check</Eyebrow>
         <h1 className={css.h1}>
@@ -67,6 +71,7 @@ export function HeroSection() {
         </div>
         <p className={css.support}>{HERO_APOIO}</p>
       </div>
+      <BrandPattern kind="sinal" mode="edge" seed={7} />
     </section>
   );
 }

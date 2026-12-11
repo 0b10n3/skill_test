@@ -20,7 +20,9 @@ describe('DimensionScoreCards', () => {
     render(<DimensionScoreCards dimensoes={dimensoes} />);
 
     for (const dimensao of dimensoes) {
-      expect(screen.getByText(CATEGORY_LABEL[dimensao.category])).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: CATEGORY_LABEL[dimensao.category] }),
+      ).toBeInTheDocument();
       expect(
         screen.getAllByText(`${dimensao.acertos}/${dimensao.total}`).length,
       ).toBeGreaterThanOrEqual(1);
@@ -48,5 +50,12 @@ describe('DimensionScoreCards', () => {
     const { container } = render(<DimensionScoreCards dimensoes={makeDimensoes()} />);
     expect(container.querySelectorAll('[data-tone="grove"]')).toHaveLength(3);
     expect(container.querySelector('[data-tone="lime"]')).toBeNull();
+  });
+
+  it('Patterns v2: o Sinal é imagem de dado, com uma faixa por dimensão e os números no texto alternativo', () => {
+    render(<DimensionScoreCards dimensoes={makeDimensoes()} />);
+    const sinal = screen.getByRole('img', { name: /organizadas por dimensão/ });
+    expect(sinal).toHaveAttribute('data-pattern', 'sinal');
+    expect(sinal.getAttribute('aria-label')).toContain('IA Aplicada 0 de 3');
   });
 });

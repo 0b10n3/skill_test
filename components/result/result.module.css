@@ -367,3 +367,33 @@
     color: var(--stx-forest-700) !important;
   }
 }
+
+/* Patterns v2 (lab L4): legenda ao lado do Sinal do resultado; empilha até md. */
+.sinalResult {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.sinalLegend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sinalLegend li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--stx-border);
+  font-size: 0.9375rem;
+  color: var(--stx-fg);
+}
+.sinalScore {
+  font-family: var(--stx-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) {
+  .sinalResult {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+}

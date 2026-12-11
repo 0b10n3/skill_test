@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SyntaxisTag, type SyntaxisTagTone } from '@syntaxis/antd-theme';
+import { BrandPattern } from '@/components/brand/BrandPattern';
 import { Eyebrow } from '@/components/brand/Eyebrow';
 import { CATEGORY_LABEL, SCORE_CARD_COPY } from '@/content/relatorio';
 import type { DimensaoDiagnostico, DimensionEtiqueta } from '@/lib/diagnostico';
@@ -58,6 +59,31 @@ export function DimensionScoreCards({ dimensoes }: DimensionScoreCardsProps) {
         <h2 id="score-cards-heading" className={css.h2}>
           Desempenho por dimensão
         </h2>
+      </div>
+      {/* Patterns v2 (lab L4): o #02 Sinal como imagem de dado — uma faixa por dimensão, na ordem
+          da legenda; a parte que virou grade é a nota. Os números estão na legenda e no texto
+          alternativo. */}
+      <div className={css.sinalResult}>
+        <ul className={css.sinalLegend} aria-hidden>
+          {dimensoes.map((d) => (
+            <li key={d.category}>
+              <span>{CATEGORY_LABEL[d.category]}</span>
+              <span className={css.sinalScore}>
+                {d.acertos}/{d.total}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <BrandPattern
+          kind="sinal"
+          heightPx={240}
+          cell={12}
+          seed={11}
+          bands={dimensoes.map((d) => d.score)}
+          label={`Suas respostas organizadas por dimensão: ${dimensoes
+            .map((d) => `${CATEGORY_LABEL[d.category]} ${d.acertos} de ${d.total}`)
+            .join('; ')}.`}
+        />
       </div>
       {/* Épico 43: até lg, uma lista única com hairline entre as linhas; a partir de lg, cinco colunas. */}
       <ul className={css.dimList}>

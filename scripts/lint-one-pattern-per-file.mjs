@@ -13,16 +13,18 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 const SCAN_DIRS = ['app', 'components'];
 const PATTERNS = {
-  arranjo: /SyntaxisPatternArranjo|SyntaxisArranjoLayer|buildArrangement/,
-  sinal: /SyntaxisPatternSinal|SyntaxisSinalLayer|buildSignalField|buildDotChart/,
+  arranjo: /kind="arranjo"|SyntaxisPatternArranjo|SyntaxisArranjoLayer|buildArrangement/,
+  sinal: /kind="sinal"|SyntaxisPatternSinal|SyntaxisSinalLayer|buildSignalField|buildDotChart/,
 };
+// A porta de entrada (BrandPattern) conhece os dois por definição; quem a usa declara `kind`.
+const GATEWAY = 'components/brand/BrandPattern.tsx';
 
 const files = execSync(
   `git ls-files --cached --others --exclude-standard -- ${SCAN_DIRS.join(' ')}`,
   { cwd: rootDir, encoding: 'utf-8' },
 )
   .split('\n')
-  .filter((file) => /\.tsx?$/.test(file));
+  .filter((file) => /\.tsx?$/.test(file) && file !== GATEWAY);
 
 const violations = [];
 for (const file of files) {
