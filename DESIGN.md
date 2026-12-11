@@ -52,7 +52,7 @@ público, voz, símbolo, paleta-âncora e camada de ilustração **não mudam**.
 | 2 | **Sombra** em app e site, com a escala `elevation.*`; peça social, ilustração e LaTeX continuam sem sombra, §4.3 | Q2: a elevação separa camadas de interface densa (menu, popover, modal) sem depender só da hairline |
 | 3 | **Plus Jakarta Sans / Inter / IBM Plex Mono** em tela e social; o impresso (LaTeX) mantém Montserrat / Source Sans 3 / Plex Mono, §4.2 | Q1: o trio novo é o do sistema; Jakarta não está no CTAN, então o LaTeX fica com a exceção nomeada |
 | 4 | **Dois temas escuros por superfície**: institucional (`#00120A`) e de dados (Ink), §4.1 | D3 (v4.2): Ink não tinge gráfico nem dado |
-| 5 | **Patterns novos**, derivados do símbolo e do assunto: #01 Fronteira de dados, #02 Constelação viva, #03 Eco do S; saem `mesh`, Truchet e `grafo`, §6 | D5: os antigos eram textura; os novos dizem o que a marca faz |
+| 5 | **Patterns novos**: #04 Arranjo (lidera newsletter e conteúdo) e #02 Do sinal ao sistema (lidera o Skill Check e os produtos de dados); saem `mesh`, Truchet e `grafo`, §6. Revisto em 11/12/2026 pela rodada Patterns v2: Fronteira, Constelação e Eco do S, aprovados em D5, foram substituídos antes do merge | os antigos eram textura; os novos dizem o que a marca faz: palavras soltas que viram frase, respostas soltas que viram diagnóstico |
 | 6 | **Lime**: no app e no site, um CTA e uma cápsula por bloco; nunca em pattern, eyebrow ou continuação de título, §4.1 | Q3: o sistema usa Lime como cápsula de destaque além do CTA; a regra limita isso por bloco |
 | 7 | Tokens v4.0.0: um arquivo só, lido direto pelo sistema | fim da cópia própria do `agy_lab` (`tokens.v4.json`) |
 
@@ -86,7 +86,7 @@ Relatórios da rodada: `brand/revisao-2026-r5/0{0,1,2,3}-*.md`; laboratório de 
 | v4.0 (rodada 5) | Autossuficiente. Sistema social de três canais (`SOCIAL.md`); escala medida no aparelho; contrato de camadas por superfície; ilustração vinculante; tokens v3.0.0 |
 | v4.1 (31/10–01/11/2026) | Fotografia e ilustração liberadas em qualquer seção do app e do site (§5.1), fotografia em cor natural, nenhum hero só com o logo; mosaico Truchet (§6.6); família `grafo` com movimento (§6.7); catálogo de heros e componentes de landing (`APLICACAO.md` §1.1–1.2), a partir de mecanismos de `supahero.io` e validado pelo founder no laboratório; tokens v3.1.0 |
 | v4.2 (10/12/2026) | Avaliação do DS v4.0 do `agy_lab` (`agy_lab/revisao/AVALIACAO_MARCA_2026-12.md`). Decisões do founder: **tema escuro por superfície** — Ink (`color.theme.darkData`, escala `color.inkScale`) nas superfícies de dados do app, `#00120A`/Deep Forest no institucional (§4.1); **raio arredondado** — a escala tátil do `agy_lab` (6–24 px e pílula) foi aprovada e revoga H2/H3 (`REVOGACOES.md` §4.4, X-RAIO). Tokens v3.2.0 |
-| **v5.0 (10/12/2026, este documento)** | Nova identidade visual: o design system do `agy_lab` vira `brand/sistema/`. Raio arredondado, sombra em app e site, Plus Jakarta Sans / Inter / Plex Mono em tela, patterns #01 Fronteira, #02 Constelação e #03 Eco do S, regra do Lime por bloco; tokens v4.0.0 |
+| **v5.0 (10/12/2026, este documento)** | Nova identidade visual: o design system do `agy_lab` vira `brand/sistema/`. Raio arredondado, sombra em app e site, Plus Jakarta Sans / Inter / Plex Mono em tela, patterns #04 Arranjo e #02 Sinal (rodada Patterns v2, 11/12/2026), regra do Lime por bloco; tokens v4.0.0 |
 
 ### O pivô de produto (mantido desde a v1.0)
 
@@ -464,7 +464,7 @@ certificado — para dar impacto onde a página pede. Regras, todas obrigatória
 8. **Origem.** Ilustração pelo `_bloco-marca.md` (vinculante); fotografia gerada com o prompt
    versionado junto do asset; depoimento nunca com foto de pessoa inventada.
 9. **Nenhum hero só com o logo.** O símbolo sozinho não sustenta um hero: entra foto,
-   ilustração, o #01 Fronteira ou o #02 Constelação (§6) ou a tela do produto.
+   ilustração, o Arranjo ou o Sinal (§6) ou a tela do produto.
 
 **Regras binárias, verificáveis:**
 
@@ -480,19 +480,27 @@ certificado — para dar impacto onde a página pede. Regras, todas obrigatória
 | Fundo ≥ 40% do quadro | numérico (`illustration.minBackground`) |
 | Lime ≤ 1% (ilustração) / ≤ 5% (peça de sistema) | numérico, contagem de pixels |
 | Um matiz de pilha por peça | numérico (`illustration.maxHues`) |
-| Pattern: só os três da §6, um por tela, nunca em Lime | binário, por gate do sistema (`audit:palette`) e revisão |
+| Pattern: só os dois da §6, um por bloco, nunca atrás de texto, nunca em Lime | binário, por gate do sistema (`audit:palette`) e revisão |
 | Foco com área de perímetro de 2px | numérico (§8) |
 
 ---
 
 ## 6. Sistema de padrões
 
-Três patterns, em ordem de preferência — **#01 Fronteira de dados**, **#02 Constelação viva**,
-**#03 Eco do S** (D5, 10/12/2026). Cada um diz uma coisa sobre a marca: a fronteira entre o dado
-e a decisão, a rede de quem aprende, o símbolo que dá significado ao sinal. Implementação única
-em `sistema/src/design-system/components/` (`SyntaxisVisualPatterns.tsx` e a geometria pura em
-`patternGeometry.ts`), usada pelas telas, pelo kit social e pelos GIFs. Parâmetros em
-`pattern.*` nos tokens.
+Dois patterns (rodada Patterns v2 do `agy_lab`, decisão do founder em 10/12/2026, revisão
+completa em 11/12/2026):
+
+- **#04 Arranjo** — barras soltas e giradas de um lado que se assentam em linhas justificadas do
+  outro: palavras soltas que viram frase, a sintaxe do nome. **Lidera a newsletter e o
+  conteúdo.**
+- **#02 Do sinal ao sistema ("Sinal")** — pontos esparsos que viram grade densa: respostas
+  soltas que viram diagnóstico. **Lidera o Skill Check e os produtos de dados** (dashboard,
+  área de membros, admin).
+
+Cada um aparece **no máximo uma vez como apoio** na página liderada pelo outro. Implementação
+única em `sistema/src/design-system/components/` (`SyntaxisVisualPatterns.tsx` e a geometria
+pura em `patternGeometry.ts`), usada pelas telas, pelo kit social e pelos SVGs de `PATTERNS/`.
+Parâmetros em `pattern.*` nos tokens; um teste (`tokens-invariants`) trava código e tokens.
 
 `growthLine` não é pattern: é **marca de dado**, sempre a 100%, nunca atrás de texto, sempre
 ligada a conquista verificável (uso real em produção: `ShareRadarButton.tsx`, o card
@@ -518,75 +526,58 @@ respiro de ~1,12 M por lado **é a área de proteção** (clearspace ≥ 1 M, o 
 "Símbolo de 48 px" quer dizer glifo de 48 px (caixa ≈ 84 px). Mínimo digital: glifo de 18 px
 na tela (caixa de 32 px).
 
-**O símbolo gera a geometria.** O #03 Eco do S é o contorno do glifo repetido para fora; a
-Fronteira e a Constelação usam o mesmo módulo de traço e o nó quadrado do miolo.
+**O símbolo não vira pattern.** Ele é assinatura (logo, avatar); os patterns falam do nome e do
+produto, não repetem o glifo. A barra do Arranjo tem ponta arredondada (raio = metade da
+espessura), coerente com o quarto de arco.
 
-### 6.2. #01 Fronteira de dados — primário (`pattern.frontier`)
-
-Colunas verticais alternadas a partir de uma linha de base: as pares sobem da massa, as ímpares
-descem dentro dela (recorte por máscara, funciona sobre qualquer fundo). Cada coluna é uma
-amostra; a borda é a fronteira entre o que já se sabe e o que falta.
+### 6.2. #04 Arranjo (`pattern.arranjo`)
 
 | Propriedade | Regra |
 | --- | --- |
-| Passo | min(largura, altura) ÷ 80, entre 6 e 18 px; coluna com metade do passo |
-| Linha de base | vitrine 0,58 da altura; atrás de conteúdo 0,86 (a massa fica na base, longe do texto); peça social 0,96 (filete na base) |
-| Opacidade | atrás de conteúdo 0,16; peça social 0,30 |
-| Cor | a linha do tom da superfície (`SYNTAXIS_PATTERN_TONES`): Chalk, Deep Forest ou Ink — **nunca Lime** |
-| Movimento | as colunas respiram (altura 100–80%), ciclo de 6 s (`pattern.loopSeconds`), defasadas; só no hero; nada se move com `prefers-reduced-motion` |
+| Linhas | a cada 22 px; barras de 8 px de espessura, raio 4, de 18 a 82 px, vão de 8 px; a última barra fecha a linha justificada |
+| Ordem | do lado solto ao organizado, entre 0,2 e 0,85 da largura (`orderFrom`/`orderTo`); o lado solto rareia até 12% das barras (`floor`) |
+| Cor | do neutro (`muted`) ao acento conforme a barra se assenta; opacidade de 0,3 a 1. Acento `grove.300` no escuro, `forest.500` no Chalk — **nunca Lime** |
+| Movimento | nenhum: os patterns são estáticos |
+| Lado | o lado organizado fica do lado oposto ao texto (`flip`) |
 
-### 6.3. #02 Constelação viva — secundário (`pattern.constellation`)
-
-Rede de nós quadrados em duas profundidades; as ligações ficam dentro da mesma camada.
-**Ângulos livres** — exceção aprovada pelo founder à regra de 0°/90°/±45° (P2 e P1 continuam
-valendo para o resto: o nó é quadrado).
+### 6.3. #02 Do sinal ao sistema (`pattern.sinal`)
 
 | Propriedade | Regra |
 | --- | --- |
-| Densidade | um nó a cada 12 000 px², entre 32 e 220 nós |
-| Opacidade | atrás de conteúdo 0,5; peça social 0,75 |
-| Movimento | paralaxe (a camada próxima deriva mais, em sentido oposto à distante) e ligações que acendem e apagam, ciclo de 6 s; só em hero; nada se move com `prefers-reduced-motion` |
-| Nunca | Lime; atrás de texto corrido sem superfície entre os dois |
+| Campo | grade de 14 px; ordem entre 0,15 e 0,95 da largura; a massa se concentra no meio da altura |
+| Desenhando um dado | com `series` (0–1) os pontos desenham a forma de um gráfico real, em grade de 12 px: a área organizada é o dado, os pontos soltos acima são o ruído. É a **capa de edição (opção A)** e o card de resultado do Skill Check |
+| Por faixas | com `bands`, uma nota 0–1 por faixa (as 5 dimensões do Skill Check): **reserva B** para edição sem gráfico |
+| Cor | como o Arranjo; nunca Lime |
+| Nunca | como enfeite numa peça sem dado fora do Skill Check: fora do Skill Check o Sinal só entra desenhando um número |
 
-### 6.4. #03 Eco do S — assinatura (`pattern.echo`)
+### 6.4. Onde o pattern fica na página (`pattern.edge`)
 
-O símbolo (`<` e `>` formando o S) emite linhas à mesma distância do contorno das duas peças,
-cantos chanfrados; a contraforma quadrada fica limpa. Espaçamento 0,2 M (mínimo 7 px, contra
-moiré), traço 10% do espaçamento, esmaecendo de 0,6 a 0,08 do centro para fora. **Estático;
-o glifo sempre inteiro; nunca texto sobre o glifo.** Opacidade 0,4 atrás de conteúdo, 0,7 na
-peça social.
+O pattern **nunca fica atrás de texto**. Em página, ele é uma faixa na borda do bloco
+(`PatternBox` modo `edge`, classe `.stx-pattern-host`): à direita (42% da largura) ou embaixo
+(38% da altura), opacidade 0,75. Com o bloco a partir de 560 px de largura, o conteúdo ocupa
+58% e o pattern a faixa; abaixo disso a faixa some. O modo `showcase` é o pattern em bloco
+próprio, com fundo e borda. Com `label`, o pattern vira imagem acessível (`role="img"`); sem,
+é decorativo (`aria-hidden`).
 
-### 6.5. Matriz de uso — um pattern por tela
+### 6.5. Matriz de uso — um pattern por bloco
 
-| Caso | Pattern | Ajuste |
+| Caso | Pattern | Como |
 | --- | --- | --- |
-| Peças sociais, banners, OG, newsletter, tríptico | #01 Fronteira | 0,30; massa no filete da base, colunas sobem atrás do texto; tríptico é um desenho só |
-| Hero de landing e de página, capa de curso, player | #01 Fronteira | atrás de conteúdo, 0,16; movimento só no hero da landing |
-| Dashboard e admin (cabeçalho) | #01 Fronteira | estático; nunca dentro de gráfico |
-| Skill Check (avaliação), trilhas, área de membros, comunidade | #02 Constelação | 0,5; movimento só em hero |
-| Card de catálogo | #01 / #02 | curso usa #01; trilha usa #02 |
-| Certificado, avatar, capa de documento | #03 Eco do S | glifo no terço final ou no centro; no avatar o eco nasce do próprio símbolo |
-| Abertura e encerramento de vídeo, estado vazio, 404 | #03 Eco do S | um por tela |
-| Formulário, prova social, texto longo (política, termos) | nenhum | — |
+| Newsletter: hero, cabeçalho, landing | Arranjo | `edge`; o Sinal entra uma vez, nas capas de edição |
+| Capa de edição, miniatura, OG de edição | Sinal desenhando o gráfico da edição (A); sem gráfico, faixas das 5 dimensões (B) | imagem de dado, nunca palavra |
+| Conteúdo e landing de curso (FVDT), sala de aula | Arranjo | `edge` no hero; Sinal uma vez como apoio, se houver dado |
+| Skill Check (landing, resultado), dashboard, área de membros, admin | Sinal | `edge` no hero; no resultado, o Sinal com as respostas da pessoa; Arranjo uma vez no fechamento |
+| Peça social de marca (fixados, banners, cabeçalho, OG, capa) | Arranjo; Sinal só em peça do Skill Check | módulo da composição, `SOCIAL.md` §6 |
+| Card em lista (curso, certificado), player de vídeo, formulário, prova social, texto longo, 404 | nenhum | — |
 
-**Um pattern por tela** (na peça social, um por slide). Na dúvida, o #01. `growthLine` convive
-com qualquer um, porque é marca de dado.
+**Nunca os dois na mesma dobra.** `growthLine` convive com qualquer um, porque é marca de dado.
 
-### 6.6. Texturas auxiliares — fora da hierarquia de marca
+### 6.6. Texturas auxiliares
 
-Três texturas do sistema servem a interface de dado e **não são pattern de marca**: não entram
-em peça social, capa ou hero.
-
-- **A — campo vetorial** (`SyntaxisPatternVectorField`): micro-agulhas para sensibilidade,
-  duration e convexidade.
-- **B — escala radial** (`SyntaxisPatternRadialPrecision`): anéis calibrados para score e
-  benchmark.
-- **C — retícula** (`pattern.reticula.fine`, `SyntaxisPatternReticula`): ponto de 1 px a cada
-  14 px, opacidade 0,15–0,20, cor por tema (`colorLight` slate, `colorOnDark` Mist), dentro de
-  superfície, nunca atrás de texto corrido.
-
-Nenhuma usa Lime. `pattern.mesh`, o mosaico Truchet e o `grafo` saíram na v5.0
-(`REVOGACOES.md` §4.5).
+O campo vetorial (A) e a escala radial (B) saíram do sistema em 11/12/2026, com os patterns
+antigos. A retícula (C) fica só como token (`pattern.reticula.fine`) para quem já a consome;
+o sistema não tem mais componente dela. `pattern.mesh`, o mosaico Truchet e o `grafo` saíram
+na v5.0 (`REVOGACOES.md` §4.5).
 
 ---
 
@@ -731,7 +722,7 @@ dois gráficos ou rótulo direto. Um gráfico por slide.
 - [ ] Tipografia: tela e social em Plus Jakarta Sans / Inter / IBM Plex Mono; LaTeX em Montserrat / Source Sans 3 / IBM Plex Mono; duas famílias no texto de leitura
 - [ ] Raio da escala `radius.*` pelo papel do elemento (§4.3)
 - [ ] Sombra só `elevation.*`, só em app e site; nenhuma na peça social, ilustração ou LaTeX. Gradiente/glow só na camada de ambiente (§4.5)
-- [ ] Um pattern por tela (por slide, no social), pela matriz da §6.5; nenhum pattern em Lime
+- [ ] Um pattern por bloco, pela matriz da §6.5: Arranjo ou Sinal, nunca os dois na mesma dobra, nunca atrás de texto, nunca em Lime
 - [ ] Lime: no app e no site, um CTA e uma cápsula por bloco; na peça social, um; ≤1% em ilustração, ≤5% em peça de sistema
 - [ ] Imagem (foto ou ilustração) no app e no site segue a §5.1: um registro por bloco, texto fora da imagem, par claro/escuro; nunca no miolo de curso
 - [ ] Fotografia gerada só com registro de origem
@@ -754,4 +745,4 @@ dois gráficos ou rótulo direto. Um gráfico por slide.
 | 7 | Branches órfãs (`apps/skill_test@revisao/04-design-v21`, `pipelines/hemingway@marca/v3-camada-de-ilustracao`) | decisão do founder sobre o código, fora do escopo de marca |
 | 8 | ~~Jakarta e Inter no Canva~~ | **regra (v5.0):** a fonte do sistema prevalece. Peça de marca sai do `sistema` (kit) ou do `SOCIAL/gerador`; Canva só com Jakarta/Inter carregadas, conferidas antes de publicar |
 | 9 | ~~Raio na peça social e no LaTeX~~ | **resolvido (v5.0):** bento e CTA do gerador com raio de card (`radius.xl` × 3) e pílula; templates LaTeX com a escala `radius.*` a 0,125 mm/px (card 2,5 mm, código 2 mm, nó 1,5 mm, badge pílula) |
-| 10 | ~~Ativos no padrão antigo~~ | **trocados (Fase 4):** `PATTERNS/`, `SOCIAL/kit/`, gerador, capas LaTeX. Falta `apps/skill_test` (Fases 5–6 do épico) |
+| 10 | ~~Ativos no padrão antigo~~ | **trocados (Fase 4, refeitos em 11/12/2026 para Arranjo e Sinal):** `PATTERNS/`, `SOCIAL/kit/`, gerador social e capa LaTeX sem arte (`\syntaxisarranjo`). Falta `apps/skill_test` (Fases 5–6 do épico) |

@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 import { SYNTAXIS_SYMBOL_GEOMETRY } from '../brand/SyntaxisSymbol';
 import { SYNTAXIS_INK_SCALE, SYNTAXIS_PALETTE } from '../tokens/tokens';
 import {
@@ -6,9 +7,8 @@ import {
   type SyntaxisSocialSurface,
 } from './SyntaxisSocialFrame';
 import {
-  SyntaxisConstellationLayer,
-  SyntaxisFrontierLayer,
-  SyntaxisSymbolEchoLayer,
+  SyntaxisArranjoLayer,
+  SyntaxisSinalLayer,
 } from './SyntaxisVisualPatterns';
 
 interface SurfaceTokens {
@@ -17,6 +17,11 @@ interface SurfaceTokens {
   mutedFg: string;
   accent: string;
   patternStroke: string;
+  patternMuted: string;
+  /** Texto em destaque: Lime 300 no escuro, Forest 700 no Chalk (Lime some no claro). */
+  emphasis: string;
+  /** Gráfico, ponto e símbolo: Lime 500 no escuro, Forest 500 no Chalk. */
+  mark: string;
   pillBg: string;
   pillFg: string;
   cardBorder: string;
@@ -30,6 +35,9 @@ function resolveSocialSurface(surface: SyntaxisSocialSurface): SurfaceTokens {
       mutedFg: SYNTAXIS_PALETTE.neutral.mint,
       accent: SYNTAXIS_PALETTE.lime[500],
       patternStroke: SYNTAXIS_PALETTE.grove[300],
+      patternMuted: SYNTAXIS_PALETTE.grove[700],
+      emphasis: SYNTAXIS_PALETTE.lime[300],
+      mark: SYNTAXIS_PALETTE.lime[500],
       pillBg: SYNTAXIS_PALETTE.lime[500],
       pillFg: SYNTAXIS_PALETTE.neutral.ink,
       cardBorder: SYNTAXIS_PALETTE.forest[700],
@@ -42,6 +50,9 @@ function resolveSocialSurface(surface: SyntaxisSocialSurface): SurfaceTokens {
       mutedFg: SYNTAXIS_PALETTE.forest[700],
       accent: SYNTAXIS_PALETTE.forest[500],
       patternStroke: SYNTAXIS_PALETTE.forest[500],
+      patternMuted: SYNTAXIS_INK_SCALE[300],
+      emphasis: SYNTAXIS_PALETTE.forest[700],
+      mark: SYNTAXIS_PALETTE.forest[500],
       pillBg: SYNTAXIS_PALETTE.lime[500],
       pillFg: SYNTAXIS_PALETTE.neutral.ink,
       cardBorder: SYNTAXIS_PALETTE.neutral.mist,
@@ -53,6 +64,9 @@ function resolveSocialSurface(surface: SyntaxisSocialSurface): SurfaceTokens {
     mutedFg: SYNTAXIS_PALETTE.neutral.mint,
     accent: SYNTAXIS_PALETTE.lime[500],
     patternStroke: SYNTAXIS_PALETTE.grove[300],
+    patternMuted: SYNTAXIS_INK_SCALE[400],
+    emphasis: SYNTAXIS_PALETTE.lime[300],
+    mark: SYNTAXIS_PALETTE.lime[500],
     pillBg: SYNTAXIS_PALETTE.lime[500],
     pillFg: SYNTAXIS_PALETTE.neutral.ink,
     cardBorder: SYNTAXIS_INK_SCALE[700],
@@ -83,68 +97,107 @@ function SyntaxisSvgSymbolMark({
   );
 }
 
-/** Opacidade do pattern por tipo: a Fronteira tem massa sólida, então entra mais leve. */
-const SOCIAL_PATTERN_OPACITY: Record<SyntaxisSocialPatternKind, number> = {
-  frontier: 0.3,
-  constellation: 0.75,
-  echo: 0.7,
-};
+/** Quebra por palavra em linhas de até `max` caracteres (SVG não quebra texto sozinho). */
+function wrapWords(text: string, max: number): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    if (line && (line + ' ' + word).length > max) {
+      lines.push(line);
+      line = word;
+    } else line = line ? line + ' ' + word : word;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
 
 /**
- * Fundo das peças sociais com os MESMOS patterns do Épico 06 (camadas de
- * `SyntaxisVisualPatterns`), desenhados no tamanho real da peça. Sem Lime no
- * pattern (DESIGN.md §6.7). #01 Fronteira é o padrão: as peças têm o texto na
- * metade de baixo, então a massa vira um filete nos 4% inferiores e só as colunas
- * (a 30%) sobem atrás do texto — a massa sólida nunca fica sob a tipografia. No #03 o glifo fica no canto final,
- * inteiro (o logo não é cortado).
+ * Módulo de pattern das peças sociais (épico L6, 11/12/2026).
+ * - Só em peça de marca com pouco texto: fixados do Instagram, cabeçalho da newsletter, banners,
+ *   prévia de link e capa. Card de conteúdo, carrossel, Reels, miniatura e avatar ficam sem.
+ * - Ocupa um módulo inteiro da composição ([x, y, largura, altura]), sangrando até a borda da
+ *   peça, com respiro de ao menos a margem até qualquer texto, logo ou pílula.
+ * - `scale` desenha o pattern na escala em que a peça aparece no celular: uma barra de 8 px vira
+ *   ~5 px na tela (scale = 5 / (8 × largura de exibição / largura da peça)). Sem isso o detalhe
+ *   some na compressão da plataforma.
+ * - Papel fixo: Arranjo em conteúdo e newsletter; Sinal só em peça do Skill Check. Sem Lime.
  */
-function SocialBackgroundPattern({
-  width,
-  height,
-  pattern,
-  color,
-  opacityScale = 1,
+function SocialPatternModule({
+  area: [x, y, w, h],
+  kind,
+  scale,
+  seed,
+  series,
+  panorama,
+  t,
 }: {
-  width: number;
-  height: number;
-  pattern: SyntaxisSocialPatternKind;
-  color: string;
-  opacityScale?: number;
+  area: readonly [number, number, number, number];
+  kind: SyntaxisSocialPatternKind;
+  scale: number;
+  seed?: number;
+  /** Só Sinal: os pontos desenham esta série (0–1). É o dado, não textura (épico L7). */
+  series?: number[];
+  /** Só Arranjo: um desenho com `of` telas de largura; esta peça mostra a tela `index`. */
+  panorama?: { index: number; of: number };
+  t: SurfaceTokens;
 }) {
-  const unit = Math.min(width, height) * 0.09;
+  const lw = Math.round(w / scale);
+  const lh = Math.round(h / scale);
+  const off = panorama ? panorama.index * lw : 0;
   return (
-    <g opacity={SOCIAL_PATTERN_OPACITY[pattern] * opacityScale}>
-      {pattern === 'frontier' && (
-        <SyntaxisFrontierLayer width={width} height={height} color={color} baseline={0.96} reach={0.36} depth={0.04} />
-      )}
-      {pattern === 'constellation' && <SyntaxisConstellationLayer width={width} height={height} color={color} />}
-      {pattern === 'echo' && (
-        <SyntaxisSymbolEchoLayer
-          width={width}
-          height={height}
-          color={color}
-          unit={unit}
-          cx={width - 2.2 * unit}
-          cy={height - 2.2 * unit}
+    <svg
+      x={x}
+      y={y}
+      width={w}
+      height={h}
+      viewBox={`${off} 0 ${lw} ${lh}`}
+      overflow={panorama ? 'visible' : undefined}
+      data-stx-pattern={kind}
+      data-stx-role={series ? 'dado' : 'textura'}
+    >
+      {kind === 'sinal' ? (
+        <SyntaxisSinalLayer width={lw} height={lh} accent={t.patternStroke} muted={t.patternMuted} seed={seed} series={series} />
+      ) : (
+        <SyntaxisArranjoLayer
+          width={panorama ? lw * panorama.of : lw}
+          height={lh}
+          accent={t.patternStroke}
+          muted={t.patternMuted}
+          seed={seed}
+          {...(panorama && PANORAMA_ARRANJO)}
         />
       )}
+    </svg>
+  );
+}
+
+/** Panorama dos fixados: solto no 1º, assentando no 2º, justificado no 3º. O piso de 0,5 mantém
+ *  o 1º post cheio (sem ele o lado solto rareia até sumir e o post 1 fica com uma ponta solta). */
+const PANORAMA_ARRANJO = { from: 0.08, to: 0.9, floor: 0.5 } as const;
+
+/*
+ * Anatomia única dos posts 3:4 do Instagram (épico L7, a partir das referências de 11/12/2026):
+ * rótulo + contador (y 108) · zona visual (y 170–690) · título fixo (y 820) · apoio · fio (y 1180)
+ * · rodapé (y 1250). O título fica sempre na mesma altura: na grade do perfil a série alinha.
+ */
+const IG = { meta: 108, zoneTop: 170, zoneBottom: 690, note: 750, title: 820, rule: 1180, foot: 1250 } as const;
+
+function FeedMeta({ t, left, right }: { t: SurfaceTokens; left: string; right: string }) {
+  const style = { fill: t.mutedFg, fontFamily: 'IBM Plex Mono, monospace', fontSize: 31, fontWeight: 600 } as const;
+  return (
+    <g>
+      <text x="72" y={IG.meta} letterSpacing="3" {...style}>{left}</text>
+      <text x="1008" y={IG.meta} textAnchor="end" {...style}>{right}</text>
     </g>
   );
 }
 
-/** Avatar: o eco irradia do próprio símbolo da peça (glifo = 57,43% da caixa). */
-function AvatarEcho({ box, x, size, color }: { box: number; x: number; size: number; color: string }) {
+/** Rodapé escuro com fio (substitui a faixa branca: pesava e quebrava a série na grade). */
+function FeedFooter({ t, children }: { t: SurfaceTokens; children: ReactNode }) {
   return (
-    <g opacity={0.6}>
-      <SyntaxisSymbolEchoLayer
-        width={box}
-        height={box}
-        color={color}
-        showGlyph={false}
-        cx={x + size / 2}
-        cy={x + size / 2}
-        unit={(size * SYNTAXIS_SYMBOL_GEOMETRY.glyphToBoxRatio) / 3}
-      />
+    <g>
+      <line x1="72" y1={IG.rule} x2="1008" y2={IG.rule} stroke={t.fg} strokeOpacity={0.18} strokeWidth="2" />
+      {children}
     </g>
   );
 }
@@ -168,7 +221,6 @@ export function SyntaxisBrandAvatarSvg({
       aria-label={`Avatar oficial Syntaxis ${surface} (1080 por 1080)`}
     >
       <rect width="1080" height="1080" rx={rounded ? 180 : 0} fill={t.bg} />
-      <AvatarEcho box={1080} x={230} size={620} color={t.patternStroke} />
       <rect
         x="36"
         y="36"
@@ -176,7 +228,7 @@ export function SyntaxisBrandAvatarSvg({
         height="1008"
         rx={rounded ? 156 : 0}
         fill="none"
-        stroke={SYNTAXIS_PALETTE.lime[500]}
+        stroke={t.mark}
         strokeOpacity={0.18}
         strokeWidth="3"
       />
@@ -184,7 +236,7 @@ export function SyntaxisBrandAvatarSvg({
         x={230}
         y={230}
         size={620}
-        color={surface === 'chalk' ? SYNTAXIS_PALETTE.forest[500] : SYNTAXIS_PALETTE.lime[500]}
+        color={t.mark}
       />
     </svg>
   );
@@ -199,7 +251,6 @@ export type SyntaxisTriptychPanel = 'nome' | 'metodo' | 'newsletter';
 export interface SyntaxisInstagramTriptychSvgProps {
   panel: SyntaxisTriptychPanel;
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }
 
@@ -245,53 +296,37 @@ const TRIPTYCH_DATA: Record<
 export function SyntaxisInstagramTriptychSvg({
   panel,
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: SyntaxisInstagramTriptychSvgProps) {
   const t = resolveSocialSurface(surface);
   const cfg = TRIPTYCH_DATA[panel];
-  const clipId = `stx-triptych-clip-${panel}`;
 
   return (
     <svg
       viewBox="0 0 1080 1350"
       role="img"
-      data-stx-triptych-contours="continuous"
       aria-label={`Post Instagram Tríptico ${cfg.eyebrow} — ${cfg.headline}`}
     >
-      <defs>
-        <clipPath id={clipId}>
-          <rect x="0" y="0" width="1080" height="1160" />
-        </clipPath>
-      </defs>
-
       <rect width="1080" height="1350" fill={t.bg} />
 
-      {/* Um só desenho de 3240 px atravessa os 3 posts fixados: cada post mostra o seu terço */}
-      <g clipPath={`url(#${clipId})`}>
-        <g transform={`translate(${-cfg.index * 1080}, 0)`}>
-          <SocialBackgroundPattern width={3240} height={1160} pattern={pattern} color={t.patternStroke} />
-        </g>
-      </g>
+      <FeedMeta t={t} left={cfg.eyebrow} right={`0${cfg.index + 1}/03`} />
 
-      {/* Top rule + Eyebrow */}
-      <line x1="68" y1="84" x2="1012" y2="84" stroke={t.fg} strokeOpacity={0.22} strokeWidth="2" />
-      <text
-        x="68"
-        y="128"
-        fill={t.mutedFg}
-        fontFamily="IBM Plex Mono, monospace"
-        fontSize="26"
-        fontWeight="600"
-        letterSpacing="4"
-      >
-        {cfg.eyebrow}
-      </text>
+      {/* Zona visual: um só Arranjo de 3 telas (3240 px) atravessa os fixados de borda a borda.
+          Na grade do perfil o movimento continua de um post para o outro. */}
+      {/* As barras soltas saem da faixa (overflow visível) para não terem corte reto; por isso a
+          faixa tem 70 px de folga em cima e embaixo dentro da zona visual. */}
+      <SocialPatternModule
+        area={[0, IG.zoneTop + 70, 1080, IG.zoneBottom - IG.zoneTop - 140]}
+        kind="arranjo"
+        scale={1.7}
+        seed={5}
+        panorama={{ index: cfg.index, of: 3 }}
+        t={t}
+      />
 
-      {/* Headline & Copy */}
       <text
-        x="68"
-        y="690"
+        x="72"
+        y={IG.title}
         fill={t.fg}
         fontFamily="Plus Jakarta Sans, Inter, sans-serif"
         fontSize="112"
@@ -300,47 +335,39 @@ export function SyntaxisInstagramTriptychSvg({
       >
         {cfg.headline}
       </text>
+      {[cfg.line1, cfg.line2, cfg.line3].map((line, i) => (
+        <text key={i} x="72" y={IG.title + 70 + i * 50} fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
+          {line}
+        </text>
+      ))}
 
-      <text x="68" y="772" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34" fontWeight="400">
-        {cfg.line1}
-      </text>
-      <text x="68" y="822" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34" fontWeight="400">
-        {cfg.line2}
-      </text>
-      <text x="68" y="872" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34" fontWeight="400">
-        {cfg.line3}
-      </text>
-
-      {/* CTA Pílula no 3º painel (Assine pelo link na bio ->) */}
+      {/* CTA: a única pílula Lime da série, só no 3º fixado */}
       {cfg.hasCta && (
-        <g transform="translate(68, 938)">
+        <g transform={`translate(72, ${IG.title + 210})`}>
           <rect width="465" height="92" rx="46" fill={t.pillBg} />
-          <text
-            x="40"
-            y="57"
-            fill={t.pillFg}
-            fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-            fontSize="30"
-            fontWeight="700"
-          >
+          <text x="40" y="57" fill={t.pillFg} fontFamily="Plus Jakarta Sans, Inter, sans-serif" fontSize="31" fontWeight="700">
             Assine pelo link na bio →
           </text>
         </g>
       )}
 
-      {/* Rodapé claro oficial @syntaxis + símbolo 3M × 3M */}
-      <rect x="0" y="1160" width="1080" height="190" fill={SYNTAXIS_PALETTE.neutral.white} />
-      <text
-        x="68"
-        y="1268"
-        fill={SYNTAXIS_PALETTE.neutral.ink}
-        fontFamily="IBM Plex Mono, monospace"
-        fontSize="36"
-        fontWeight="600"
-      >
-        @syntaxis
-      </text>
-      <SyntaxisSvgSymbolMark x={944} y={1208} size={86} color={SYNTAXIS_PALETTE.forest[500]} />
+      <FeedFooter t={t}>
+        <text x="72" y={IG.foot} fill={t.mutedFg} fontFamily="IBM Plex Mono, monospace" fontSize="31" fontWeight="600">
+          @syntaxis
+        </text>
+        <SyntaxisSvgSymbolMark x={790} y={IG.foot - 36} size={46} color={t.mark} />
+        <text
+          x="1008"
+          y={IG.foot}
+          textAnchor="end"
+          fill={t.fg}
+          fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+          fontSize="34"
+          fontWeight="700"
+        >
+          Syntaxis
+        </text>
+      </FeedFooter>
 
       {/* Safe Zone do Grid 3:4 do Instagram */}
       {showSafeZones && (
@@ -386,7 +413,6 @@ export type SyntaxisEditorialCardVariant =
 export interface SyntaxisInstagramEditorialCardSvgProps {
   variant: SyntaxisEditorialCardVariant;
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }
 
@@ -448,15 +474,18 @@ const EDITORIAL_CARDS: Record<
   },
 };
 
+/** (1 + 1/n)^n para n = anual, semestral, trimestral, mensal, diária, por hora, por segundo.
+ *  Eixo de R$ 1,90 a e (os extremos vão rotulados em reais), levado a 92 % da altura: o teto
+ *  tracejado é e. */
+const EXP_SERIES = [2, 2.25, 2.4414, 2.613, 2.7146, 2.71813, 2.71828].map((x) => ((x - 1.9) / (Math.E - 1.9)) * 0.92);
+
 export function SyntaxisInstagramEditorialCardSvg({
   variant,
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: SyntaxisInstagramEditorialCardSvgProps) {
   const t = resolveSocialSurface(surface);
   const cfg = EDITORIAL_CARDS[variant];
-  const baseLineY = cfg.titleLines.length === 2 ? 930 : 840;
 
   return (
     <svg
@@ -465,121 +494,69 @@ export function SyntaxisInstagramEditorialCardSvg({
       aria-label={`Card Instagram ${cfg.series}: ${cfg.titleLines.join(' ')}`}
     >
       <rect width="1080" height="1350" fill={t.bg} />
-      <SocialBackgroundPattern width={1080} height={1350} pattern={pattern} color={t.patternStroke} />
 
-      {/* Top Meta */}
-      <text
-        x="72"
-        y="108"
-        fill={t.mutedFg}
-        fontFamily="IBM Plex Mono, monospace"
-        fontSize="24"
-        fontWeight="600"
-        letterSpacing="3"
-      >
-        {cfg.series}
-      </text>
-      <text
-        x="930"
-        y="108"
-        fill={t.mutedFg}
-        fontFamily="IBM Plex Mono, monospace"
-        fontSize="24"
-        fontWeight="600"
-      >
-        {cfg.page}
-      </text>
+      <FeedMeta t={t} left={cfg.series} right={cfg.page} />
 
       {/* Visual Didático Matemático no Terço Superior/Central */}
+      {/* O Sinal desenhando o dado (opção A das capas): cada coluna de pontos é uma frequência de
+          capitalização, da anual à de cada segundo; a série encosta em e e para. */}
       {cfg.chartKind === 'exp' && (
-        <g transform="translate(88, 210)">
-          <line
-            x1="0"
-            y1="56"
-            x2="890"
-            y2="56"
-            stroke={SYNTAXIS_PALETTE.lime[300]}
-            strokeDasharray="10 8"
-            strokeWidth="2.5"
-            strokeOpacity={0.7}
-          />
-          <text
-            x="640"
-            y="36"
-            fill={SYNTAXIS_PALETTE.lime[300]}
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="26"
-            fontWeight="600"
-          >
+        <g>
+          <SocialPatternModule area={[72, 270, 936, 350]} kind="sinal" scale={2.2} seed={11} series={EXP_SERIES} t={t} />
+          <line x1="72" y1="270" x2="1008" y2="270" stroke={t.mark} strokeDasharray="10 8" strokeWidth="3" />
+          <text x="1008" y="244" textAnchor="end" fill={t.emphasis} fontFamily="IBM Plex Mono, monospace" fontSize="31" fontWeight="600">
             e = 2,71828...
           </text>
-          <path
-            d="M 20 340 C 120 175, 310 72, 870 58"
-            fill="none"
-            stroke={SYNTAXIS_PALETTE.grove[300]}
-            strokeWidth="6"
-          />
-          {[
-            [20, 340],
-            [155, 195],
-            [310, 115],
-            [520, 74],
-            [740, 62],
-          ].map(([cx, cy], idx) => (
-            <circle key={idx} cx={cx} cy={cy} r="9" fill={SYNTAXIS_PALETTE.lime[500]} />
-          ))}
+          <text x="72" y="670" fill={t.mutedFg} fontFamily="IBM Plex Mono, monospace" fontSize="31">
+            anual · R$ 2,00
+          </text>
+          <text x="1008" y="670" textAnchor="end" fill={t.mutedFg} fontFamily="IBM Plex Mono, monospace" fontSize="31">
+            por segundo · R$ 2,72
+          </text>
         </g>
       )}
 
+      {/* Card só de texto: o Arranjo ocupa a zona visual (só na capa, slide 01) */}
+      {cfg.chartKind === 'quote' && (
+        <SocialPatternModule
+          area={[72, IG.zoneTop, 1008, IG.zoneBottom - IG.zoneTop]}
+          kind="arranjo"
+          scale={1.7}
+          seed={variant === 'career-stay' ? 41 : 59}
+          t={t}
+        />
+      )}
+
       {cfg.chartKind === 'linear-vs-exp' && (
-        <g transform="translate(88, 220)">
-          <line
-            x1="20"
-            y1="340"
-            x2="860"
-            y2="70"
-            stroke={SYNTAXIS_PALETTE.lime[500]}
-            strokeWidth="5"
-          />
-          <path
-            d="M 20 340 Q 480 275 860 70"
-            fill="none"
-            stroke={SYNTAXIS_PALETTE.grove[300]}
-            strokeWidth="5"
-          />
-          <circle cx="20" cy="340" r="10" fill={SYNTAXIS_PALETTE.lime[500]} />
-          <circle cx="860" cy="70" r="10" fill={SYNTAXIS_PALETTE.lime[500]} />
-          <text
-            x="240"
-            y="182"
-            fill={SYNTAXIS_PALETTE.lime[300]}
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="24"
-          >
-            Taxa linear (aprox.)
+        <g transform="translate(88, 230)">
+          {/* Linear = aproximação (tracejada, neutra); composta = a série que importa (acento).
+              Legenda abaixo do gráfico: rótulo sobre a curva cruzava a linha e saía da peça. */}
+          <line x1="20" y1="340" x2="860" y2="70" stroke={t.mutedFg} strokeWidth="5" strokeDasharray="16 12" />
+          <path d="M 20 340 Q 480 275 860 70" fill="none" stroke={t.mark} strokeWidth="6" />
+          <circle cx="20" cy="340" r="10" fill={t.mark} />
+          <circle cx="860" cy="70" r="10" fill={t.mark} />
+          <line x1="20" y1="418" x2="80" y2="418" stroke={t.mark} strokeWidth="6" />
+          <text x="100" y="429" fill={t.fg} fontFamily="IBM Plex Mono, monospace" fontSize="31">
+            Composta (DU 252)
           </text>
-          <text
-            x="490"
-            y="290"
-            fill={SYNTAXIS_PALETTE.grove[300]}
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="24"
-          >
-            Capitalização composta (DU 252)
+          <line x1="500" y1="418" x2="560" y2="418" stroke={t.mutedFg} strokeWidth="5" strokeDasharray="16 12" />
+          <text x="580" y="429" fill={t.mutedFg} fontFamily="IBM Plex Mono, monospace" fontSize="31">
+            Linear (aprox.)
           </text>
         </g>
       )}
 
       {cfg.chartKind === 'calendar' && (
-        <g transform="translate(88, 200)">
+        <g transform="translate(72, 240)">
           {['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'].map((day, idx) => (
             <text
               key={day}
-              x={idx * 126 + 34}
+              x={idx * 136 + 59}
+              textAnchor="middle"
               y="26"
               fill={t.mutedFg}
               fontFamily="IBM Plex Mono, monospace"
-              fontSize="22"
+              fontSize="31"
             >
               {day}
             </text>
@@ -591,14 +568,14 @@ export function SyntaxisInstagramEditorialCardSvg({
             return (
               <rect
                 key={idx}
-                x={col * 126}
+                x={col * 136}
                 y={row * 86 + 52}
-                width="108"
+                width="118"
                 height="72"
                 rx="12"
                 fill={
                   isActive
-                    ? SYNTAXIS_PALETTE.lime[500]
+                    ? t.mark
                     : surface === 'chalk'
                       ? SYNTAXIS_PALETTE.neutral.white
                       : surface === 'ink'
@@ -614,7 +591,7 @@ export function SyntaxisInstagramEditorialCardSvg({
       )}
 
       {cfg.chartKind === 'case' && (
-        <g transform="translate(88, 220)">
+        <g transform="translate(88, 280)">
           <rect
             width="904"
             height="300"
@@ -626,9 +603,9 @@ export function SyntaxisInstagramEditorialCardSvg({
           <text
             x="48"
             y="84"
-            fill={SYNTAXIS_PALETTE.lime[300]}
+            fill={t.emphasis}
             fontFamily="IBM Plex Mono, monospace"
-            fontSize="28"
+            fontSize="31"
             fontWeight="600"
           >
             eq_cdb = lci_pct / (1 - ir_regressivo)
@@ -648,21 +625,20 @@ export function SyntaxisInstagramEditorialCardSvg({
             y="228"
             fill={t.mutedFg}
             fontFamily="Inter, sans-serif"
-            fontSize="28"
+            fontSize="31"
           >
             126 Dias Úteis · Tabela ANBIMA DU 252
           </text>
         </g>
       )}
 
-      {/* Eyebrow contextual acima da headline */}
       {cfg.eyebrowNote && (
         <text
           x="72"
-          y={baseLineY - 58}
-          fill={SYNTAXIS_PALETTE.lime[300]}
+          y={IG.note}
+          fill={t.emphasis}
           fontFamily="IBM Plex Mono, monospace"
-          fontSize="24"
+          fontSize="31"
           fontWeight="600"
           letterSpacing="3"
         >
@@ -670,12 +646,12 @@ export function SyntaxisInstagramEditorialCardSvg({
         </text>
       )}
 
-      {/* Título Editorial */}
+      {/* Título sempre na mesma altura: a série alinha na grade */}
       {cfg.titleLines.map((line, idx) => (
         <text
           key={idx}
           x="72"
-          y={baseLineY + idx * 82}
+          y={IG.title + idx * 82}
           fill={t.fg}
           fontFamily="Plus Jakarta Sans, Inter, sans-serif"
           fontSize="68"
@@ -686,33 +662,20 @@ export function SyntaxisInstagramEditorialCardSvg({
         </text>
       ))}
 
-      {/* Subtítulo */}
-      <text x="72" y="1142" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="31">
-        {cfg.caption}
-      </text>
+      {wrapWords(cfg.caption, 58).map((line, idx) => (
+        <text key={idx} x="72" y={IG.title + cfg.titleLines.length * 82 + 24 + idx * 44} fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="31">
+          {line}
+        </text>
+      ))}
 
-      {/* Rodapé Syntaxis / ARRASTE -> */}
-      <line x1="72" y1="1210" x2="1008" y2="1210" stroke={t.fg} strokeOpacity={0.18} strokeWidth="2" />
-      <text
-        x="72"
-        y="1272"
-        fill={t.fg}
-        fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-        fontSize="32"
-        fontWeight="700"
-      >
-        Syntaxis
-      </text>
-      <text
-        x="824"
-        y="1272"
-        fill={SYNTAXIS_PALETTE.lime[300]}
-        fontFamily="IBM Plex Mono, monospace"
-        fontSize="26"
-        fontWeight="700"
-      >
-        ARRASTE →
-      </text>
+      <FeedFooter t={t}>
+        <text x="72" y={IG.foot} fill={t.fg} fontFamily="Plus Jakarta Sans, Inter, sans-serif" fontSize="32" fontWeight="700">
+          Syntaxis
+        </text>
+        <text x="1008" y={IG.foot} textAnchor="end" fill={t.emphasis} fontFamily="IBM Plex Mono, monospace" fontSize="31" fontWeight="700">
+          ARRASTE →
+        </text>
+      </FeedFooter>
 
       {showSafeZones && (
         <g>
@@ -749,14 +712,12 @@ export function SyntaxisInstagramEditorialCardSvg({
 export interface SyntaxisVerticalReelShortSvgProps {
   platform: 'instagram' | 'youtube';
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }
 
 export function SyntaxisVerticalReelShortSvg({
   platform,
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: SyntaxisVerticalReelShortSvgProps) {
   const t = resolveSocialSurface(surface);
@@ -765,20 +726,19 @@ export function SyntaxisVerticalReelShortSvg({
   return (
     <svg viewBox="0 0 1080 1920" role="img" aria-label={`Capa vertical ${label}`}>
       <rect width="1080" height="1920" fill={t.bg} />
-      <SocialBackgroundPattern width={1080} height={1920} pattern={pattern} color={t.patternStroke} />
 
       {/* Zona Segura Central */}
       <g transform="translate(88, 390)">
-        <rect width="380" height="58" rx="29" fill={SYNTAXIS_PALETTE.lime[500]} />
+        <rect width="420" height="58" rx="29" fill={SYNTAXIS_PALETTE.lime[500]} />
         <text
           x="28"
-          y="38"
+          y="40"
           fill={SYNTAXIS_PALETTE.neutral.ink}
           fontFamily="IBM Plex Mono, monospace"
-          fontSize="23"
+          fontSize="31"
           fontWeight="700"
         >
-          {label}
+          RENDA FIXA · DU 252
         </text>
 
         <text
@@ -806,7 +766,7 @@ export function SyntaxisVerticalReelShortSvg({
         <text
           x="0"
           y="370"
-          fill={SYNTAXIS_PALETTE.lime[300]}
+          fill={t.emphasis}
           fontFamily="Plus Jakarta Sans, Inter, sans-serif"
           fontSize="84"
           fontWeight="700"
@@ -828,14 +788,14 @@ export function SyntaxisVerticalReelShortSvg({
         <text
           x="36"
           y="518"
-          fill={SYNTAXIS_PALETTE.lime[300]}
+          fill={t.emphasis}
           fontFamily="IBM Plex Mono, monospace"
-          fontSize="30"
+          fontSize="31"
           fontWeight="600"
         >
           (1 + 0,14)^(126 / 252) - 1 = 6,77%
         </text>
-        <text x="36" y="568" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="26">
+        <text x="36" y="568" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="31">
           Diferença de R$ 2,3 mil por milhão alocado
         </text>
 
@@ -846,7 +806,7 @@ export function SyntaxisVerticalReelShortSvg({
             y="52"
             fill={t.pillFg}
             fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-            fontSize="28"
+            fontSize="31"
             fontWeight="700"
           >
             Salve para a mesa →
@@ -911,13 +871,11 @@ export function SyntaxisVerticalReelShortSvg({
    ========================================================================== */
 export interface SyntaxisNewsletterHeaderSvgProps {
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }
 
 export function SyntaxisNewsletterHeaderSvg({
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: SyntaxisNewsletterHeaderSvgProps) {
   const t = resolveSocialSurface(surface);
@@ -929,18 +887,18 @@ export function SyntaxisNewsletterHeaderSvg({
       aria-label="Cabeçalho oficial da Newsletter Syntaxis no Substack (1200 por 240)"
     >
       <rect width="1200" height="240" fill={t.bg} />
-      <SocialBackgroundPattern width={1200} height={240} pattern={pattern} color={t.patternStroke} />
+      <SocialPatternModule area={[800, 0, 400, 230]} kind="arranjo" scale={1.9} t={t} />
 
       {/* Símbolo oficial 3M × 3M centralizado */}
       <SyntaxisSvgSymbolMark
         x={548}
         y={64}
         size={104}
-        color={surface === 'chalk' ? SYNTAXIS_PALETTE.forest[500] : SYNTAXIS_PALETTE.lime[500]}
+        color={t.mark}
       />
 
       {/* Filete inferior Lime-500 contínuo */}
-      <rect x="0" y="230" width="1200" height="10" fill={SYNTAXIS_PALETTE.lime[500]} />
+      <rect x="0" y="230" width="1200" height="10" fill={t.mark} />
 
       {showSafeZones && (
         <rect
@@ -974,12 +932,11 @@ export function SyntaxisLinkedInAvatarSvg({
       aria-label="Avatar oficial Syntaxis para LinkedIn (400 por 400)"
     >
       <rect width="400" height="400" fill={t.bg} />
-      <AvatarEcho box={400} x={88} size={224} color={t.patternStroke} />
       <SyntaxisSvgSymbolMark
         x={88}
         y={88}
         size={224}
-        color={surface === 'chalk' ? SYNTAXIS_PALETTE.forest[500] : SYNTAXIS_PALETTE.lime[500]}
+        color={t.mark}
       />
     </svg>
   );
@@ -988,12 +945,10 @@ export function SyntaxisLinkedInAvatarSvg({
 export function SyntaxisLinkedInBannerSvg({
   variant,
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: {
   variant: 'company' | 'personal';
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }) {
   const t = resolveSocialSurface(surface);
@@ -1007,36 +962,35 @@ export function SyntaxisLinkedInBannerSvg({
       aria-label={`Banner LinkedIn ${variant === 'company' ? 'Company Page' : 'Perfil Pessoal'} (${w}×${h})`}
     >
       <rect width={w} height={h} fill={t.bg} />
-      <SocialBackgroundPattern width={w} height={h} pattern={pattern} color={t.patternStroke} />
+      {/* Texto ao lado do avatar (que cobre o canto inferior esquerdo); módulo na coluna da direita */}
+      <SocialPatternModule
+        area={variant === 'company' ? [1072, 0, 440, h - 6] : [1188, 0, 396, h - 6]}
+        kind="arranjo"
+        scale={variant === 'company' ? 2.4 : 2.5}
+        t={t}
+      />
+      <text
+        x={variant === 'company' ? 268 : 400}
+        y={variant === 'company' ? 113 : 158}
+        fill={t.fg}
+        fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+        fontSize={variant === 'company' ? 59 : 72}
+        fontWeight="700"
+      >
+        {variant === 'company' ? 'Engenharia Financeira & IA' : 'Silvano Junior'}
+      </text>
+      <text
+        x={variant === 'company' ? 268 : 400}
+        y={variant === 'company' ? 177 : 232}
+        fill={t.emphasis}
+        fontFamily="Inter, sans-serif"
+        fontSize={variant === 'company' ? 43 : 46}
+        fontWeight="600"
+      >
+        {variant === 'company' ? 'Renda fixa DU 252 · Python · IA' : 'Syntaxis Lab · rigor científico'}
+      </text>
 
-      <g transform={`translate(${variant === 'company' ? 429 : 480}, ${variant === 'company' ? 91 : 146})`}>
-        <text
-          x="0"
-          y="0"
-          fill={t.fg}
-          fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-          fontSize={variant === 'company' ? 46 : 52}
-          fontWeight="700"
-        >
-          {variant === 'company'
-            ? 'Syntaxis · Engenharia Financeira & IA'
-            : 'Silvano Junior · Syntaxis Lab'}
-        </text>
-        <text
-          x="0"
-          y={variant === 'company' ? 56 : 58}
-          fill={SYNTAXIS_PALETTE.grove[300]}
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize={variant === 'company' ? 25 : 26}
-          fontWeight="600"
-        >
-          {variant === 'company'
-            ? 'ANBIMA DU 252 · PYTHON AUDITÁVEL · SKILLS PARA LLMs'
-            : 'Rigor científico na mesa de operações · Newsletter Ficha, cartão, celular'}
-        </text>
-      </g>
-
-      <rect x="0" y={h - 6} width={w} height="6" fill={SYNTAXIS_PALETTE.lime[500]} />
+      <rect x="0" y={h - 6} width={w} height="6" fill={t.mark} />
 
       {showSafeZones && (
         <g>
@@ -1070,7 +1024,7 @@ export function SyntaxisLinkedInBannerSvg({
 const LINKEDIN_CAROUSEL_SLIDES = [
   {
     step: '01/05',
-    eyebrow: 'CARROSSEL PDF · ANBIMA DU 252',
+    eyebrow: '01 · JUROS NO BRASIL',
     title: 'Por que sua IA erra juros compostos no Brasil?',
     body: 'Dividir taxa anual por 2 ou aplicar IR sobre o nominal gera erro sistemático na mesa.',
     code: '12% a.a. ≠ 1% ao mês · (1 + 0,12)^(21/252) - 1 = 0,9489%',
@@ -1094,7 +1048,7 @@ const LINKEDIN_CAROUSEL_SLIDES = [
     eyebrow: '04 · PYTHON AUDITÁVEL',
     title: 'Função pura com SKILL.md para agentes',
     body: 'Com guarda-corpos determinísticos em Python + pytest, nenhum LLM alucina a convenção.',
-    code: 'assert round(equivalent_cdb(96.0, 0.225), 2) == 123.87',
+    code: 'cdb = equivalent_cdb(96.0, 0.225) · assert round(cdb, 2) == 123.87',
   },
   {
     step: '05/05',
@@ -1108,12 +1062,10 @@ const LINKEDIN_CAROUSEL_SLIDES = [
 export function SyntaxisLinkedInCarouselSlideSvg({
   slideIndex,
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: {
   slideIndex: number;
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }) {
   const t = resolveSocialSurface(surface);
@@ -1127,14 +1079,13 @@ export function SyntaxisLinkedInCarouselSlideSvg({
       aria-label={`Slide ${slide.step} Carrossel LinkedIn: ${slide.title}`}
     >
       <rect width="1080" height="1350" fill={t.bg} />
-      <SocialBackgroundPattern width={1080} height={1350} pattern={pattern} color={t.patternStroke} />
 
       <text
         x="76"
         y="112"
-        fill={SYNTAXIS_PALETTE.lime[300]}
+        fill={t.emphasis}
         fontFamily="IBM Plex Mono, monospace"
-        fontSize="26"
+        fontSize="31"
         fontWeight="700"
         letterSpacing="3"
       >
@@ -1145,45 +1096,32 @@ export function SyntaxisLinkedInCarouselSlideSvg({
         y="112"
         fill={t.mutedFg}
         fontFamily="IBM Plex Mono, monospace"
-        fontSize="28"
+        fontSize="31"
         fontWeight="700"
       >
         {slide.step}
       </text>
 
-      <text
-        x="76"
-        y="360"
-        fill={t.fg}
-        fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-        fontSize="74"
-        fontWeight="700"
-        letterSpacing="-1.5"
-      >
-        {slide.title.slice(0, 26)}
-      </text>
-      {slide.title.length > 26 && (
+      {wrapWords(slide.title, 26).slice(0, 2).map((line, i) => (
         <text
+          key={line}
           x="76"
-          y="452"
+          y={360 + i * 92}
           fill={t.fg}
           fontFamily="Plus Jakarta Sans, Inter, sans-serif"
           fontSize="74"
           fontWeight="700"
           letterSpacing="-1.5"
         >
-          {slide.title.slice(26).trim()}
+          {line}
         </text>
-      )}
+      ))}
 
-      <text x="76" y="575" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
-        {slide.body.slice(0, 52)}
-      </text>
-      {slide.body.length > 52 && (
-        <text x="76" y="628" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
-          {slide.body.slice(52).trim()}
+      {wrapWords(slide.body, 50).slice(0, 2).map((line, i) => (
+        <text key={line} x="76" y={575 + i * 53} fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
+          {line}
         </text>
-      )}
+      ))}
 
       <rect
         x="76"
@@ -1195,25 +1133,28 @@ export function SyntaxisLinkedInCarouselSlideSvg({
         stroke={t.accent}
         strokeWidth="3"
       />
-      <text
-        x="116"
-        y="844"
-        fill={SYNTAXIS_PALETTE.lime[300]}
-        fontFamily="IBM Plex Mono, monospace"
-        fontSize="27"
-        fontWeight="600"
-      >
-        {slide.code}
-      </text>
+      {slide.code.split(' · ').slice(0, 2).map((line, i, all) => (
+        <text
+          key={line}
+          x="116"
+          y={(all.length === 1 ? 842 : 818) + i * 50}
+          fill={t.emphasis}
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="31"
+          fontWeight="600"
+        >
+          {line}
+        </text>
+      ))}
 
       <line x1="76" y1="1185" x2="1004" y2="1185" stroke={t.fg} strokeOpacity={0.2} strokeWidth="2" />
-      <SyntaxisSvgSymbolMark x={76} y={1212} size={64} color={SYNTAXIS_PALETTE.lime[500]} />
+      <SyntaxisSvgSymbolMark x={76} y={1212} size={64} color={t.mark} />
       <text
         x="156"
         y="1256"
         fill={t.fg}
         fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-        fontSize="30"
+        fontSize="31"
         fontWeight="700"
       >
         Syntaxis
@@ -1221,9 +1162,9 @@ export function SyntaxisLinkedInCarouselSlideSvg({
       <text
         x="826"
         y="1256"
-        fill={SYNTAXIS_PALETTE.lime[300]}
+        fill={t.emphasis}
         fontFamily="IBM Plex Mono, monospace"
-        fontSize="26"
+        fontSize="31"
         fontWeight="700"
       >
         DESLIZE →
@@ -1251,69 +1192,81 @@ export function SyntaxisLinkedInCarouselSlideSvg({
 export function SyntaxisFacebookAssetSvg({
   variant,
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: {
   variant: 'feed' | 'og' | 'cover';
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }) {
   const t = resolveSocialSurface(surface);
   const dims =
     variant === 'feed'
-      ? { w: 1080, h: 1080, tag: 'SKILL CHECK · DIAGNÓSTICO GRATUITO', title: 'Skill Check Financeiro & IA' }
+      ? { w: 1080, h: 1080, tag: 'Feed 1:1' }
       : variant === 'og'
-        ? { w: 1200, h: 630, tag: 'SYNTAXIS · RENDA FIXA E IA', title: 'Finanças sem Valor de Mercado? Valide.' }
-        : { w: 820, h: 312, tag: 'RENDA FIXA · PYTHON · IA', title: 'Syntaxis · Engenharia Financeira' };
+        ? { w: 1200, h: 630, tag: 'Open Graph' }
+        : { w: 820, h: 312, tag: 'Capa Facebook' };
+  const sans = 'Plus Jakarta Sans, Inter, sans-serif';
 
   return (
-    <svg viewBox={`0 0 ${dims.w} ${dims.h}`} role="img" aria-label={`Ativo Facebook ${variant} (${dims.w}×${dims.h})`}>
+    <svg viewBox={`0 0 ${dims.w} ${dims.h}`} role="img" aria-label={`Ativo ${dims.tag} ${dims.w}×${dims.h}`}>
       <rect width={dims.w} height={dims.h} fill={t.bg} />
-      <SocialBackgroundPattern width={dims.w} height={dims.h} pattern={pattern} color={t.patternStroke} />
-
-      <g transform={`translate(${Math.round(dims.w * 0.08)}, ${Math.round(dims.h * 0.24)})`}>
-        {/* Eyebrow de peça social: grove.300 no escuro, nunca Lime (o Lime da peça é o símbolo/CTA). */}
-        <text
-          x="0"
-          y="29"
-          fill={SYNTAXIS_PALETTE.grove[300]}
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="19"
-          fontWeight="700"
-          letterSpacing="1.5"
-        >
-          {dims.tag}
-        </text>
-        <text
-          x="0"
-          y={variant === 'cover' ? 112 : 148}
-          fill={t.fg}
-          fontFamily="Plus Jakarta Sans, Inter, sans-serif"
-          fontSize={variant === 'cover' ? 42 : variant === 'og' ? 54 : 68}
-          fontWeight="700"
-        >
-          {dims.title}
-        </text>
-        <text
-          x="0"
-          y={variant === 'cover' ? 162 : 214}
-          fill={t.mutedFg}
-          fontFamily="Inter, sans-serif"
-          fontSize={variant === 'cover' ? 22 : 28}
-        >
-          ANBIMA DU 252, Python auditável e SKILL.md aplicados à mesa.
-        </text>
-      </g>
-
-      <SyntaxisSvgSymbolMark
-        x={dims.w - (variant === 'cover' ? 116 : 144)}
-        // Na capa, o símbolo vai ao canto superior: a base é do avatar e do texto.
-        y={variant === 'cover' ? 36 : dims.h - 140}
-        size={variant === 'cover' ? 76 : 96}
-        color={SYNTAXIS_PALETTE.lime[500]}
-      />
-
+      {variant === 'feed' && (
+        <>
+          {/* Peça do Skill Check: o Sinal lidera, no módulo de baixo (34% da peça) */}
+          <SyntaxisSvgSymbolMark x={86} y={86} size={88} color={t.mark} />
+          <rect x="86" y="226" width="500" height="62" rx="31" fill={t.pillBg} />
+          <text x="114" y="268" fill={t.pillFg} fontFamily="IBM Plex Mono, monospace" fontSize="31" fontWeight="700">
+            AVALIAÇÃO · 5 DIMENSÕES
+          </text>
+          <text x="86" y="408" fill={t.fg} fontFamily={sans} fontSize="88" fontWeight="800" letterSpacing="-1.5">
+            Skill Check
+          </text>
+          <text x="86" y="506" fill={t.emphasis} fontFamily={sans} fontSize="88" fontWeight="800" letterSpacing="-1.5">
+            Financeiro &amp; IA
+          </text>
+          <text x="86" y="580" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
+            ANBIMA DU 252, Python auditável
+          </text>
+          <text x="86" y="626" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
+            e SKILL.md aplicados à mesa.
+          </text>
+          <SocialPatternModule area={[0, 716, 1080, 364]} kind="sinal" scale={1.7} t={t} />
+        </>
+      )}
+      {variant === 'og' && (
+        <>
+          {/* Prévia de link: título em duas linhas à esquerda, módulo na coluna da direita (31%) */}
+          <SyntaxisSvgSymbolMark x={80} y={72} size={72} color={t.mark} />
+          <text x="80" y="262" fill={t.fg} fontFamily={sans} fontSize="62" fontWeight="800" letterSpacing="-1">
+            Finanças sem valor
+          </text>
+          <text x="80" y="338" fill={t.emphasis} fontFamily={sans} fontSize="62" fontWeight="800" letterSpacing="-1">
+            de mercado? Valide.
+          </text>
+          <text x="80" y="420" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
+            ANBIMA DU 252, Python auditável
+          </text>
+          <text x="80" y="466" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
+            e SKILL.md aplicados à mesa.
+          </text>
+          <SocialPatternModule area={[830, 0, 370, 630]} kind="arranjo" scale={1.9} t={t} />
+        </>
+      )}
+      {variant === 'cover' && (
+        <>
+          {/* Capa: texto no miolo que o celular mostra (90–730 px); módulo na coluna da direita */}
+          <text x="110" y="128" fill={t.fg} fontFamily={sans} fontSize="44" fontWeight="800">
+            Engenharia
+          </text>
+          <text x="110" y="180" fill={t.emphasis} fontFamily={sans} fontSize="44" fontWeight="800">
+            Financeira &amp; IA
+          </text>
+          <text x="110" y="226" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="22">
+            Renda fixa DU 252 · Python · IA
+          </text>
+          <SocialPatternModule area={[560, 0, 260, 312]} kind="arranjo" scale={1} t={t} />
+        </>
+      )}
       {showSafeZones && variant === 'cover' && (
         <g>
           <rect
@@ -1348,12 +1301,10 @@ export function SyntaxisFacebookAssetSvg({
 export function SyntaxisYouTubeAssetSvg({
   variant,
   surface = 'ink',
-  pattern = 'frontier',
   showSafeZones = false,
 }: {
   variant: 'thumbnail' | 'banner';
   surface?: SyntaxisSocialSurface;
-  pattern?: SyntaxisSocialPatternKind;
   showSafeZones?: boolean;
 }) {
   const t = resolveSocialSurface(surface);
@@ -1366,15 +1317,14 @@ export function SyntaxisYouTubeAssetSvg({
         aria-label="Thumbnail YouTube 1280 por 720 — 12% a.a. que rende 11,85%?"
       >
         <rect width="1280" height="720" fill={t.bg} />
-        <SocialBackgroundPattern width={1280} height={720} pattern={pattern} color={t.patternStroke} />
 
-        <rect x="74" y="72" width="350" height="52" rx="26" fill={SYNTAXIS_PALETTE.lime[500]} />
+        <rect x="74" y="64" width="480" height="64" rx="32" fill={SYNTAXIS_PALETTE.lime[500]} />
         <text
           x="102"
-          y="106"
+          y="109"
           fill={SYNTAXIS_PALETTE.neutral.ink}
           fontFamily="IBM Plex Mono, monospace"
-          fontSize="24"
+          fontSize="37"
           fontWeight="700"
         >
           RENDA FIXA · DU 252
@@ -1394,7 +1344,7 @@ export function SyntaxisYouTubeAssetSvg({
         <text
           x="74"
           y="366"
-          fill={SYNTAXIS_PALETTE.lime[300]}
+          fill={t.emphasis}
           fontFamily="Plus Jakarta Sans, Inter, sans-serif"
           fontSize="94"
           fontWeight="800"
@@ -1402,7 +1352,7 @@ export function SyntaxisYouTubeAssetSvg({
         >
           rende 11,85%?
         </text>
-        <text x="74" y="454" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="34">
+        <text x="74" y="458" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="37">
           A conta que derruba analistas na mesa
         </text>
 
@@ -1412,29 +1362,29 @@ export function SyntaxisYouTubeAssetSvg({
             height="280"
             rx="28"
             fill={surface === 'chalk' ? SYNTAXIS_PALETTE.neutral.white : SYNTAXIS_INK_SCALE[900]}
-            stroke={SYNTAXIS_PALETTE.lime[500]}
+            stroke={t.mark}
             strokeWidth="3"
           />
           <polyline
             fill="none"
-            stroke={SYNTAXIS_PALETTE.lime[500]}
+            stroke={t.mark}
             strokeWidth="8"
             points="36,220 115,172 195,128 295,62"
           />
-          <circle cx="295" cy="62" r="11" fill={SYNTAXIS_PALETTE.lime[500]} />
+          <circle cx="295" cy="62" r="11" fill={t.mark} />
           <text
             x="36"
             y="252"
-            fill={SYNTAXIS_PALETTE.lime[300]}
+            fill={t.emphasis}
             fontFamily="IBM Plex Mono, monospace"
-            fontSize="24"
+            fontSize="37"
             fontWeight="700"
           >
-            DU 252 vs 248 DU
+            252 × 248 DU
           </text>
         </g>
 
-        <SyntaxisSvgSymbolMark x={74} y={544} size={96} color={SYNTAXIS_PALETTE.lime[500]} />
+        <SyntaxisSvgSymbolMark x={74} y={544} size={96} color={t.mark} />
 
         {showSafeZones && (
           <g>
@@ -1471,10 +1421,10 @@ export function SyntaxisYouTubeAssetSvg({
       aria-label="Banner de Canal YouTube 2560 por 1440 com zona universal 1546 por 423"
     >
       <rect width="2560" height="1440" fill={t.bg} />
-      <SocialBackgroundPattern width={2560} height={1440} pattern={pattern} color={t.patternStroke} />
+      <SocialPatternModule area={[2080, 508, 480, 423]} kind="arranjo" scale={1.25} t={t} />
 
       <g transform="translate(560, 580)">
-        <SyntaxisSvgSymbolMark x={0} y={10} size={150} color={SYNTAXIS_PALETTE.lime[500]} />
+        <SyntaxisSvgSymbolMark x={0} y={10} size={150} color={t.mark} />
         <text
           x="196"
           y="96"
@@ -1486,7 +1436,7 @@ export function SyntaxisYouTubeAssetSvg({
         >
           Syntaxis
         </text>
-        <text x="196" y="168" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="40">
+        <text x="196" y="172" fill={t.mutedFg} fontFamily="Inter, sans-serif" fontSize="44">
           Engenharia Financeira, Renda Fixa DU 252 &amp; Agentes de IA
         </text>
       </g>

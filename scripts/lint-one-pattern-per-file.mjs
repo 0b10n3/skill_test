@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Lint de composição de patterns (Épico 15; reescrito no Épico 48 para DESIGN.md v5.0 §6,
-// "um pattern por tela"): nenhum arquivo pode usar mais de um dos três patterns do sistema —
-// #01 Fronteira, #02 Constelação viva, #03 Eco do S — por qualquer porta de entrada:
-// ThemedPattern (kind), componente do DS ou a geometria pura (@syntaxis/antd-theme/patterns).
+// Patterns v2 de 11/12/2026, "um pattern por bloco"): nenhum arquivo pode usar os dois patterns
+// do sistema — #04 Arranjo e #02 Do sinal ao sistema — por qualquer porta de entrada:
+// componente do DS, camada SVG ou a geometria pura (@syntaxis/antd-theme/patterns).
 // Varre também arquivos ainda não commitados (a peça nova é a que mais precisa do gate).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,9 +13,8 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 const SCAN_DIRS = ['app', 'components'];
 const PATTERNS = {
-  fronteira: /kind="fronteira"|SyntaxisPatternFrontier|buildFrontier/,
-  constelacao: /kind="constelacao"|SyntaxisPatternConstellation|buildConstellation/,
-  eco: /kind="eco"|SyntaxisPatternSymbolEcho/,
+  arranjo: /SyntaxisPatternArranjo|SyntaxisArranjoLayer|buildArrangement/,
+  sinal: /SyntaxisPatternSinal|SyntaxisSinalLayer|buildSignalField|buildDotChart/,
 };
 
 const files = execSync(
@@ -35,7 +34,7 @@ for (const file of files) {
 if (violations.length > 0) {
   console.error('✗ lint-one-pattern-per-file: mais de um pattern na mesma peça:\n');
   console.error(violations.join('\n'));
-  console.error('\nDESIGN.md v5.0 §6 — "um pattern por tela".');
+  console.error('\nDESIGN.md v5.0 §6 — "um pattern por bloco, nunca os dois na mesma dobra".');
   process.exit(1);
 }
 console.log(

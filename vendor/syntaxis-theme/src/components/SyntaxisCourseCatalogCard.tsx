@@ -6,10 +6,6 @@ import { useSyntaxisTheme } from '../theme/SyntaxisThemeProvider';
 import { BentoCard, type BentoCardProps } from './BentoCard';
 import { SyntaxisButton } from './SyntaxisButton';
 import { SyntaxisTag } from './SyntaxisTagsAndAvatars';
-import {
-  SyntaxisPatternConstellation,
-  SyntaxisPatternFrontier,
-} from './SyntaxisVisualPatterns';
 
 export type CourseAccessStatus = 'in-progress' | 'completed' | 'locked-upsell' | 'new';
 
@@ -19,7 +15,6 @@ export interface SyntaxisCourseCatalogCardProps {
   title: string;
   subtitle: string;
   status: CourseAccessStatus;
-  pattern?: 'frontier' | 'constellation';
   coverSurface?: 'ink' | 'deepForest';
   durationLabel: string;
   progressPct?: number;
@@ -34,15 +29,14 @@ export interface SyntaxisCourseCatalogCardProps {
 }
 
 /**
- * Card Bento de trilha/curso da Área de Membros Syntaxis com capa atmosférica
- * (curso: Fronteira #01 · trilha: Constelação #02), barra <progress> nativa ou oferta da escada.
+ * Card Bento de trilha/curso da Área de Membros Syntaxis. Capa lisa, sem pattern: o título
+ * fica na capa e o pattern nunca vai atrás de texto (decisão de 10/12/2026). Barra <progress> nativa ou oferta da escada.
  */
 export function SyntaxisCourseCatalogCard({
   eyebrow,
   title,
   subtitle,
   status,
-  pattern = 'frontier',
   coverSurface = 'ink',
   durationLabel,
   progressPct = 0,
@@ -116,19 +110,6 @@ export function SyntaxisCourseCatalogCard({
           borderBlockEnd: '1px solid var(--stx-border)',
         }}
       >
-        {pattern === 'constellation' ? (
-          <div
-            aria-hidden="true"
-            style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.72 }}
-          >
-            <SyntaxisPatternConstellation
-              mode="overlay"
-              surfaceTone={coverSurface}
-            />
-          </div>
-        ) : (
-          <SyntaxisPatternFrontier mode="overlay" surfaceTone={coverSurface} />
-        )}
 
         <div
           style={{

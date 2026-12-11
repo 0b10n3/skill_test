@@ -9,7 +9,6 @@ import {
 import { BentoCard, type BentoCardProps } from './BentoCard';
 import { SyntaxisButton } from './SyntaxisButton';
 import { SyntaxisTag } from './SyntaxisTagsAndAvatars';
-import { SyntaxisPatternSymbolEcho } from './SyntaxisVisualPatterns';
 
 export interface SyntaxisCertificateCardProps {
   id: string;
@@ -25,7 +24,7 @@ export interface SyntaxisCertificateCardProps {
 }
 
 /**
- * Credencial verificável Syntaxis sobre superfície Deep Forest + Eco do S #03 (momento de marca)
+ * Credencial verificável Syntaxis sobre superfície Deep Forest, sem pattern (aparece em lista: o pattern repetiria)
  * e símbolo oficial 3M × 3M intocado.
  */
 export function SyntaxisCertificateCard({
@@ -68,7 +67,6 @@ export function SyntaxisCertificateCard({
         ...style,
       }}
     >
-      <SyntaxisPatternSymbolEcho mode="overlay" surfaceTone="deepForest" anchor="end" />
 
       <div
         style={{

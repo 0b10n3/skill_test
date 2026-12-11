@@ -15,8 +15,8 @@ export type SyntaxisSocialPlatform =
   | 'youtube';
 
 export type SyntaxisSocialSurface = 'deepForest' | 'ink' | 'chalk';
-/** Patterns da marca nas peças: #01 Fronteira (padrão), #02 Constelação, #03 Eco do S. */
-export type SyntaxisSocialPatternKind = 'frontier' | 'constellation' | 'echo';
+/** #04 Arranjo (padrão: conteúdo) · #02 Sinal (dado, Skill Check). Decisão de 10/12/2026. */
+export type SyntaxisSocialPatternKind = 'arranjo' | 'sinal';
 
 export interface SyntaxisSocialFrameProps {
   platform: SyntaxisSocialPlatform;

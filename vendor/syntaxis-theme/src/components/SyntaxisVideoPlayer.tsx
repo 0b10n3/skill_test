@@ -26,7 +26,6 @@ import { SYNTAXIS_INK_SCALE, SYNTAXIS_PALETTE } from '../tokens/tokens';
 import { BentoCard } from './BentoCard';
 import { SyntaxisButton } from './SyntaxisButton';
 import { SyntaxisTag } from './SyntaxisTagsAndAvatars';
-import { SyntaxisPatternFrontier } from './SyntaxisVisualPatterns';
 
 export interface SyntaxisVideoChapter {
   id: string;
@@ -261,7 +260,6 @@ export function SyntaxisVideoPlayer({
           }}
           className="stx-surface-dark"
         >
-        <SyntaxisPatternFrontier mode="overlay" surfaceTone="deepForest" />
 
         {videoSrc && (
           <video

@@ -16,14 +16,14 @@ import {
   SyntaxisThemeProvider,
   BentoCard,
   SyntaxisButton,
-  SyntaxisPatternFrontier,
+  SyntaxisPatternSinal,
 } from '@syntaxis/antd-theme';
 
 export function RootApp() {
   return (
     <SyntaxisThemeProvider defaultPreference="system">
-      <BentoCard surface="ink" radius="2xl" padding="lg" style={{ position: 'relative', overflow: 'clip' }}>
-        <SyntaxisPatternFrontier mode="overlay" surfaceTone="ink" />
+      <BentoCard className="stx-pattern-host" surface="ink" radius="2xl" padding="lg">
+        <SyntaxisPatternSinal mode="edge" surfaceTone="ink" />
         <SyntaxisButton variant="cta-lime" directional="right">
           Começar Diagnóstico Skill Check
         </SyntaxisButton>

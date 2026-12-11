@@ -1,7 +1,7 @@
 {
   "name": "@syntaxis/antd-theme",
   "version": "4.0.0",
-  "description": "Syntaxis Design System (Ant Design v6): tema, componentes, controles financeiros DU 252 e os patterns #01 Fronteira, #02 Constelação e #03 Eco do S.",
+  "description": "Syntaxis Design System (Ant Design v6): tema, componentes, controles financeiros DU 252 e os patterns #04 Arranjo e #02 Do sinal ao sistema.",
   "type": "module",
   "sideEffects": [
     "*.css"

@@ -8,8 +8,8 @@ import css from './landing.module.css';
  * ritmo do fundo — a metodologia/credibilidade. Cores fixas (Chalk sobre Deep Forest),
  * independentes do tema ativo, como qualquer banda.
  *
- * Épico 48 (v5.0): sem pattern — o gradiente de ambiente e a retícula saíram (G-LIME, P-MESH); a
- * landing já tem a Fronteira no hero e no CTA final, e um pattern por bloco basta.
+ * Épico 48 (v5.0): sem pattern — o gradiente de ambiente e a retícula saíram (G-LIME, P-MESH);
+ * banda de prova social não leva pattern (DESIGN.md §6.5).
  */
 export function CredibilityBand() {
   return (

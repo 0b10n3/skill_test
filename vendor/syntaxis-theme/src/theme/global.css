@@ -1758,87 +1758,7 @@ progress.stx-progress-ring {
   }
 }
 
-/* 7.6 Animações Vetoriais Minimalistas dos Patterns v5 (Compositor-only: transform & opacity) */
-/* Patterns da marca: laço de 6 s (PATTERN_LOOP_S); cada keyframe faz meio laço, em alternate.
-   Atrasos negativos vêm inline (fase da coluna/ligação) — mesma curva do GIF. */
-@keyframes stx-frontier-breath {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(0.8);
-  }
-}
-
-@keyframes stx-star-drift {
-  from {
-    transform: translate(0, 0);
-  }
-  to {
-    transform: translate(var(--stx-dx), var(--stx-dy));
-  }
-}
-
-@keyframes stx-star-twinkle {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.25;
-  }
-}
-
-@keyframes stx-vector-wave {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(16deg);
-  }
-}
-
-@keyframes stx-radial-sweep {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.stx-pattern-vector-group,
-.stx-pattern-radial-rotor {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.stx-frontier-col {
-  transform-box: view-box;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* #01 Fronteira e #02 Constelação. A classe só existe quando animated=true. */
-  .stx-frontier-col {
-    animation: stx-frontier-breath 3s ease-in-out infinite alternate;
-  }
-
-  .stx-star-layer {
-    animation: stx-star-drift 3s ease-in-out infinite alternate;
-  }
-
-  .stx-star-edge {
-    animation: stx-star-twinkle 3s ease-in-out infinite alternate;
-  }
-
-  [data-pattern-animated='true'] .stx-pattern-vector-group {
-    animation: stx-vector-wave 5.2s ease-in-out infinite;
-  }
-
-  [data-pattern-animated='true'] .stx-pattern-radial-rotor {
-    animation: stx-radial-sweep 16s linear infinite;
-  }
-}
+/* 7.6 Patterns da marca (#04 Arranjo, #02 Sinal) são estáticos: sem keyframes. */
 
 /* ==========================================================================
    8. ÉPICO 07 — SHOWCASES END-TO-END & CONTAINER QUERIES DE FORM-FACTOR
@@ -2299,5 +2219,24 @@ progress.stx-progress-ring {
 
   .stx-ig-grid-3x3 {
     gap: 0.25rem;
+  }
+}
+
+/* ==========================================================================
+   Pattern em faixa de borda (decisão de 10/12/2026): o bloco host é um contêiner;
+   o conteúdo cede 42% para a faixa e nunca fica sobre ela. Bloco estreito: sem faixa.
+   ========================================================================== */
+.stx-pattern-host {
+  position: relative;
+  container-type: inline-size;
+}
+@container (min-width: 560px) {
+  .stx-pattern-host > :not([data-pattern]) {
+    max-inline-size: 58%;
+  }
+}
+@container (max-width: 559px) {
+  .stx-pattern-host > .stx-pattern-edge {
+    display: none;
   }
 }
