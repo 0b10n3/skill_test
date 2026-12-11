@@ -25,8 +25,9 @@ resultado, recarregar a página pede confirmação. Toda execução local que en
 ## Stack
 
 - Next.js 15 (App Router) + TypeScript estrito
-- Tailwind CSS v4 + shadcn/ui (`@base-ui/react`)
-- Recharts (gráfico radar do resultado)
+- Design system da marca: `@syntaxis/antd-theme` (Ant Design 6 + ECharts), vendorizado em
+  `vendor/syntaxis-theme/` a partir de `brand/sistema` (Épico 48)
+- `@ant-design/nextjs-registry` (CSS-in-JS extraído no servidor) e CSS Modules por componente
 - Zod (validação client + server)
 - MailerLite (`@mailerlite/mailerlite-nodejs`, captura de lead)
 - ESLint + Prettier
@@ -70,11 +71,11 @@ MAILERLITE_API_KEY=e2e-invalid npm run test:e2e
 | `npm run test:e2e:update-snapshots` | Regenera os snapshots visuais do Playwright                                                                         |
 | `npm run test:lighthouse`           | Auditoria Lighthouse (Performance/A11y/SEO) contra `/`                                                              |
 | `npm run test:lighthouse:flow`      | Auditoria Lighthouse nas 4 rotas públicas via User Flow (ver [`GOLIVE.md`](./GOLIVE.md))                            |
-| `npm run generate:tokens`           | Gera `app/tokens.generated.css` (gitignored) a partir de `design/tokens.json`                                       |
-| `npm run check:tokens-additive`     | Falha se `design/tokens.json` alterar/remover algum token da v1.1.0 (snapshot em `design/archive/`) — só aditivo    |
+| `npm run check:tokens-breaking`     | Falha se o diff de `design/tokens.json` contra a v3.1.0 sair do que o changelog da v4.0.0 declara                   |
+| `npm run check:brand-sync`          | Falha se `DESIGN.md`, `design/tokens.json` ou `vendor/syntaxis-theme/` divergirem de `brand/`                       |
 | `npm run lint:colors`               | Falha se algum `.ts`/`.tsx` em `app/`, `components/`, `lib/`, `content/` tiver cor hex/rgb/hsl fora dos tokens      |
 | `npm run audit:contrast`            | Gera `design/contrast-report.md` checando contraste WCAG AA de todos os pares semânticos claro/escuro               |
-| `npm run lint:patterns`             | Falha se algum arquivo importar mais de um padrão geométrico (`components/patterns`) — "um padrão por peça"         |
+| `npm run lint:patterns`             | Falha se algum arquivo usar os dois patterns (Arranjo e Sinal) — "um pattern por bloco" (`DESIGN.md` §6)            |
 | `npm run assets:process`            | Corrige cor (duotone), gera variantes AVIF/WebP e publica um asset aprovado em `public/img/` (ver `--help` no uso)  |
 | `npm run assets:verify-manifest`    | Falha se algum asset publicado não tiver origem/orçamento no manifest, ou se houver arquivo órfão em `public/img/`  |
 | `npm run assets:verify-palette`     | Falha se a amostragem de pixels de algum asset publicado cair fora da tolerância de paleta da marca                 |
@@ -101,66 +102,32 @@ fortes/atenção — modelo completo em `docs/metodologia.md`. Cada submissão
 também alimenta a telemetria de itens (taxa de acerto e distribuição por
 alternativa, por item e por nível) via `npm run item-stats`.
 
-## Tokens de design e tema (Épico 14)
+## Marca, tema e patterns (Épico 48)
 
-`design/tokens.json` é a fonte canônica (formato DTCG) de toda cor,
-tipografia, espaçamento, raio, sombra e token de padrão geométrico da marca
-Syntaxis — nunca editar CSS com valores literais diretamente. `npm run
-generate:tokens` (parte do `prebuild`) lê esse arquivo e escreve
-`app/tokens.generated.css` (gitignored, gerado a cada build), que alimenta o
-`@theme` do Tailwind v4 e as variáveis semânticas `:root`/`.dark` consumidas
-pelos componentes. Dois scripts bloqueantes em CI garantem que essa é
-sempre a única fonte de cor: `npm run lint:colors` (nenhum literal
-hex/rgb/hsl fora dos arquivos de token) e `npm run audit:contrast` (todo par
-semântico claro/escuro precisa manter contraste AA — falhas documentadas
-como aceitáveis ficam no `KNOWN_SUBSTITUTES` de `scripts/audit-contrast.mjs`,
-qualquer outra falha quebra o build).
+A interface é o design system da marca: `@syntaxis/antd-theme`, gerado em `brand/sistema`
+(`npm run pack:theme`) e vendorizado em `vendor/syntaxis-theme/`, porque o build da Vercel clona
+só este repositório. `DESIGN.md` (regra, v5.0) e `design/tokens.json` (valores, DTCG v4.0.0) são
+cópias byte a byte de `brand/`. `npm run check:brand-sync` (parte do `prebuild`) confere as três
+cópias; para atualizar, copie de `brand/` e rode o check. `check:tokens-breaking` só aceita as
+quebras que o changelog da v4.0.0 declara.
 
-O tema claro/escuro usa `next-themes` (`components/theme-provider.tsx`,
-alternância em `components/theme-toggle.tsx`), seguindo preferência do
-sistema por padrão. Estados de hover dos variants `default`/`secondary` de
-botão e badge escurecem a cor com `color-mix(in oklch, var(--X), black 20%)`
-em vez de reduzir opacidade ou clarear em direção ao texto — a paleta
-Forest/Grove é mais escura que o sistema visual anterior, e opacidade/mix
-para claro derruba o contraste abaixo do AA (achado real de QA do Épico 14,
-ver comentário em `components/ui/button.tsx`).
+- **Tema:** `components/providers.tsx` monta o `AntdRegistry` e o `SyntaxisThemeCoreProvider`
+  (claro, escuro e sistema, gravado em `syntaxis-color-scheme`); um script em `app/layout.tsx`
+  aplica o tema antes do primeiro paint. Fontes servidas de `public/fonts` (Plus Jakarta Sans e
+  Inter; Plex Mono nos dados).
+- **Cor:** só de token. `npm run lint:colors` reprova literal hex/rgb/hsl fora dos tokens e
+  `npm run audit:contrast` reprova par semântico abaixo do AA (exceções documentadas em
+  `KNOWN_SUBSTITUTES`, `scripts/audit-contrast.mjs`).
+- **Patterns (Patterns v2, `DESIGN.md` §6):** `components/brand/BrandPattern.tsx` é a porta de
+  entrada para o #02 Sinal (hero e resultado) e o #04 Arranjo (fechamento), desenhados pelo
+  pacote depois da hidratação. Um por bloco, na borda, nunca atrás de texto —
+  `npm run lint:patterns` trava os dois no mesmo arquivo. O card compartilhável do resultado
+  (`ShareRadarButton.tsx`) não tem pattern.
+- **Gráficos:** `SyntaxisEChart` do pacote (radar e prioridades em `components/result/`), com a
+  forma de ênfase da `DESIGN.md` §10.
 
-`components/logo.tsx` e `app/icon.svg` são **placeholders** (wordmark
-tipográfico e favicon geométrico) até que um asset de marca real seja
-fornecido. O antigo catálogo `/dev/design-system` (construído em cima do
-sistema de tokens anterior, "O Sinal no Escuro") foi removido — o
-substituto é `/dev/ui` (Épico 15). Tokens/catálogos substituídos vão para
-`design/archive/` (nunca apagados) — ver `design/archive/README.md`.
-
-## Padrões geométricos e catálogo de componentes (Épico 15)
-
-`components/patterns/` implementa as três famílias de padrão geométrico da
-marca (DESIGN.md §5) como componentes SVG/CSS paramétricos, consumindo só
-`pattern.*` de `design/tokens.json` — nunca um valor copiado:
-
-- `<PatternNodeBranch context="onText"|"decorative" ... />` — nós e galhos
-  (padrão primário). A opacidade é sempre computada em JS a partir de
-  `pattern.nodeBranch.*`: em `onText` é travada em `opacityOnText`
-  (ignora qualquer prop passada); em `decorative` é clampada entre
-  `opacityDecorativeMin`/`Max`.
-- `<PatternDataGrid slot="margin-left"|"margin-right"|"header" />` — grade
-  de dados. A API só oferece esses três slots fixos — não existe prop de
-  posicionamento livre, então não dá para usar atrás de texto denso por
-  engano.
-- `<PatternGrowthLine steps={n} />` — linha de conquista, em degraus retos.
-  Não aceita prop de opacidade: é sempre protagonista, nunca decoração de
-  fundo.
-
-`npm run lint:patterns` (parte do `prebuild`) falha se algum arquivo
-importar mais de um desses três componentes — "um padrão por peça"
-(DESIGN.md §5.4) vira restrição de composição, não convenção de disciplina.
-
-O catálogo vivo fica em `/dev/ui` — todos os componentes restylizados e os
-três padrões, nos dois temas, com a matriz de uso dos padrões (DESIGN.md
-§5.3) documentada na própria página. Não é uma rota de produto (não
-indexada, não linkada) e é a base do teste visual de referência
-(`e2e/dev-ui-catalog.spec.ts`: screenshots em 375px/1440px × claro/escuro,
-mais axe-core com zero violações críticas).
+O histórico das versões anteriores (Tailwind, Recharts, `components/patterns/`) está em
+`GOLIVE.md`, `specs/epicos/` e `design/archive/`.
 
 ## Pipeline de assets generativos (Épico 16)
 
@@ -202,34 +169,6 @@ aprovação é registrada, o publicado é sempre derivado por script.
   segmento dark↔light do duotone registrado no manifest, não uma lista
   solta de cores — ver comentário no topo de `scripts/verify-asset-palette.mjs`
   para o porquê).
-
-## Refinamento anti-genérico (Épico 20)
-
-`DESIGN.md` v1.1 (§4.3–§4.6) e `design/tokens.json` v1.2.0 codificam as
-assinaturas visuais e a lista de anti-padrões "feito por IA" que este épico
-aplicou às 4 rotas públicas: hero com `displayXxl` + palavra-acento serif
-itálica + marcador Grove (`components/ui/marker-highlight.tsx`), eyebrows
-mono em toda seção (`components/ui/eyebrow.tsx`), a seção "o que o
-diagnóstico avalia" da landing virou grid bento assimétrico de tiles de
-evidência real do produto (`components/landing/DimensionsSection.tsx` +
-`lib/landing-evidence.ts` — nunca expõe `correctOptionId`, coberto por
-teste), faixa de números (`StatsStripSection.tsx`) e banda Deep Forest
-(`CredibilityBand.tsx` na landing; a S5 de `/resultado`,
-`PriorityCareerSkills.tsx`). Botões e cards migraram para os tokens de
-componente da v1.2.0 (`component.button`/`component.card`).
-
-A v1.2.0 de `design/tokens.json` é estritamente aditiva sobre a v1.1.0 —
-`npm run check:tokens-additive` (parte do `prebuild`) compara contra o
-snapshot congelado `design/archive/tokens-v1.1.0.json` e falha se qualquer
-valor pré-existente mudar ou for removido.
-
-**Achado real:** `tailwind-merge` (via `cn()`, `lib/utils.ts`) descarta por
-padrão qualquer classe `text-<palavra>` sem sufixo numérico quando
-combinada com uma cor de texto no mesmo `cn()` — tratava `text-eyebrow`,
-`text-data-xl` etc. como candidatas a cor e as removia silenciosamente.
-`lib/utils.ts` registra as classes de `typography.scale` (derivadas de
-`design/tokens.json`) num grupo próprio do `tailwind-merge` — coberto por
-`__tests__/cn-typography-scale.test.ts`, que varre todo token da escala.
 
 ## SEO e Analytics (Épico 21)
 
