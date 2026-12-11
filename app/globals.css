@@ -1,61 +1,28 @@
-@import 'tailwindcss';
-@import './tokens.generated.css';
-@import 'tw-animate-css';
-
-@custom-variant dark (&:is(.dark *));
-
 /*
- * Fontes da marca servidas do repo (Épico 39 — public/fonts/README.md). Reproduz exatamente o
- * que next/font/google gerava: mesmos arquivos (subconjunto latin), mesmos nomes de família —
- * as classes de typography.scale e o Canvas do card de resultado usam o nome literal — e as
- * mesmas faces fixas (um peso fora delas cai na mais próxima).
+ * Épico 48: base visual = design system da marca (@syntaxis/antd-theme, CSS importado pelo
+ * SyntaxisThemeProvider). Este arquivo só traz o que é do app: as fontes servidas do repo, o
+ * recuo do cabeçalho fixo, a métrica tabular e a impressão do relatório.
+ *
+ * Fontes (public/fonts/README.md): nomes de família LITERAIS, iguais aos de
+ * typography.fontFamily nos tokens — o tema do antd e o --stx-font-* usam esses nomes. Por isso
+ * não é next/font (ele troca o nome da família por um hash).
  */
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'Plus Jakarta Sans Variable';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/montserrat-latin.woff2') format('woff2');
+  src: url('/fonts/plus-jakarta-sans-latin-wght.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Montserrat';
+  font-family: 'Inter Variable';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/montserrat-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Source Sans 3';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/source-sans-3-latin.woff2') format('woff2');
+  src: url('/fonts/inter-latin-wght.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -73,6 +40,26 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url('/fonts/ibm-plex-mono-700-latin.woff2') format('woff2');
@@ -82,98 +69,36 @@
 }
 
 :root {
-  --font-montserrat: 'Montserrat', Arial, sans-serif;
-  --font-source-sans-3: 'Source Sans 3', system-ui, sans-serif;
-  --font-ibm-plex-mono: 'IBM Plex Mono', 'Courier New', monospace;
-}
-
-/*
- * Identidade Syntaxis (Forest/Grove/Lime), temas light/dark de primeira
- * classe — ver design/tokens.json (SSOT) e DESIGN.md. A camada semântica
- * (--background, --primary, --border etc.) é gerada por completo em
- * app/tokens.generated.css (`npm run generate:tokens`), a partir de
- * color.theme.light|dark — este arquivo só faz a ponte para o Tailwind
- * (@theme inline) e não introduz nenhuma cor nova.
- *
- * Tema ativo via classe `dark` em <html>, controlada pelo next-themes
- * (components/theme-provider.tsx) — nunca hardcoded.
- */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-error-text: var(--error-text);
-  --color-achievement-foreground: var(--achievement-foreground);
-  --color-link-foreground: var(--link-foreground);
-  --color-attention-text: var(--attention-text);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  --font-display: var(--font-montserrat);
-  --font-heading: var(--font-montserrat);
-  --font-sans: var(--font-source-sans-3);
-  --font-mono: var(--font-ibm-plex-mono);
-  --font-data: var(--font-ibm-plex-mono);
+  /* Cor de link (tokens color.theme.*.linkForeground): Forest no claro, Grove no escuro — a mesma
+     resolução do --stx-ring do pacote. */
+  --app-link: var(--stx-ring);
 }
 
 html {
   /* O app nunca tem scroll horizontal por design (single-viewport por seção). */
   overflow-x: hidden;
-  /* Épico 47 (SC 2.4.11): âncoras e foco param abaixo do cabeçalho fixo (h-14). O banner de
+  /* Épico 47 (SC 2.4.11): âncoras e foco param abaixo do cabeçalho fixo (56 px). O banner de
      cookies acrescenta o scroll-padding-bottom enquanto está aberto. */
   scroll-padding-top: 3.5rem;
 }
 
-/* Todo número-métrica (score, progresso, "N de 15") usa IBM Plex Mono e
-   alinhamento tabular — DESIGN.md §4.2. */
+/* Todo número-métrica (score, progresso, "N de 15") usa IBM Plex Mono e alinhamento tabular. */
 .metric {
-  font-family: var(--font-data);
+  font-family: var(--stx-font-data);
   font-variant-numeric: tabular-nums;
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  /* Foco visível (Épico 45, F8): anel sólido de 2px. O antigo ring-ring/50
-     media ~2,2:1 contra o fundo nos dois temas; --ring sólido mede 4,6–6,6:1.
-     Bandas escuras (.on-dark) trocam --ring por Chalk: Forest sobre Ink
-     mediria 2,8:1. */
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
-  .on-dark {
-    --ring: var(--color-neutral-chalk);
-  }
-  body {
-    @apply bg-background text-foreground;
+/* Conteúdo que não vai para o papel (navegação, CTAs, banner). */
+@media print {
+  .no-print {
+    display: none !important;
   }
 }
 
 /*
- * Relatório de resultados (Épico 12, REPORT.md §3): a impressão deve caber
- * em ~2 páginas A4, com o radar renderizado e o gabarito expandido — CTAs
- * são suprimidos via a classe utilitária print:hidden (ver
- * app/resultado/page.tsx). O gabarito é aberto de fato via estado no evento
- * beforeprint (components/result/AnswerReview.tsx) — o atributo HTML
- * `hidden` do painel fechado tem uma regra `!important` na folha de estilo
- * do próprio navegador que nenhum CSS de autor consegue sobrepor, então
- * "forçar visível" por CSS não é uma opção aqui.
+ * Relatório de resultados (Épico 12, REPORT.md §3): a impressão deve caber em ~2 páginas A4,
+ * com o radar renderizado e o gabarito expandido. O gabarito é aberto de fato via estado no
+ * evento beforeprint (components/result/AnswerReview.tsx).
  */
 @page {
   size: A4;
@@ -184,15 +109,7 @@ html {
   body {
     font-size: 11px;
   }
-
-  [data-slot='accordion-trigger-icon'] {
-    display: none !important;
-  }
-
-  /* Tinta economizável (Épico 18, S8): shadow.syntaxis/shadow.lime são
-     decoração de tela — não impressa, papel não tem elevação. O tema
-     claro é forçado via next-themes em app/resultado/page.tsx, não aqui,
-     para não duplicar hexes já definidos em design/tokens.json. */
+  /* Papel não tem elevação. */
   * {
     box-shadow: none !important;
   }

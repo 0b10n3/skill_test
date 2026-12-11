@@ -66,7 +66,7 @@ function organizationJsonLd() {
 
 export default function Home() {
   return (
-    <main className="flex flex-col">
+    <main>
       {/* JSON-LD estático, sem entrada do usuário — nada a sanitizar. */}
       <script
         type="application/ld+json"

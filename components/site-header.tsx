@@ -2,22 +2,22 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Logo } from '@/components/logo';
+import { SyntaxisLogo } from '@syntaxis/antd-theme';
+import { LinkButton } from '@/components/brand/LinkButton';
 import { SubscribeButton } from '@/components/newsletter/SubscribeButton';
 import { ThemeToggle } from '@/components/theme-toggle';
+import css from './site-chrome.module.css';
 
 /**
  * Identidade fixa no topo, em toda tela do funil (Épico 29) — antes só
  * existia dentro do card de `/resultado` (`ReportHeader.tsx`, que
  * continua como está: é conteúdo do relatório em si, relevante também
- * quando impresso/compartilhado, não navegação). `print:hidden`: é chrome
+ * quando impresso/compartilhado, não navegação). `no-print`: é chrome
  * de navegação, nunca deveria aparecer numa impressão do relatório.
  *
  * Épico 30: barra de ponta a ponta (`inset-x-0`), não mais uma caixa só
  * em torno do logo — o founder viu a caixa isolada e pediu aspecto de
- * menu bar. Superfície sólida (`bg-card` + hairline inferior, mesmo
- * padrão de `Card`: radius.none, borda 1px, nunca sombra) em vez de
+ * menu bar. Superfície sólida (card + hairline inferior, nunca sombra) em vez de
  * transparente, senão o texto da página por trás fica visível ao rolar.
  * `ThemeToggle` migrou para dentro da barra (antes um `fixed` separado em
  * `app/layout.tsx`) — um elemento de chrome só, não dois flutuando em
@@ -41,37 +41,38 @@ export function SiteHeader() {
   const pathname = usePathname();
   const noFunil = FUNIL.some((rota) => pathname.startsWith(rota));
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-card px-4 print:hidden sm:px-6">
+    <header className={`${css.header} no-print`}>
       {noFunil ? (
         // Épico 45 (F4): no funil o logo não é link — um toque errado apagaria as respostas.
-        <span className="flex items-center">
-          <Logo />
+        <span className={css.brand}>
+          <SyntaxisLogo size="sm" />
         </span>
       ) : (
-        <Link href="/" aria-label="Syntaxis — página inicial" className="flex items-center">
-          <Logo />
+        <Link href="/" aria-label="Syntaxis — página inicial" className={css.brand}>
+          <SyntaxisLogo size="sm" />
         </Link>
       )}
-      <div className="flex items-center gap-6">
+      <div className={css.actions}>
         {pathname === '/newsletter' && (
           // Épico 44: na página final o CTA do cabeçalho é a inscrição, não recomeçar o quiz.
-          <SubscribeButton posicao="newsletter-header" size="default" className="h-9 w-fit px-4">
-            <span className="sm:hidden">Assinar</span>
-            <span className="hidden sm:inline">Assinar a newsletter</span>
+          <SubscribeButton posicao="newsletter-header" size="sm" fullWidth={false}>
+            <span className={css.short}>Assinar</span>
+            <span className={css.long}>Assinar a newsletter</span>
           </SubscribeButton>
         )}
         {!noFunil && pathname !== '/newsletter' && (
           <>
-            <nav aria-label="Principal" className="hidden gap-6 text-sm md:flex">
+            <nav aria-label="Principal" className={css.nav}>
               {LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className="text-foreground hover:underline">
+                <Link key={link.href} href={link.href} className={css.link}>
                   {link.rotulo}
                 </Link>
               ))}
             </nav>
-            <Button variant="default" className="h-9 px-4" render={<Link href="/quiz" />}>
+            {/* O Lime do cabeçalho é o do CTA da página (um por bloco): aqui, Forest. */}
+            <LinkButton href="/quiz" variant="forest" size="sm">
               Iniciar avaliação
-            </Button>
+            </LinkButton>
           </>
         )}
         <ThemeToggle />

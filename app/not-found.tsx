@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Eyebrow } from '@/components/ui/eyebrow';
+import { Eyebrow } from '@/components/brand/Eyebrow';
+import { LinkButton } from '@/components/brand/LinkButton';
 
-// Épico 45 (F9): 404 da marca, sem imagem.
+// Épico 45 (F9): 404 da marca, sem imagem nem pattern.
 export const metadata: Metadata = {
   title: 'Página não encontrada — Syntaxis Skill Check',
   robots: { index: false, follow: false },
@@ -11,14 +10,34 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-lg flex-col justify-center gap-4 px-4 pt-14 sm:px-6">
+    <main
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'flex-start',
+        gap: '1rem',
+        minBlockSize: '100dvh',
+        inlineSize: '100%',
+        maxInlineSize: '32rem',
+        marginInline: 'auto',
+        padding: '3.5rem 1.5rem 0',
+      }}
+    >
       <Eyebrow>Erro 404</Eyebrow>
-      <h1 className="font-display text-3xl font-bold text-balance text-foreground">
+      <h1
+        style={{
+          fontSize: '1.875rem',
+          fontWeight: 700,
+          color: 'var(--stx-fg)',
+          textWrap: 'balance',
+        }}
+      >
         Esta página não existe.
       </h1>
-      <Button size="lg" className="w-full sm:w-fit" render={<Link href="/" />}>
+      <LinkButton href="/" variant="forest" size="lg" directional="right">
         Ir para o Skill Check
-      </Button>
+      </LinkButton>
     </main>
   );
 }

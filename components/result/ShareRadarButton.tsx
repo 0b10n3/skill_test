@@ -1,114 +1,51 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
 import {
-  generateGrowthLineLayout,
-  type GrowthLineLayout,
-} from '@/components/patterns/lib/growth-line-layout';
-import { generateMeshLayout, type MeshLayout } from '@/components/patterns/lib/mesh-layout';
+  SYNTAXIS_INK_SCALE,
+  SYNTAXIS_PALETTE,
+  SyntaxisButton,
+  withAlpha,
+} from '@syntaxis/antd-theme';
 import { CATEGORY_LABEL_SHORT, CLASSIFICATION_LABEL } from '@/content/relatorio';
 import { track } from '@/lib/analytics/track';
 import type { DimensaoDiagnostico } from '@/lib/diagnostico';
 import type { Classification } from '@/lib/types';
 
-const CANVAS_SIZE = 600;
-const CENTER = CANVAS_SIZE / 2;
-const RADAR_RADIUS = 160;
-
-// DESIGN.md §6: "Certificado — mesh como moldura + growthLine como marca de
-// dado — o único material onde os padrões geométricos são protagonistas,
-// não fundo". Só esta peça combina os dois: uma exceção documentada, não
-// uma violação de "um pattern por peça" (DESIGN.md §6.5 — growthLine nunca
-// é decorativo, não conta como um segundo pattern disputando a superfície).
-const FRAME_SCALE = 0.42;
-const FRAME_INSET = 24;
+const SIZE = 1080;
+const CENTER_X = SIZE / 2;
+const CENTER_Y = SIZE / 2 + 20;
+const RADIUS = 300;
+const FONT_DISPLAY = '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif';
+const FONT_DATA = '"IBM Plex Mono", monospace';
 
 export interface ShareRadarButtonProps {
   dimensoes: DimensaoDiagnostico[];
   classificacao: Classification;
 }
 
-/** Ponto do polígono do radar na posição `index` de `total`, à distância `fraction` (0–1) do centro. */
 function radarPoint(index: number, total: number, fraction: number) {
   const angle = (Math.PI * 2 * index) / total - Math.PI / 2;
   return {
-    x: CENTER + Math.cos(angle) * RADAR_RADIUS * fraction,
-    y: CENTER + Math.sin(angle) * RADAR_RADIUS * fraction,
+    x: CENTER_X + Math.cos(angle) * RADIUS * fraction,
+    y: CENTER_Y + Math.sin(angle) * RADIUS * fraction,
   };
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = reject;
-    image.src = src;
-  });
-}
-
-/**
- * Um canto da moldura em malha, espelhado conforme o canto do card. A
- * mesma string de path (`layout.d`) que alimenta `PatternMesh.tsx` em SVG
- * vira um `Path2D` aqui — uma só geometria pura, dois consumidores
- * (DESIGN.md §6.2).
- */
-function drawMeshCorner(
-  ctx: CanvasRenderingContext2D,
-  layout: MeshLayout,
-  corner: 'tl' | 'tr' | 'bl' | 'br',
-  color: string,
-) {
-  ctx.save();
-  const flipX = corner === 'tr' || corner === 'br' ? -1 : 1;
-  const flipY = corner === 'bl' || corner === 'br' ? -1 : 1;
-  const originX = corner === 'tr' || corner === 'br' ? CANVAS_SIZE - FRAME_INSET : FRAME_INSET;
-  const originY = corner === 'bl' || corner === 'br' ? CANVAS_SIZE - FRAME_INSET : FRAME_INSET;
-
-  ctx.translate(originX, originY);
-  ctx.scale(flipX * FRAME_SCALE, flipY * FRAME_SCALE);
-
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.5 / FRAME_SCALE;
-  ctx.stroke(new Path2D(layout.d));
-  ctx.restore();
-}
-
-/** Linha de conquista — protagonista, nunca decorativa (DESIGN.md §5.4). */
-function drawGrowthLine(
-  ctx: CanvasRenderingContext2D,
-  layout: GrowthLineLayout,
-  originX: number,
-  originY: number,
-  scale: number,
-  color: string,
-) {
-  const points = layout.points.split(' ').map((pair) => {
-    const [x, y] = pair.split(',').map(Number);
-    return { x: originX + x * scale, y: originY - y * scale };
-  });
-
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
+function polygon(ctx: CanvasRenderingContext2D, total: number, fraction: (i: number) => number) {
   ctx.beginPath();
-  points.forEach((point, index) => {
-    if (index === 0) ctx.moveTo(point.x, point.y);
-    else ctx.lineTo(point.x, point.y);
-  });
-  ctx.stroke();
-  ctx.restore();
+  for (let i = 0; i < total; i++) {
+    const p = radarPoint(i, total, fraction(i));
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  }
+  ctx.closePath();
 }
 
 /**
- * Gera o card compartilhável — o "mini-certificado" (S7, DESIGN.md §6):
- * textura de fundo do Épico 16, moldura nó-e-galho + linha de conquista
- * como protagonistas, radar e classificação. Client-side via Canvas 2D
- * para download. Assinatura só recebe dimensoes/classificacao — nenhum
- * dado de contato do lead entra na função por construção (ver
- * __tests__/share-radar-button.test.tsx).
+ * Card compartilhável (S7): superfície Ink fixa, radar e classificação — sem pattern nesta
+ * versão (pedido do founder, 10/12/2026). A assinatura só recebe dimensoes/classificacao — nenhum dado de
+ * contato do lead entra por construção (__tests__/share-radar-button.test.tsx).
  */
 async function drawShareCard(
   canvas: HTMLCanvasElement,
@@ -117,84 +54,58 @@ async function drawShareCard(
 ) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  canvas.width = SIZE;
+  canvas.height = SIZE;
 
-  canvas.width = CANVAS_SIZE;
-  canvas.height = CANVAS_SIZE;
+  // Canvas não espera @font-face: sem isso a primeira geração sai em fonte de sistema.
+  await Promise.all([
+    document.fonts.load(`700 48px ${FONT_DISPLAY}`),
+    document.fonts.load(`500 22px ${FONT_DATA}`),
+  ]).catch(() => undefined);
 
-  const isDark = document.documentElement.classList.contains('dark');
-  const styles = getComputedStyle(document.documentElement);
-  const textHigh = styles.getPropertyValue('--foreground').trim();
-  const textMedium = styles.getPropertyValue('--muted-foreground').trim();
-  const grove = styles.getPropertyValue('--color-semantic-progress-bar').trim();
-  const meshColor = styles.getPropertyValue('--pattern-mesh-color').trim();
-  const growthLineColor = styles.getPropertyValue('--pattern-growth-line-color').trim();
+  const { neutral, lime } = SYNTAXIS_PALETTE;
+  ctx.fillStyle = neutral.ink;
+  ctx.fillRect(0, 0, SIZE, SIZE);
 
-  // Fundo: textura do Épico 16 (radar-card-textura), variante por tema.
-  const backgroundSrc = `/img/radar-card-textura/${isDark ? 'dark' : 'light'}-1080.png`;
-  const background = await loadImage(backgroundSrc);
-  ctx.drawImage(background, 0, 0, CANVAS_SIZE, CANVAS_SIZE);
-
-  // Moldura em malha — mesma geometria determinística dos padrões do
-  // Épico 15/31, nos 4 cantos.
-  const cornerLayout = generateMeshLayout('sparse', 'corner');
-  for (const corner of ['tl', 'tr', 'bl', 'br'] as const) {
-    drawMeshCorner(ctx, cornerLayout, corner, meshColor);
-  }
-
-  // Grade do radar (3 anéis de referência)
-  ctx.strokeStyle = textMedium;
-  ctx.globalAlpha = 0.4;
-  ctx.lineWidth = 1;
-  for (const fraction of [0.33, 0.67, 1]) {
-    ctx.beginPath();
-    dimensoes.forEach((_, index) => {
-      const point = radarPoint(index, dimensoes.length, fraction);
-      if (index === 0) ctx.moveTo(point.x, point.y);
-      else ctx.lineTo(point.x, point.y);
-    });
-    ctx.closePath();
+  // Anéis de referência
+  ctx.strokeStyle = SYNTAXIS_INK_SCALE[700];
+  ctx.lineWidth = 2;
+  for (const f of [1 / 3, 2 / 3, 1]) {
+    polygon(ctx, dimensoes.length, () => f);
     ctx.stroke();
   }
-  ctx.globalAlpha = 1;
 
-  // Área "Seu perfil" — Grove fixo, mesmo token do RadarSection (S2).
-  ctx.beginPath();
-  dimensoes.forEach((dimensao, index) => {
-    const point = radarPoint(index, dimensoes.length, dimensao.score);
-    if (index === 0) ctx.moveTo(point.x, point.y);
-    else ctx.lineTo(point.x, point.y);
-  });
-  ctx.closePath();
-  ctx.fillStyle = `${grove}59`; // ~35% de opacidade
+  // "Seu perfil" — Lime no escuro, como o radar do relatório.
+  polygon(ctx, dimensoes.length, (i) => dimensoes[i].score);
+  ctx.fillStyle = withAlpha(lime[500], 0.22);
   ctx.fill();
-  ctx.strokeStyle = grove;
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = lime[500];
+  ctx.lineWidth = 4;
+  ctx.lineJoin = 'round';
   ctx.stroke();
 
-  // Rótulos das dimensões
-  ctx.fillStyle = textMedium;
-  ctx.font = '13px "IBM Plex Mono", monospace';
+  ctx.fillStyle = SYNTAXIS_INK_SCALE[300];
+  ctx.font = `500 22px ${FONT_DATA}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  dimensoes.forEach((dimensao, index) => {
-    const point = radarPoint(index, dimensoes.length, 1.22);
-    ctx.fillText(CATEGORY_LABEL_SHORT[dimensao.category], point.x, point.y);
+  dimensoes.forEach((d, i) => {
+    const p = radarPoint(i, dimensoes.length, 1.2);
+    ctx.fillText(CATEGORY_LABEL_SHORT[d.category].toUpperCase(), p.x, p.y);
   });
 
-  // Linha de conquista — protagonista, entre o radar e a classificação.
-  const growthLineLayout = generateGrowthLineLayout(3);
-  drawGrowthLine(ctx, growthLineLayout, CANVAS_SIZE - 190, CANVAS_SIZE - 96, 1.4, growthLineColor);
-
   // Wordmark + classificação — sem nenhum dado de contato do lead.
-  ctx.fillStyle = textHigh;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.font = 'bold 26px "Montserrat", Arial, sans-serif';
-  ctx.fillText('Syntaxis', 32, 52);
+  ctx.fillStyle = neutral.chalk;
+  ctx.font = `700 48px ${FONT_DISPLAY}`;
+  ctx.fillText('Syntaxis', 72, 120);
+  ctx.fillStyle = SYNTAXIS_PALETTE.grove[100];
+  ctx.font = `500 22px ${FONT_DATA}`;
+  ctx.fillText('SKILL CHECK', 72, 160);
 
-  ctx.fillStyle = grove;
-  ctx.font = 'bold 20px "Source Sans 3", sans-serif';
-  ctx.fillText(`Classificação: ${CLASSIFICATION_LABEL[classificacao]}`, 32, CANVAS_SIZE - 32);
+  ctx.fillStyle = neutral.chalk;
+  ctx.font = `600 36px ${FONT_DISPLAY}`;
+  ctx.fillText(`Classificação: ${CLASSIFICATION_LABEL[classificacao]}`, 72, SIZE - 80);
 }
 
 export function ShareRadarButton({ dimensoes, classificacao }: ShareRadarButtonProps) {
@@ -217,16 +128,15 @@ export function ShareRadarButton({ dimensoes, classificacao }: ShareRadarButtonP
       link.click();
       URL.revokeObjectURL(url);
       setStatus('pronto');
-      // radar_shared (epico-21): dispara só quando o download de fato
-      // conclui (não no clique do botão) — é o sinal real de uso.
+      // radar_shared (epico-21): só quando o download de fato conclui — o sinal real de uso.
       track('radar_shared', { classificacao });
       setTimeout(() => setStatus('idle'), 2000);
     }, 'image/png');
   }
 
   return (
-    <Button variant="outline" onClick={handleShare} disabled={status === 'gerando'}>
+    <SyntaxisButton variant="outline" onClick={handleShare} loading={status === 'gerando'}>
       {status === 'pronto' ? 'Imagem baixada!' : 'Compartilhar meu radar'}
-    </Button>
+    </SyntaxisButton>
   );
 }

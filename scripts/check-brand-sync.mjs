@@ -13,7 +13,7 @@
 // nunca poderia ter seria um falso positivo, não um gate. Em dev local,
 // onde os dois repositórios normalmente convivem como irmãos dentro de
 // Syntaxis/, a comparação real acontece.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -65,6 +65,41 @@ for (const { local, canonical } of PAIRS) {
   } else {
     console.log(
       `✓ ${path.relative(rootDir, local)} idêntico a brand/${path.relative(monorepoBrandDir, canonical)}.`,
+    );
+  }
+}
+
+// Épico 48: o pacote do design system vendorizado (vendor/syntaxis-theme) é cópia de
+// brand/sistema/packages/syntaxis-theme/dist (gerado por `npm run pack:theme` em brand/sistema),
+// sem o tsconfig.json do dist, que só serve ao typecheck isolado de lá.
+const vendorDir = path.join(rootDir, 'vendor/syntaxis-theme');
+const distDir = path.join(monorepoBrandDir, 'sistema/packages/syntaxis-theme/dist');
+const listFiles = (dir) =>
+  readdirSync(dir, { recursive: true })
+    .map(String)
+    .filter((file) => statSync(path.join(dir, file)).isFile() && file !== 'tsconfig.json')
+    .sort();
+
+if (!existsSync(distDir)) {
+  hasError = true;
+  console.error(`✗ ${distDir} não existe — rode \`npm run pack:theme\` em brand/sistema.`);
+} else {
+  const dist = listFiles(distDir);
+  const vendor = listFiles(vendorDir);
+  const divergent = [...new Set([...dist, ...vendor])].filter(
+    (file) =>
+      !dist.includes(file) ||
+      !vendor.includes(file) ||
+      !readFileSync(path.join(distDir, file)).equals(readFileSync(path.join(vendorDir, file))),
+  );
+  if (divergent.length > 0) {
+    hasError = true;
+    console.error(
+      `✗ vendor/syntaxis-theme diverge de brand/sistema/packages/syntaxis-theme/dist em ${divergent.length} arquivo(s): ${divergent.slice(0, 5).join(', ')}${divergent.length > 5 ? '…' : ''}`,
+    );
+  } else {
+    console.log(
+      `✓ vendor/syntaxis-theme idêntico ao dist de brand/sistema (${dist.length} arquivos).`,
     );
   }
 }

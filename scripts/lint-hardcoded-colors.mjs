@@ -55,16 +55,22 @@ const RETIRED_BRAND_COLOR_PATTERN =
 const EXCEPTIONS = [];
 
 function listSourceFiles() {
-  const output = execSync(`git ls-files -- ${SCAN_DIRS.map((d) => `'${d}'`).join(' ')}`, {
-    cwd: rootDir,
-    encoding: 'utf-8',
-  });
-  return output
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .filter((file) => /\.tsx?$/.test(file))
-    .filter((file) => !EXCEPTIONS.some((exception) => file === exception.path));
+  const output = execSync(
+    `git ls-files --cached --others --exclude-standard -- ${SCAN_DIRS.map((d) => `'${d}'`).join(' ')}`,
+    {
+      cwd: rootDir,
+      encoding: 'utf-8',
+    },
+  );
+  return (
+    output
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      // Épico 48: CSS Modules também — o globals.css só declara @font-face e utilitários.
+      .filter((file) => /\.(tsx?|module\.css)$/.test(file))
+      .filter((file) => !EXCEPTIONS.some((exception) => file === exception.path))
+  );
 }
 
 function findHardcodedColors(filePath) {

@@ -1,0 +1,9 @@
+/* Auto-hospedagem do trio tipográfico de tela (Jakarta + Inter + Plex Mono).
+   Separado de global.css: apps Next.js carregam as fontes via next/font e não importam este arquivo. */
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource/ibm-plex-mono/700.css';
+

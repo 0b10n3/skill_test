@@ -1,3 +1,5 @@
+'use client';
+
 import {
   BrainCircuit,
   Database,
@@ -6,12 +8,13 @@ import {
   Sigma,
   type LucideIcon,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Eyebrow } from '@/components/ui/eyebrow';
-import { Progress } from '@/components/ui/progress';
+import { SyntaxisTag, type SyntaxisTagTone } from '@syntaxis/antd-theme';
+import { BrandPattern } from '@/components/brand/BrandPattern';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 import { CATEGORY_LABEL, SCORE_CARD_COPY } from '@/content/relatorio';
 import type { DimensaoDiagnostico, DimensionEtiqueta } from '@/lib/diagnostico';
 import type { KnowledgeCategory } from '@/lib/types';
+import css from './result.module.css';
 
 // Ícone Lucide para as 5 dimensões — tratamento uniforme (Épico 34). Só 3
 // das 5 tinham ilustração gerada aprovada (Épico 16); as outras 2
@@ -36,15 +39,12 @@ const ETIQUETA_LABEL: Record<DimensionEtiqueta, string> = {
   atencao: 'Ponto de atenção',
 };
 
-// forte → secondary (família Grove/ação, DESIGN.md §4.1); neutro → outline
-// (neutro, sem cor de marca); atencao → attention (Lime-700/300 como
-// texto de alerta construtivo — nunca destructive: um resultado baixo é
-// mapa de desenvolvimento, não erro de sistema, ver DESIGN.md §18 "boas
-// práticas aplicadas").
-const ETIQUETA_BADGE_VARIANT: Record<DimensionEtiqueta, 'secondary' | 'outline' | 'attention'> = {
-  forte: 'secondary',
-  neutro: 'outline',
-  atencao: 'attention',
+// forte → grove (ação); neutro → neutral; atencao → warning — nunca error: um resultado baixo é
+// mapa de desenvolvimento, não erro de sistema (DESIGN.md §18). Sem Lime: não é conquista.
+const ETIQUETA_TONE: Record<DimensionEtiqueta, SyntaxisTagTone> = {
+  forte: 'grove',
+  neutro: 'neutral',
+  atencao: 'warning',
 };
 
 interface DimensionScoreCardsProps {
@@ -53,44 +53,64 @@ interface DimensionScoreCardsProps {
 
 export function DimensionScoreCards({ dimensoes }: DimensionScoreCardsProps) {
   return (
-    <section aria-labelledby="score-cards-heading" className="flex w-full flex-col gap-3">
-      <div className="flex flex-col gap-1">
+    <section aria-labelledby="score-cards-heading" className={css.block}>
+      <div>
         <Eyebrow>Por dimensão</Eyebrow>
-        <h2 id="score-cards-heading" className="font-display text-lg text-foreground">
+        <h2 id="score-cards-heading" className={css.h2}>
           Desempenho por dimensão
         </h2>
       </div>
-      {/* Épico 43: até lg, uma lista única com hairline entre as linhas (cinco cartões
-          empilhados ocupavam ~700 px no celular); a partir de lg, cinco colunas. */}
-      <ul className="grid grid-cols-1 divide-y divide-border border border-border bg-card lg:grid-cols-5 lg:gap-3 lg:divide-y-0 lg:border-0 lg:bg-transparent">
+      {/* Patterns v2 (lab L4): o #02 Sinal como imagem de dado — uma faixa por dimensão, na ordem
+          da legenda; a parte que virou grade é a nota. Os números estão na legenda e no texto
+          alternativo. */}
+      <div className={css.sinalResult}>
+        <ul className={css.sinalLegend} aria-hidden>
+          {dimensoes.map((d) => (
+            <li key={d.category}>
+              <span>{CATEGORY_LABEL[d.category]}</span>
+              <span className={css.sinalScore}>
+                {d.acertos}/{d.total}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <BrandPattern
+          kind="sinal"
+          heightPx={240}
+          cell={12}
+          seed={11}
+          bands={dimensoes.map((d) => d.score)}
+          label={`Suas respostas organizadas por dimensão: ${dimensoes
+            .map((d) => `${CATEGORY_LABEL[d.category]} ${d.acertos} de ${d.total}`)
+            .join('; ')}.`}
+        />
+      </div>
+      {/* Épico 43: até lg, uma lista única com hairline entre as linhas; a partir de lg, cinco colunas. */}
+      <ul className={css.dimList}>
         {dimensoes.map((dimensao) => {
           const Icon = CATEGORY_ICON[dimensao.category];
+          const label = CATEGORY_LABEL[dimensao.category];
           return (
-            <li
-              key={dimensao.category}
-              className="flex flex-col gap-2 p-4 lg:border lg:border-border lg:bg-card"
-            >
-              <div className="flex items-center gap-2">
-                <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-                <h3 className="font-display text-sm text-foreground">
-                  {CATEGORY_LABEL[dimensao.category]}
-                </h3>
+            <li key={dimensao.category} className={css.dimItem}>
+              <div className={css.dimHead}>
+                <Icon aria-hidden size={16} />
+                <h3 className={css.h3}>{label}</h3>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-data-xl text-foreground">
+              <div className={css.dimRow}>
+                <span className={css.dimScore}>
                   {dimensao.acertos}/{dimensao.total}
                 </span>
-                <Badge variant={ETIQUETA_BADGE_VARIANT[dimensao.etiqueta]}>
+                <SyntaxisTag tone={ETIQUETA_TONE[dimensao.etiqueta]} shape="compact">
                   {ETIQUETA_LABEL[dimensao.etiqueta]}
-                </Badge>
+                </SyntaxisTag>
               </div>
-              <Progress
-                value={dimensao.score * 100}
-                aria-label={`Progresso em ${CATEGORY_LABEL[dimensao.category]}`}
+              <progress
+                className="stx-progress"
+                max={100}
+                value={Math.round(dimensao.score * 100)}
+                aria-label={`Progresso em ${label}`}
               />
-              <p className="text-sm text-muted-foreground">
-                {SCORE_CARD_COPY[dimensao.category][dimensao.etiqueta]}
-              </p>
+              <p className={css.muted}>{SCORE_CARD_COPY[dimensao.category][dimensao.etiqueta]}</p>
             </li>
           );
         })}

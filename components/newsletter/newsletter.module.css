@@ -1,0 +1,165 @@
+/* Página final /newsletter (Épico 44). Seções e FAQ reaproveitam landing.module.css. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  inline-size: 100%;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: 4.5rem 1.5rem 3.5rem;
+}
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.context {
+  margin: 0;
+  font-family: var(--stx-font-data);
+  font-size: 0.875rem;
+  color: var(--stx-muted-fg);
+}
+.eyebrowWide {
+  display: none;
+}
+.h1 {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--stx-fg);
+  text-wrap: balance;
+}
+.apoio {
+  max-inline-size: 36rem;
+  margin: 0;
+  color: var(--stx-fg);
+  text-wrap: pretty;
+}
+.cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.link {
+  color: var(--app-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.narrow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+.narrow > p {
+  margin: 0;
+  color: var(--stx-fg);
+  text-wrap: pretty;
+}
+.muted {
+  background: var(--stx-muted);
+}
+.itens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--stx-border);
+}
+.item h3 {
+  font-size: 1.125rem;
+  color: var(--stx-fg);
+}
+.item p {
+  margin: 0;
+  color: var(--stx-muted-fg);
+  text-wrap: pretty;
+}
+.ps {
+  margin: 0;
+  color: color-mix(in oklab, var(--stx-neutral-chalk) 80%, transparent);
+}
+.ps a {
+  color: var(--stx-neutral-chalk);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal {
+  margin: 0;
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--stx-neutral-chalk) 70%, transparent);
+}
+
+/* PostList */
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.posts h2 {
+  font-size: 1.125rem;
+  color: var(--stx-fg);
+}
+.postList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--stx-border);
+}
+.postList li + li {
+  border-block-start: 1px solid var(--stx-border);
+}
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 1rem;
+  text-decoration: none;
+}
+.postTitle {
+  font-family: var(--stx-font-display);
+  font-weight: 600;
+  color: var(--stx-fg);
+}
+.post:hover .postTitle {
+  text-decoration: underline;
+}
+.postSub {
+  font-size: 0.875rem;
+  color: var(--stx-muted-fg);
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding: 7rem 2.5rem 3.5rem;
+  }
+  .eyebrowWide {
+    display: block;
+  }
+  .h1 {
+    font-size: 3rem;
+  }
+  .apoio,
+  .narrow > p {
+    font-size: 1.125rem;
+  }
+  .itens {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 4rem;
+    padding-block-end: 5rem;
+  }
+}

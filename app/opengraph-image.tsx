@@ -8,28 +8,14 @@ export const alt = 'Syntaxis Skill Check — Descubra seu nível técnico em fin
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/**
- * Fundo do OG card (Épico 16/17): asset gerado do lote inicial, já no
- * tamanho exato do OG (1200×630) — ver assets/prompts/og-social-background.md.
- * Satori (next/og) não lê arquivo do disco por URL relativa, só data URI
- * ou buffer — lido direto do filesystem (runtime nodejs) e embutido.
- */
-function loadOgBackground(): string {
-  const filePath = path.join(process.cwd(), 'public/img/og-social-background/1200.png');
-  const buffer = readFileSync(filePath);
-  return `data:image/png;base64,${buffer.toString('base64')}`;
-}
+const { color } = tokens;
 
-/** TTF do repo (public/fonts, Épico 39): o Satori não lê woff2, e o build não busca mais no Google. */
+/** woff do repo (public/fonts): o Satori não lê woff2, e o build não busca fonte na rede. */
 function loadFont(file: string): Buffer {
   return readFileSync(path.join(process.cwd(), 'public/fonts', file));
 }
 
 export default function OpengraphImage() {
-  const montserratBold = loadFont('montserrat-700.ttf');
-  const sourceSans3Regular = loadFont('source-sans-3-400.ttf');
-  const backgroundDataUri = loadOgBackground();
-
   return new ImageResponse(
     <div
       style={{
@@ -41,19 +27,17 @@ export default function OpengraphImage() {
         alignItems: 'flex-start',
         gap: 24,
         padding: 96,
-        backgroundColor: tokens.color.neutral.ink.$value,
-        backgroundImage: `url(${backgroundDataUri})`,
-        backgroundSize: '100% 100%',
+        backgroundColor: color.neutral.ink.$value,
       }}
     >
       <div
         style={{
           display: 'flex',
-          fontFamily: 'Source Sans 3',
-          fontSize: 28,
+          fontFamily: 'Inter',
+          fontSize: 26,
           letterSpacing: 4,
           textTransform: 'uppercase',
-          color: tokens.color.grove[500].$value,
+          color: color.grove['100'].$value,
         }}
       >
         Syntaxis Skill Check
@@ -61,11 +45,12 @@ export default function OpengraphImage() {
       <div
         style={{
           display: 'flex',
-          fontFamily: 'Montserrat',
+          fontFamily: 'Plus Jakarta Sans',
           fontWeight: 700,
           fontSize: 64,
-          lineHeight: 1.15,
-          color: tokens.color.neutral.chalk.$value,
+          lineHeight: 1.1,
+          letterSpacing: '-0.02em',
+          color: color.neutral.chalk.$value,
           maxWidth: 900,
         }}
       >
@@ -74,9 +59,9 @@ export default function OpengraphImage() {
       <div
         style={{
           display: 'flex',
-          fontFamily: 'Source Sans 3',
-          fontSize: 30,
-          color: tokens.color.neutral.mint.$value,
+          fontFamily: 'Inter',
+          fontSize: 28,
+          color: color.neutral.mint.$value,
         }}
       >
         10–15 min · 15 perguntas · múltipla escolha
@@ -85,8 +70,13 @@ export default function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: 'Montserrat', data: montserratBold, weight: 700, style: 'normal' },
-        { name: 'Source Sans 3', data: sourceSans3Regular, weight: 400, style: 'normal' },
+        {
+          name: 'Plus Jakarta Sans',
+          data: loadFont('plus-jakarta-sans-700.woff'),
+          weight: 700,
+          style: 'normal',
+        },
+        { name: 'Inter', data: loadFont('inter-400.woff'), weight: 400, style: 'normal' },
       ],
     },
   );

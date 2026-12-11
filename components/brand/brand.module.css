@@ -1,0 +1,15 @@
+/* Eyebrow (DESIGN.md v5.0 §4.1/§4.4.1): Plex Mono caixa alta; grove.700 no claro, grove.100 no
+   escuro e sobre banda (via --stx-eyebrow-color). Nunca Lime. */
+.eyebrow {
+  margin: 0;
+  font-family: var(--stx-font-data);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--stx-eyebrow-color);
+}
+.eyebrowOnDark {
+  color: var(--stx-grove-100);
+}

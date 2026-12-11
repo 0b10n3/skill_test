@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { fetchRestOfSession } from './actions';
 import { ProgressBar } from '@/components/quiz/ProgressBar';
 import { QuestionCard } from '@/components/quiz/QuestionCard';
-import { Eyebrow } from '@/components/ui/eyebrow';
+import { Eyebrow } from '@/components/brand/Eyebrow';
+import css from '@/components/quiz/quiz.module.css';
 import { CATEGORY_LABEL } from '@/content/relatorio';
 import { track } from '@/lib/analytics/track';
 import { useQuizAnswers } from '@/lib/quiz-context';
@@ -61,8 +62,8 @@ export function QuizFlow({ seniorityQuestion }: QuizFlowProps) {
 
   if (isLoadingRest) {
     return (
-      <main className="flex h-dvh flex-col items-center justify-center gap-4 px-6 pt-14">
-        <p className="font-mono text-sm text-muted-foreground" role="status" aria-live="polite">
+      <main className={`${css.main} ${css.loading}`}>
+        <p className={css.status} role="status" aria-live="polite">
           Preparando suas próximas perguntas…
         </p>
       </main>
@@ -74,10 +75,10 @@ export function QuizFlow({ seniorityQuestion }: QuizFlowProps) {
   const isSeniorityStep = currentQuestion.type === 'seniority';
 
   return (
-    // Três faixas abaixo do cabeçalho fixo (pt-14): topo, pergunta (rola só ela) e botão.
-    <main className="flex h-dvh flex-col pt-14">
-      <div className="px-4 pt-4 sm:px-6">
-        <div className="mx-auto flex w-full max-w-lg flex-col gap-2">
+    // Três faixas abaixo do cabeçalho fixo: topo, pergunta (rola só ela) e botão.
+    <main className={css.main}>
+      <div className={css.top}>
+        <div className={css.column}>
           <Eyebrow data-testid="quiz-eyebrow">
             {isSeniorityStep
               ? 'Antes de começar'

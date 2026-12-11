@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/content/author', () => ({ author: null }));
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
 
 describe('landing — quem escreve (Épico 46)', () => {
   it('sem dados do autor, a seção não existe', async () => {

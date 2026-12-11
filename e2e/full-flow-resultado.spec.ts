@@ -88,7 +88,7 @@ async function expectAllReportSectionsInOrder(page: Page) {
   await expect(page.getByText(/Onde investir primeiro/)).toBeVisible();
 
   const headings = await page
-    .locator('h1, h2, [data-slot="card-title"], [data-slot="accordion-trigger"]')
+    .locator('h1, h2, h3, [data-slot="card-title"], [data-slot="accordion-trigger"]')
     .allTextContents();
 
   // Ordem do Épico 43: veredito e radar, prioridades e ponte, depois o detalhe.

@@ -1,0 +1,26 @@
+{
+  "name": "@syntaxis/antd-theme",
+  "version": "4.0.0",
+  "description": "Syntaxis Design System (Ant Design v6): tema, componentes, controles financeiros DU 252 e os patterns #04 Arranjo e #02 Do sinal ao sistema.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/theme/global.css",
+    "./fonts.css": "./src/theme/fonts.css",
+    "./tokens.json": "./src/tokens/syntaxis.tokens.json",
+    "./patterns": "./src/components/patternGeometry.ts"
+  },
+  "peerDependencies": {
+    "antd": "^6.7.0",
+    "lucide-react": "^1.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "antd-style": "^4.1.0",
+    "echarts": "^6.1.0"
+  }
+}

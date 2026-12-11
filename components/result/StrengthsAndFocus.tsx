@@ -1,8 +1,11 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Eyebrow } from '@/components/ui/eyebrow';
+'use client';
+
+import { BentoCard } from '@syntaxis/antd-theme';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 import { ATENCAO_VAZIO, CATEGORY_LABEL, FORTES_VAZIO, POR_QUE_IMPORTA } from '@/content/relatorio';
 import type { Diagnostico, DimensionEtiqueta } from '@/lib/diagnostico';
 import type { KnowledgeCategory, SeniorityLevel } from '@/lib/types';
+import css from './result.module.css';
 
 interface StrengthsAndFocusProps {
   diagnostico: Diagnostico;
@@ -34,14 +37,14 @@ function ListaDimensoes({
   vazio: string;
 }) {
   if (categorias.length === 0) {
-    return <p className="text-sm text-muted-foreground">{vazio}</p>;
+    return <p className={css.muted}>{vazio}</p>;
   }
   return (
     <>
       {categorias.map((category) => (
-        <div key={category} className="flex flex-col gap-1">
-          <p className="text-sm font-medium text-foreground">{CATEGORY_LABEL[category]}</p>
-          <p className="text-sm text-muted-foreground">{POR_QUE_IMPORTA[category][seniority]}</p>
+        <div key={category}>
+          <p className={`${css.text} ${css.strong}`}>{CATEGORY_LABEL[category]}</p>
+          <p className={css.muted}>{POR_QUE_IMPORTA[category][seniority]}</p>
         </div>
       ))}
     </>
@@ -53,45 +56,31 @@ export function StrengthsAndFocus({ diagnostico, seniority }: StrengthsAndFocusP
   const atencao = comEtiqueta(diagnostico, diagnostico.atencao, 'atencao');
 
   return (
-    <section aria-labelledby="strengths-focus-heading" className="flex w-full flex-col gap-3">
-      <h2 id="strengths-focus-heading" className="sr-only">
+    <section aria-labelledby="strengths-focus-heading" className={css.block}>
+      <h2 id="strengths-focus-heading" className="visually-hidden">
         Pontos fortes e pontos de atenção
       </h2>
       <Eyebrow>Fortes e atenção</Eyebrow>
 
-      <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-display text-base text-foreground">
-              O que te destaca
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <ListaDimensoes categorias={fortes} seniority={seniority} vazio={FORTES_VAZIO} />
-          </CardContent>
-        </Card>
+      <div className={css.grid2}>
+        <BentoCard title="O que te destaca" elevation="none">
+          <ListaDimensoes categorias={fortes} seniority={seniority} vazio={FORTES_VAZIO} />
+        </BentoCard>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-display text-base text-foreground">
-              O que pode te travar
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <ListaDimensoes categorias={atencao} seniority={seniority} vazio={ATENCAO_VAZIO} />
+        <BentoCard title="O que pode te travar" elevation="none">
+          <ListaDimensoes categorias={atencao} seniority={seniority} vazio={ATENCAO_VAZIO} />
 
-            {diagnostico.topicosParaRevisar.length > 0 && (
-              <div className="flex flex-col gap-2 border-t border-border pt-3">
-                <p className="text-sm font-medium text-muted-foreground">Vale revisitar</p>
-                <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm text-foreground">
-                  {diagnostico.topicosParaRevisar.map((topico) => (
-                    <li key={topico}>{topico}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+          {diagnostico.topicosParaRevisar.length > 0 && (
+            <div className={css.divider}>
+              <p className={css.label}>Vale revisitar</p>
+              <ul className={css.list}>
+                {diagnostico.topicosParaRevisar.map((topico) => (
+                  <li key={topico}>{topico}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </BentoCard>
       </div>
     </section>
   );

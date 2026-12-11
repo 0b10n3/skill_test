@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 import { SiteFooter } from '@/components/site-footer';
+import css from './privacidade.module.css';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidade — Syntaxis Skill Check',
@@ -19,52 +21,48 @@ export const metadata: Metadata = {
 export default function PrivacidadePage() {
   return (
     <>
-      <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-6 pt-20 pb-14 sm:px-10 sm:pt-24">
-        <div className="flex flex-col gap-2">
-          <p className="text-eyebrow text-grove-700 dark:text-lime-300">Política de privacidade</p>
-          <h1 className="font-display text-3xl text-foreground">
-            Como tratamos os seus dados no Syntaxis Skill Check
-          </h1>
+      <main className={css.main}>
+        <div>
+          <Eyebrow>Política de privacidade</Eyebrow>
+          <h1 className={css.h1}>Como tratamos os seus dados no Syntaxis Skill Check</h1>
         </div>
 
-        <div className="flex flex-col gap-4 text-sm text-foreground">
+        <div className={css.body}>
           <p>
             Esta página descreve o que o Syntaxis Skill Check coleta durante a avaliação (
-            <code className="font-data">/</code>, <code className="font-data">/quiz</code>,{' '}
-            <code className="font-data">/lead</code>, <code className="font-data">/resultado</code>{' '}
-            e <code className="font-data">/newsletter</code>) e como o seu consentimento controla
-            essa coleta.
+            <code className={css.code}>/</code>, <code className={css.code}>/quiz</code>,{' '}
+            <code className={css.code}>/lead</code>, <code className={css.code}>/resultado</code> e{' '}
+            <code className={css.code}>/newsletter</code>) e como o seu consentimento controla essa
+            coleta.
           </p>
 
-          <div className="flex flex-col gap-1.5">
-            <h2 className="font-display text-lg text-foreground">
-              O que coletamos, e só depois do seu aceite
-            </h2>
-            <p className="text-muted-foreground">
+          <div className={css.sec}>
+            <h2 className={css.h2}>O que coletamos, e só depois do seu aceite</h2>
+            <p className={css.muted}>
               Antes de você aceitar o banner de cookies, nenhuma requisição sai para Google
               Analytics ou Meta (Facebook) — os scripts dessas duas ferramentas só carregam depois
               do aceite explícito. Uma vez aceito, usamos:
             </p>
-            <ul className="list-disc pl-5 text-muted-foreground">
+            <ul className={css.list}>
               <li>
-                <strong className="text-foreground">Google Analytics 4</strong> — páginas visitadas
-                e eventos de uso do diagnóstico (início do quiz, pergunta respondida, conclusão,
-                envio de lead, visualização do resultado). Os parâmetros desses eventos nunca
-                incluem seu nome, e-mail ou telefone.
+                <strong className={css.fg}>Google Analytics 4</strong> — páginas visitadas e eventos
+                de uso do diagnóstico (início do quiz, pergunta respondida, conclusão, envio de
+                lead, visualização do resultado). Os parâmetros desses eventos nunca incluem seu
+                nome, e-mail ou telefone.
               </li>
               <li>
-                <strong className="text-foreground">Meta Pixel</strong> — os mesmos eventos de
-                funil, para medir a eficácia de campanhas de anúncio. Mesma regra: nenhum parâmetro
-                de evento carrega dado pessoal identificável.
+                <strong className={css.fg}>Meta Pixel</strong> — os mesmos eventos de funil, para
+                medir a eficácia de campanhas de anúncio. Mesma regra: nenhum parâmetro de evento
+                carrega dado pessoal identificável.
               </li>
             </ul>
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <h2 className="font-display text-lg text-foreground">
-              Nome e e-mail (formulário de <code className="font-data">/lead</code>)
+          <div className={css.sec}>
+            <h2 className={css.h2}>
+              Nome e e-mail (formulário de <code className={css.code}>/lead</code>)
             </h2>
-            <p className="text-muted-foreground">
+            <p className={css.muted}>
               Se você preenche o formulário para ver seu resultado, seu nome e e-mail são
               processados pelo nosso provedor de e-mail transacional (MailerLite) para gerar o seu
               relatório e, caso você opte por isso explicitamente no formulário, para receber
@@ -73,11 +71,9 @@ export default function PrivacidadePage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <h2 className="font-display text-lg text-foreground">
-              Seu controle sobre o consentimento
-            </h2>
-            <p className="text-muted-foreground">
+          <div className={css.sec}>
+            <h2 className={css.h2}>Seu controle sobre o consentimento</h2>
+            <p className={css.muted}>
               A escolha feita no banner fica salva no seu navegador (armazenamento local) e vale até
               você limpar os dados do site ou trocar de dispositivo. Recusar não impede o uso do
               diagnóstico — apenas desativa a medição de analytics/anúncios. Para mudar a escolha a
@@ -85,9 +81,9 @@ export default function PrivacidadePage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-1.5">
-            <h2 className="font-display text-lg text-foreground">Contato</h2>
-            <p className="text-muted-foreground">
+          <div className={css.sec}>
+            <h2 className={css.h2}>Contato</h2>
+            <p className={css.muted}>
               Canal de contato para questões de privacidade e exercício de direitos sob a LGPD: a
               definir pelo founder antes do lançamento em produção (ver GOLIVE.md).
             </p>

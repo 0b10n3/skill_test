@@ -103,7 +103,7 @@ test.describe('/quiz — chassi (Épico 45)', () => {
       await page.evaluate(
         ({ question, options }) => {
           document.querySelector('[data-slot="card-title"]')!.textContent = question;
-          document.querySelectorAll('[data-slot="radio-group"] label').forEach((label, i) => {
+          document.querySelectorAll('.stx-choice-card').forEach((label, i) => {
             label.lastChild!.textContent = options[i];
           });
         },
@@ -113,7 +113,7 @@ test.describe('/quiz — chassi (Épico 45)', () => {
       await assertNoVerticalScroll(page);
       await expect(page.getByRole('button', { name: 'Próxima' })).toBeInViewport({ ratio: 1 });
       // Só a faixa do meio rola: a última alternativa é alcançável rolando ela.
-      const ultima = page.locator('[data-slot="radio-group"] label').last();
+      const ultima = page.locator('.stx-choice-card').last();
       await ultima.scrollIntoViewIfNeeded();
       await expect(ultima).toBeInViewport();
       await assertNoVerticalScroll(page);
@@ -144,7 +144,7 @@ test.describe('/quiz — chassi (Épico 45)', () => {
   test('a senioridade aparece na ordem de carreira', async ({ page }) => {
     await page.goto('/quiz');
     await expect(page.getByText('Antes de começar')).toBeVisible();
-    await expect(page.locator('[data-slot="radio-group"] label')).toHaveText([
+    await expect(page.locator('.stx-choice-card')).toHaveText([
       /Aspirante/,
       'Estagiário',
       'Analista Júnior',

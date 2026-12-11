@@ -1,9 +1,11 @@
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Eyebrow } from '@/components/ui/eyebrow';
-import { MarkerHighlight } from '@/components/ui/marker-highlight';
-import { PatternTruchet } from '@/components/patterns';
+'use client';
+
+import { CapsuleHighlight } from '@syntaxis/antd-theme';
+import { BrandPattern } from '@/components/brand/BrandPattern';
+import { Eyebrow } from '@/components/brand/Eyebrow';
+import { LinkButton } from '@/components/brand/LinkButton';
 import { HERO_APOIO, HERO_MICROCOPY, HERO_PROMISE } from '@/content/landing';
+import css from './landing.module.css';
 
 /**
  * Hero da landing (Épico 17, redesign Épico 20, tipografia/cor Épico 22 —
@@ -41,49 +43,35 @@ import { HERO_APOIO, HERO_MICROCOPY, HERO_PROMISE } from '@/content/landing';
  * como a foto sumia: o hero precisa caber em 375×667 sem rolagem.
  *
  * Épico 46: botão antes do parágrafo de apoio; microcopy com o custo ("Gratuito").
+ *
+ * Épico 48 (v5.0): o Truchet saiu (revogado, P-TRUCHET). Pedido do founder (10/12/2026): nenhum
+ * pattern nesta versão por enquanto — o hero é só texto, em coluna única. A palavra-destaque
+ * virou a cápsula Lime do sistema (uma por bloco, com o CTA).
+ *
+ * Patterns v2 (11/12/2026): o #02 Sinal volta ao hero, como faixa na borda direita (modo `edge`,
+ * `stx-pattern-host`): o texto fica nos 58% da esquerda e a faixa some abaixo de 560 px.
  */
 export function HeroSection() {
   // Épico 46 (L1): no celular a seção tem altura natural e o texto começa no topo — h1, promessa
   // e botão cabem em 375×667 acima do banner de cookies aberto.
   return (
-    <section className="grid pt-14 sm:min-h-dvh lg:grid-cols-[1fr_600px]">
-      <div className="flex flex-col gap-5 px-6 py-8 sm:justify-center sm:px-10 sm:py-10 lg:pl-30">
+    <section className={`${css.hero} stx-pattern-host`}>
+      <div className={css.heroText}>
         <Eyebrow>Syntaxis Skill Check</Eyebrow>
-        <h1 className="font-display text-[32px] leading-[1.05] text-balance text-foreground sm:text-[64px]">
-          Descubra seu <MarkerHighlight>nível</MarkerHighlight> técnico em finanças em alguns
+        <h1 className={css.h1}>
+          Descubra seu <CapsuleHighlight>nível</CapsuleHighlight> técnico em finanças em alguns
           minutos
         </h1>
-        <p className="max-w-xl text-base text-pretty text-foreground">{HERO_PROMISE}</p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <Button variant="default" size="lg" render={<Link href="/quiz" />}>
+        <p className={css.promise}>{HERO_PROMISE}</p>
+        <div className={css.ctaRow}>
+          <LinkButton href="/quiz" variant="cta-lime" size="lg" directional="right">
             Iniciar avaliação
-          </Button>
-          <p className="font-mono text-sm text-muted-foreground">{HERO_MICROCOPY}</p>
+          </LinkButton>
+          <p className={`${css.mono} ${css.muted}`}>{HERO_MICROCOPY}</p>
         </div>
-        <p className="max-w-xl text-sm text-pretty text-muted-foreground">{HERO_APOIO}</p>
+        <p className={css.support}>{HERO_APOIO}</p>
       </div>
-      <PatternTruchet
-        cols={5}
-        rows={7}
-        seed={11}
-        tom="tema"
-        className="hidden h-full w-full lg:block"
-      />
-      <PatternTruchet
-        cols={8}
-        rows={2}
-        seed={11}
-        tom="tema"
-        className="hidden h-40 w-full sm:block lg:hidden"
-      />
-      {/* celular: faixa de uma célula (~68px, DESIGN.md §6.6) depois do texto */}
-      <PatternTruchet
-        cols={6}
-        rows={1}
-        seed={11}
-        tom="tema"
-        className="h-[68px] w-full sm:hidden"
-      />
+      <BrandPattern kind="sinal" mode="edge" seed={7} />
     </section>
   );
 }

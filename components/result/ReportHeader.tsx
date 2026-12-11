@@ -1,16 +1,16 @@
-import { Badge } from '@/components/ui/badge';
-import { Eyebrow } from '@/components/ui/eyebrow';
-import { Logo } from '@/components/logo';
+'use client';
+
+import { SyntaxisLogo, SyntaxisTag, type SyntaxisTagTone } from '@syntaxis/antd-theme';
+import { Eyebrow } from '@/components/brand/Eyebrow';
 import { CLASSIFICATION_LABEL_LONGO, SENIORITY_LABEL, VEREDITO_TITULO } from '@/content/relatorio';
 import type { Classification, SeniorityLevel } from '@/lib/types';
+import css from './result.module.css';
 
-const CLASSIFICATION_BADGE_VARIANT: Record<
-  Classification,
-  'outline' | 'secondary' | 'achievement'
-> = {
-  baixo: 'outline',
-  medio: 'secondary',
-  alto: 'achievement',
+// Lime é exclusivo do selo "Acima da expectativa" — conquista real (DESIGN.md §4.1).
+const CLASSIFICATION_TONE: Record<Classification, SyntaxisTagTone> = {
+  baixo: 'neutral',
+  medio: 'grove',
+  alto: 'lime',
 };
 
 const PRIMEIRO_NOME_MAX = 24;
@@ -55,34 +55,32 @@ export function ReportHeader({
   const seniorityLabel = SENIORITY_LABEL[seniority];
 
   return (
-    <header className="flex flex-col gap-4">
-      <Logo className="hidden print:inline-flex" />
+    <header className={css.header}>
+      <span className={css.printLogo} data-print-only>
+        <SyntaxisLogo size="sm" />
+      </span>
       <Eyebrow>
         Diagnóstico · {seniorityLabel} · {formatDate(submittedAt)}
       </Eyebrow>
-      <h1 className="font-display text-[28px] leading-tight text-balance text-foreground sm:text-4xl">
+      <h1 className={css.h1}>
         <span data-testid="report-participant-name">{primeiroNome(participantName)}</span>,{' '}
         {VEREDITO_TITULO[classificacao](seniorityLabel)}
       </h1>
 
-      <p data-testid="score-geral" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-stat-number text-foreground">
+      <p data-testid="score-geral" className={css.score}>
+        <span className={css.scoreNumber}>
           {acertos}/{totalQuestoes}
         </span>
-        <span className="text-sm text-muted-foreground">
+        <span className={css.muted}>
           questões certas · {Math.round(scoreGlobal * 100)}% de acerto
         </span>
       </p>
 
-      <Badge
-        data-testid="score-classificacao"
-        variant={CLASSIFICATION_BADGE_VARIANT[classificacao]}
-        // Lime (variante achievement) é exclusivo do selo "Acima da expectativa" —
-        // DESIGN.md §4.1: conquista real. Sem sombra (tokens v3.0.0).
-        className="h-auto px-2.5 py-1 text-sm"
-      >
-        {CLASSIFICATION_LABEL_LONGO[classificacao]}
-      </Badge>
+      <span data-testid="score-classificacao" data-tone={CLASSIFICATION_TONE[classificacao]}>
+        <SyntaxisTag tone={CLASSIFICATION_TONE[classificacao]}>
+          {CLASSIFICATION_LABEL_LONGO[classificacao]}
+        </SyntaxisTag>
+      </span>
     </header>
   );
 }
