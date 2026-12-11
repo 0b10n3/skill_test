@@ -41,6 +41,7 @@ const ALLOWED_CHANGED_PATTERNS = [
 // Paths que podem sair: "saem caption, data, dataXl, displayLg, displayXl, displayXxl, label e statNumber".
 const ALLOWED_REMOVED_PATTERNS = [
   /^typography\.scale\.(caption|data|dataXl|displayLg|displayXl|displayXxl|label|statNumber)$/,
+  /^pattern\.reticula\.fine\.color$/, // "REMOÇÃO: pattern.reticula.fine.color (depreciado desde a v3.0.0, R-040)"
 ];
 
 const oldTokens = loadJson(OLD_PATH);
