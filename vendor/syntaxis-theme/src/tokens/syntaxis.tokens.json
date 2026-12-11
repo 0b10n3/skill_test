@@ -1065,7 +1065,7 @@
     }
   },
   "pattern": {
-    "$description": "Patterns da marca (D5, 10/12/2026), em ordem de preferência: #01 frontier, #02 constellation, #03 echo. Um pattern por tela; nunca em Lime. A geometria é determinística e desenhada no tamanho real do contêiner (brand/sistema/src/design-system/components/patternGeometry.ts). Frações são da altura do quadro.",
+    "$description": "Patterns da marca (Patterns v2, 11/12/2026): #04 arranjo (newsletter e conteúdo) e #02 sinal (Skill Check e produtos de dados). Um pattern por tela; nunca em Lime. A geometria é determinística e desenhada no tamanho real do contêiner (brand/sistema/src/design-system/components/patternGeometry.ts). Frações são da altura do quadro.",
     "arranjo": {
       "$description": "#04 Arranjo: barras soltas e giradas de um lado que se assentam em linhas justificadas do outro — a frase que se forma é a sintaxe.",
       "lineHeight": {
@@ -1265,7 +1265,7 @@
         "$value": 0.4,
         "$type": "number"
       },
-      "$deprecated": "v4.0.0 — substituído por #01 frontier. Fica só até o gerador social trocar de pattern (Fase 4); remoção na próxima MAIOR."
+      "$deprecated": "v4.0.0 — substituído por #04 arranjo e #02 sinal. Último consumidor: pipelines/spielberg (cartões do vídeo), até a propagação da v5.0 (Fase 8); gerador social e apps/skill_test já trocaram. Remoção na próxima MAIOR."
     }
   },
   "illustration": {
@@ -1539,7 +1539,7 @@
     "patternScale": {
       "$value": 3,
       "$type": "number",
-      "$description": "mesh, retícula e hairline na peça social = 3× a escala do app"
+      "$description": "retícula, hairline e raio na peça social = 3× a escala do app"
     }
   }
 }
