@@ -1054,20 +1054,20 @@ PR #62 (`3532f40` em `main`), executando a Fase 5 do plano de transferência da 
   visuais regenerados, Lighthouse local da landing em **89** (meta ajustada para ≥ 85 no
   Épico 48a; demais categorias ≥ 90).
 
-### Coerência pós-v5.0 (`marca/v5.0-coerencia`)
+### Coerência pós-v5.0 (`marca/v5.0-coerencia`, PR #63)
 
-Branch aberta sobre `main` aguardando PR/merge:
+Branch aberta sobre `main`, pronta para merge/deploy em produção:
 
 - Ressincronização de `design/tokens.json` v4.0.0 (remoção de `pattern.reticula.fine.color`) e
   descrições da v5.0 em `DESIGN.md` e `vendor/syntaxis-theme/`.
 - Atualização de `README.md`, `docs/design-system.md`, `CLAUDE.MD` e deste `GOLIVE.md`.
 
-### Pendências abertas para decisão/conferência do founder
+### Decisão sobre a Fase 6 e pendências operacionais
 
-- [ ] Mergear `marca/v5.0-coerencia` → `main` (dispara deploy de produção na Vercel).
-- [ ] Decidir se executa a **Fase 6** (redesign dedicado de `/quiz`, `/lead`, `/newsletter`,
-      404 e `/privacidade`, além de tentativa de recuperar a Performance da landing para ≥ 90).
-- [ ] Conferência humana em produção após o deploy: GA4 DebugView / Meta Testar eventos
+- [x] **Fase 6 encerrada como absorvida (20/12/2026)** pelo Épico 48a + rodada Patterns v2
+      (Lighthouse local da landing em 89 contra meta ≥ 85 aprovada em 10/12/2026; otimizações
+      futuras seguem backlog orientado por dados do GA4).
+- [ ] Conferência humana em produção após o merge do PR #63: GA4 DebugView / Meta Testar eventos
       (`PageView`, `Lead`, `report_viewed`, `next_step_click`, `cta_offer_click`), inscrição de
       teste no Substack com `utm_source=skill-check`, dispositivos reais iOS (Safari) e Android
       (Chrome), VoiceOver/TalkBack, retrato real do autor em `content/author.ts` e contato de

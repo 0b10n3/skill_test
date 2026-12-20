@@ -738,11 +738,11 @@ dois gráficos ou rótulo direto. Um gráfico por slide.
 | --- | --- | --- |
 | 1 | ~~Carlito em três lockups SVG legados~~ | **resolvido (v5.0):** o wordmark dos três `LOGO/logo_banner*.svg` passou a Plus Jakarta Sans 600, tracking −0,028em, como o `SyntaxisLogo` do sistema |
 | 2 | ~~Pílulas no banner do YouTube~~ | **dissolvido (v5.0):** pílula é permitida (X-RAIO); o banner antigo (`logo_banner_youtube.svg`, Space/Hanken Grotesk) foi para `_arquivo/2026-12-10-LOGO/`, substituído por `SOCIAL/kit/capas/youtube-channel-banner-ink-2560x1440` |
-| 3 | Nomes de arquivo errados em `LOGO/` (`logo_chalk_grove_banner.png` e `logo_ink_grove_banner.png` são idênticos e têm fundo Deep Forest) | renomear exige decidir o nome certo (`LOGO/README.md`) |
+| 3 | ~~Nomes de arquivo errados em `LOGO/`~~ | **resolvido (20/12/2026):** duplicata removida e banner consolidado em `LOGO/logo_grove_deep_forest_banner.png` (`LOGO/README.md`) |
 | 4 | Duas regras novas do prompt-kit (polígono nomeado, vista frontal) | sem geração de teste que as valide |
 | 5 | Margens de segurança do Reels na base (420) e à direita (130) | de fontes secundárias; reverificar na primeira publicação |
 | 6 | Papel do Facebook | proposto por argumento, sem dado de campanha (`[VERIFICAR]`) |
-| 7 | Branches órfãs (`apps/skill_test@revisao/04-design-v21`, `pipelines/hemingway@marca/v3-camada-de-ilustracao`) | decisão do founder sobre o código, fora do escopo de marca |
+| 7 | ~~Branches órfãs (`apps/skill_test@revisao/04-design-v21`, `pipelines/hemingway@marca/v3-camada-de-ilustracao`)~~ | **resolvido (20/12/2026):** verificado que nenhuma das duas branches existe mais (nem local nem remoto) |
 | 8 | ~~Jakarta e Inter no Canva~~ | **regra (v5.0):** a fonte do sistema prevalece. Peça de marca sai do `sistema` (kit) ou do `SOCIAL/gerador`; Canva só com Jakarta/Inter carregadas, conferidas antes de publicar |
 | 9 | ~~Raio na peça social e no LaTeX~~ | **resolvido (v5.0):** bento e CTA do gerador com raio de card (`radius.xl` × 3) e pílula; templates LaTeX com a escala `radius.*` a 0,125 mm/px (card 2,5 mm, código 2 mm, nó 1,5 mm, badge pílula) |
-| 10 | ~~Ativos no padrão antigo~~ | **trocados (Fase 4, refeitos em 11/12/2026 para Arranjo e Sinal):** `PATTERNS/`, `SOCIAL/kit/`, gerador social e capa LaTeX sem arte (`\syntaxisarranjo`). Em `apps/skill_test`, a Fase 5 (Épico 48a, PR #62) já está em `main` com `@syntaxis/antd-theme` e Patterns v2; falta mergear `marca/v5.0-coerencia` e decidir/executar a Fase 6 (redesign dedicado das demais rotas / Lighthouse ≥ 90) |
+| 10 | ~~Ativos no padrão antigo~~ | **resolvido (20/12/2026):** `PATTERNS/`, `SOCIAL/kit/`, gerador social e capa LaTeX trocados na Fase 4; `apps/skill_test` migrado no Épico 48a (PR #62) + coerência (PR #63). Fase 6 encerrada como absorvida pelo Épico 48a + Patterns v2 (otimizações futuras entram via backlog de dados do GA4) |
