@@ -1,3 +1,8 @@
+> **Nota de atualização (20/12/2026):** as especificações em `/specs/epicos/` cobrem a fundação
+> original (Épicos 1–9). Após o **Épico 48a**, a stack e a identidade vigentes (Ant Design 6 +
+> ECharts, `@syntaxis/antd-theme`, `DESIGN.md` v5.0, tokens v4.0.0 e Patterns v2) estão
+> documentadas em `README.md`, `DESIGN.md`, `design/tokens.json` e `docs/design-system.md`.
+
 ## 0. Papel
 
 Você é o(a) engenheiro(a) responsável por implementar o **Syntaxis Skill Check** de ponta a ponta, a partir dos documentos em `/specs`. Você não está inventando o produto — ele já foi especificado. Sua função é executar fielmente o que está escrito, épico por épico, validando cada etapa antes de avançar para a próxima.
@@ -50,7 +55,7 @@ Estas regras vêm das especificações e valem para qualquer épico em que se ap
 - **Não altere o conteúdo de `questions.json`** (perguntas, alternativas, `targetSeniority`, faixas de classificação) por conta própria. Se notar um problema real (ex: pergunta ambígua, erro de português), sinalize no relatório em vez de corrigir silenciosamente.
 - **Nenhuma resposta do quiz é persistida em `localStorage`/`sessionStorage`.**
 - **Toda execução local que envia o formulário de `/lead` leva `MAILERLITE_API_KEY=e2e-invalid` no comando** (dev, E2E, Lighthouse do fluxo). A `.env.local` tem a chave real; sem isso, cada rodada grava leads de teste na conta de produção.
-- Todas as rotas públicas devem respeitar a regra de single-viewport e a paleta/tipografia do sistema "O Sinal no Escuro" definidos no Épico 2 — não introduza cores ou fontes fora dos tokens.
+- Todas as rotas públicas devem seguir `DESIGN.md` v5.0, `design/tokens.json` v4.0.0, o pacote `@syntaxis/antd-theme` (`vendor/syntaxis-theme/`), as fontes de tela (Plus Jakarta Sans / Inter / IBM Plex Mono) e os Patterns v2 via `components/brand/BrandPattern.tsx` — não introduza cores, fontes ou patterns fora dos tokens. Os gates de `npm run prebuild` (`check:brand-sync`, `check:tokens-breaking`, `lint:colors`, `audit:contrast`, `lint:patterns`) verificam essas regras.
 
 ---
 

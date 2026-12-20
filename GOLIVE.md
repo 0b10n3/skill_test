@@ -6,30 +6,31 @@ validação final, de ponta a ponta, de que nada regrediu.
 
 ## Status geral
 
-| Épico                                             | Status                                                                                                                |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1 — Fundação                                      | ✅ Validado                                                                                                           |
-| 2 — Design System                                 | ✅ Validado                                                                                                           |
-| 3 — Motor de Seleção                              | ✅ Validado                                                                                                           |
-| 4 — Landing Page                                  | ✅ Validado                                                                                                           |
-| 5 — Fluxo do Quiz                                 | ✅ Validado                                                                                                           |
-| 6 — API de Scoring                                | ✅ Validado                                                                                                           |
-| 7 — MailerLite                                    | ✅ Validado (subscriber real confirmado em produção)                                                                  |
-| 8 — Página de Resultado                           | ✅ Validado                                                                                                           |
-| 9 — QA e Go-Live                                  | ✅ Validado                                                                                                           |
-| 10 — Banco de questões v2                         | ✅ Validado                                                                                                           |
-| 11 — Motor de diagnóstico                         | ✅ Validado                                                                                                           |
-| 12 — Relatório de resultados v2                   | ✅ Validado                                                                                                           |
-| 13 — QA de regressão e go-live v2                 | ✅ Validado                                                                                                           |
-| 14 — Fundação tokens Syntaxis                     | ✅ Validado                                                                                                           |
-| 15 — Padrões geométricos                          | ✅ Validado                                                                                                           |
-| 16 — Pipeline assets generativos                  | ✅ Validado                                                                                                           |
-| 17 — Redesign páginas do fluxo                    | ✅ Validado                                                                                                           |
-| 18 — Redesign do relatório                        | ✅ Validado                                                                                                           |
-| 19 — QA visual e go-live redesign                 | Ver [Go-Live do Redesign](#go-live-do-redesign-épico-19) abaixo                                                       |
-| 20 — Refinamento anti-genérico                    | Ver [Go-Live do Refinamento + SEO/Analytics](#go-live-do-refinamento-anti-genérico--seoanalytics-épicos-20-21) abaixo |
-| 21 — SEO, analytics e pixel                       | Ver [Go-Live do Refinamento + SEO/Analytics](#go-live-do-refinamento-anti-genérico--seoanalytics-épicos-20-21) abaixo |
-| 22 — Design v2.0 (Lime, cantos retos, tipografia) | Ver [Go-Live do Design v2.0](#go-live-do-design-v20-épico-22) abaixo                                                  |
+| Épico                                               | Status                                                                                                                |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 1 — Fundação                                        | ✅ Validado                                                                                                           |
+| 2 — Design System                                   | ✅ Validado                                                                                                           |
+| 3 — Motor de Seleção                                | ✅ Validado                                                                                                           |
+| 4 — Landing Page                                    | ✅ Validado                                                                                                           |
+| 5 — Fluxo do Quiz                                   | ✅ Validado                                                                                                           |
+| 6 — API de Scoring                                  | ✅ Validado                                                                                                           |
+| 7 — MailerLite                                      | ✅ Validado (subscriber real confirmado em produção)                                                                  |
+| 8 — Página de Resultado                             | ✅ Validado                                                                                                           |
+| 9 — QA e Go-Live                                    | ✅ Validado                                                                                                           |
+| 10 — Banco de questões v2                           | ✅ Validado                                                                                                           |
+| 11 — Motor de diagnóstico                           | ✅ Validado                                                                                                           |
+| 12 — Relatório de resultados v2                     | ✅ Validado                                                                                                           |
+| 13 — QA de regressão e go-live v2                   | ✅ Validado                                                                                                           |
+| 14 — Fundação tokens Syntaxis                       | ✅ Validado                                                                                                           |
+| 15 — Padrões geométricos                            | ✅ Validado                                                                                                           |
+| 16 — Pipeline assets generativos                    | ✅ Validado                                                                                                           |
+| 17 — Redesign páginas do fluxo                      | ✅ Validado                                                                                                           |
+| 18 — Redesign do relatório                          | ✅ Validado                                                                                                           |
+| 19 — QA visual e go-live redesign                   | Ver [Go-Live do Redesign](#go-live-do-redesign-épico-19) abaixo                                                       |
+| 20 — Refinamento anti-genérico                      | Ver [Go-Live do Refinamento + SEO/Analytics](#go-live-do-refinamento-anti-genérico--seoanalytics-épicos-20-21) abaixo |
+| 21 — SEO, analytics e pixel                         | Ver [Go-Live do Refinamento + SEO/Analytics](#go-live-do-refinamento-anti-genérico--seoanalytics-épicos-20-21) abaixo |
+| 22 — Design v2.0 (Lime, cantos retos, tipografia)   | Ver [Go-Live do Design v2.0](#go-live-do-design-v20-épico-22) abaixo                                                  |
+| 48a — Migração para a marca v5.0 (antd 6 + ECharts) | Ver [Go-live da migração para a marca v5.0](#go-live-da-migração-para-a-marca-v50-épico-48a--11122026) abaixo         |
 
 ## 1. Suíte de testes completa (todos os épicos, sem regressão)
 
@@ -1030,3 +1031,44 @@ resultado.
 - [ ] VoiceOver ou TalkBack no quiz e no resultado.
 - [ ] Retrato real do autor (`content/author.ts`) — até lá, o símbolo da marca.
 - [ ] Contato de privacidade em `/privacidade` (hoje "a definir").
+
+## Go-live da migração para a marca v5.0 (Épico 48a — 11/12/2026)
+
+PR #62 (`3532f40` em `main`), executando a Fase 5 do plano de transferência da marca v5.0
+(`brand/revisao-2026-12/PLANO_EPICO_TRANSFERENCIA_2026-12.md`).
+
+### O que mudou
+
+- **Design system:** interface migrada para `@syntaxis/antd-theme` (Ant Design 6 + ECharts),
+  vendorizado em `vendor/syntaxis-theme/` a partir de `brand/sistema` (`npm run pack:theme`),
+  com `AntdRegistry`, `SyntaxisThemeCoreProvider` e CSS Modules sobre variáveis `--stx-*`.
+  Saíram Tailwind, Base UI, shadcn, Recharts e `next-themes`.
+- **Tipografia:** Plus Jakarta Sans, Inter e IBM Plex Mono servidas de `public/fonts/` por
+  `@font-face` com nome literal.
+- **Patterns v2:** `components/brand/BrandPattern.tsx` com `#02 Sinal` no hero e no resultado
+  (modo de dado por dimensão em `DimensionScoreCards.tsx`) e `#04 Arranjo` no fechamento
+  (`FinalCtaSection.tsx`). Demais rotas sem pattern nesta versão.
+- **Tema escuro:** 0 avisos de hidratação em 5 rotas × 4 combinações de tema (correção do
+  provider em `brand/sistema`, ressincronizada no pacote vendorizado).
+- **Verificação registrada no PR #62:** Vitest 200/200, Playwright 212 testes com snapshots
+  visuais regenerados, Lighthouse local da landing em **89** (meta ajustada para ≥ 85 no
+  Épico 48a; demais categorias ≥ 90).
+
+### Coerência pós-v5.0 (`marca/v5.0-coerencia`)
+
+Branch aberta sobre `main` aguardando PR/merge:
+
+- Ressincronização de `design/tokens.json` v4.0.0 (remoção de `pattern.reticula.fine.color`) e
+  descrições da v5.0 em `DESIGN.md` e `vendor/syntaxis-theme/`.
+- Atualização de `README.md`, `docs/design-system.md`, `CLAUDE.MD` e deste `GOLIVE.md`.
+
+### Pendências abertas para decisão/conferência do founder
+
+- [ ] Mergear `marca/v5.0-coerencia` → `main` (dispara deploy de produção na Vercel).
+- [ ] Decidir se executa a **Fase 6** (redesign dedicado de `/quiz`, `/lead`, `/newsletter`,
+      404 e `/privacidade`, além de tentativa de recuperar a Performance da landing para ≥ 90).
+- [ ] Conferência humana em produção após o deploy: GA4 DebugView / Meta Testar eventos
+      (`PageView`, `Lead`, `report_viewed`, `next_step_click`, `cta_offer_click`), inscrição de
+      teste no Substack com `utm_source=skill-check`, dispositivos reais iOS (Safari) e Android
+      (Chrome), VoiceOver/TalkBack, retrato real do autor em `content/author.ts` e contato de
+      privacidade em `/privacidade`.
